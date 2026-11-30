@@ -31,7 +31,7 @@ public class PedidoDAO {
             "ISNULL(restaurante_lat, -12.0682) AS restaurante_lat, ISNULL(restaurante_lng, -75.2098) AS restaurante_lng";
 
     public List<Pedido> listarCajero() throws SQLException {
-        String sql = "SELECT " + COLUMNAS + " FROM dbo.pedido " +
+        String sql = "SELECT TOP 100 " + COLUMNAS + " FROM dbo.pedido " +
                      "WHERE estado IN ('pago_pendiente', 'espera') " +
                      "ORDER BY CASE estado WHEN 'pago_pendiente' THEN 1 ELSE 2 END, id_pedido DESC";
         List<Pedido> lista = new ArrayList<>();
@@ -46,7 +46,7 @@ public class PedidoDAO {
     }
 
     public List<Pedido> listarCocina() throws SQLException {
-        String sql = "SELECT " + COLUMNAS + " FROM dbo.pedido " +
+        String sql = "SELECT TOP 100 " + COLUMNAS + " FROM dbo.pedido " +
                      "WHERE estado IN ('espera', 'preparando', 'listo') " +
                      "ORDER BY id_pedido DESC";
         List<Pedido> lista = new ArrayList<>();
@@ -61,7 +61,7 @@ public class PedidoDAO {
     }
 
     public List<Pedido> listarRepartidor() throws SQLException {
-        String sql = "SELECT " + COLUMNAS + " FROM dbo.pedido " +
+        String sql = "SELECT TOP 100 " + COLUMNAS + " FROM dbo.pedido " +
                      "WHERE estado IN ('listo', 'recogido', 'camino', 'entregado') " +
                      "ORDER BY CASE estado WHEN 'listo' THEN 1 WHEN 'recogido' THEN 2 WHEN 'camino' THEN 3 ELSE 4 END, id_pedido DESC";
         List<Pedido> lista = new ArrayList<>();

@@ -2,6 +2,7 @@ package com.example.plantillaweb.controller;
 
 import com.example.plantillaweb.dao.ProductoDAO;
 import com.example.plantillaweb.model.Producto;
+import com.example.plantillaweb.security.FileSecurityValidator;
 import com.example.plantillaweb.util.Flash;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.MultipartConfig;
@@ -132,6 +133,15 @@ public class ProductoServlet extends HttpServlet {
             if (parte == null || parte.getSize() == 0) {
                 return null;
             }
+
+            // Verificación binaria de Magic Bytes reales
+            try (InputStream testIn = parte.getInputStream()) {
+                if (!FileSecurityValidator.esImagenValida(testIn)) {
+                    LOG.warning("Intento de subida de archivo peligroso o no válido en productos.");
+                    return null;
+                }
+            }
+
             String contentType = parte.getContentType();
             String extension = contentType != null ? TIPOS_IMAGEN.get(contentType.toLowerCase(Locale.ROOT)) : null;
             if (extension == null) {

@@ -2,6 +2,7 @@ package com.example.plantillaweb.controller;
 
 import com.example.plantillaweb.dao.UsuarioDAO;
 import com.example.plantillaweb.model.Usuario;
+import com.example.plantillaweb.security.RateLimiter;
 import com.example.plantillaweb.util.Flash;
 import com.example.plantillaweb.util.Password;
 import jakarta.servlet.ServletException;
@@ -59,6 +60,17 @@ public class LoginServlet extends HttpServlet {
             throws ServletException, IOException {
         String usuario = request.getParameter("usuario");
         String clave = request.getParameter("password");
+        String clientIp = request.getRemoteAddr();
+        String accountKey = (usuario == null) ? "" : usuario.trim();
+
+        // 1. Blindaje contra ataques de Fuerza Bruta: Rate Limiting por IP y Cuenta
+        if (RateLimiter.isBlocked(clientIp, accountKey)) {
+            LOG.log(Level.WARNING, "Intento de inicio de sesión bloqueado por rate limit: IP={0}, Cuenta={1}",
+                    new Object[]{clientIp, accountKey});
+            Flash.error(request, "Demasiados intentos fallidos. Su acceso está temporalmente bloqueado por 15 minutos.");
+            response.sendRedirect(request.getContextPath() + "/login");
+            return;
+        }
 
         try {
             Usuario u = (usuario == null || usuario.isBlank()) ? null : usuarioDAO.buscarPorUsuario(usuario.trim());
@@ -69,7 +81,7 @@ public class LoginServlet extends HttpServlet {
                 if (u.getPassword() != null && !u.getPassword().isBlank() && Password.verificar(claveTexto, u.getPassword())) {
                     claveCorrecta = true;
                 }
-                // 2. Verificación si la clave está en texto plano
+                // 2. Verificación si la clave está en texto plano (con auto-migración preventiva a hash seguro)
                 else if (u.getPassword() != null && u.getPassword().equals(claveTexto)) {
                     claveCorrecta = true;
                 }
@@ -80,6 +92,9 @@ public class LoginServlet extends HttpServlet {
             }
 
             if (u != null && claveCorrecta) {
+                // Éxito: restablecer contadores de intentos fallidos
+                RateLimiter.resetAttempts(clientIp, accountKey);
+
                 // Se cambia el id de sesión al iniciar sesión para evitar "session fixation"
                 request.changeSessionId();
                 HttpSession session = request.getSession();
@@ -87,11 +102,13 @@ public class LoginServlet extends HttpServlet {
                 session.setAttribute("mostrar_bienvenida_rol", u.getNombreRol());
                 session.setAttribute("mostrar_bienvenida_nombre", u.getNombres());
 
-                // Cookie persistente para que la sesión NUNCA se cierre al recargar la página
+                // Cookie persistente protegida con HttpOnly y SameSite
                 jakarta.servlet.http.Cookie persistentCookie = new jakarta.servlet.http.Cookie("fastorder_auth_uid", String.valueOf(u.getIdUsuario()));
                 persistentCookie.setMaxAge(60 * 60 * 24 * 30); // 30 días
                 persistentCookie.setPath(request.getContextPath().isEmpty() ? "/" : request.getContextPath());
                 persistentCookie.setHttpOnly(true);
+                persistentCookie.setSecure(request.isSecure());
+                persistentCookie.setAttribute("SameSite", "Strict");
                 response.addCookie(persistentCookie);
 
                 String rutaInicio = u.getRutaInicio();
@@ -100,6 +117,9 @@ public class LoginServlet extends HttpServlet {
                 }
                 response.sendRedirect(request.getContextPath() + rutaInicio);
                 return;
+            } else {
+                // Credenciales incorrectas: registrar intento fallido para rate limit
+                RateLimiter.recordFailedAttempt(clientIp, accountKey);
             }
         } catch (SQLException e) {
             LOG.log(Level.SEVERE, "Error consultando el usuario en el login", e);

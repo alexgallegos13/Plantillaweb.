@@ -15,7 +15,12 @@
         <cookie-config>
             <name>JSESSIONID</name>
             <http-only>true</http-only>
+            <secure>false</secure>
             <max-age>604800</max-age> <!-- 7 días en segundos -->
+            <attribute>
+                <attribute-name>SameSite</attribute-name>
+                <attribute-value>Strict</attribute-value>
+            </attribute>
         </cookie-config>
         <tracking-mode>COOKIE</tracking-mode>
     </session-config>

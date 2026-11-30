@@ -1,6 +1,7 @@
 package com.example.plantillaweb.controller;
 
 import com.example.plantillaweb.config.Conexion;
+import com.example.plantillaweb.security.SsrfValidator;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -54,9 +55,19 @@ public class ReniecServlet extends HttpServlet {
             return;
         }
 
-        // Intento 1: API oficial de Decolecta (RENIEC)
+        // Intento 1: API oficial de Decolecta (RENIEC) con Blindaje Anti-SSRF
+        String targetUrlDni = "https://api.decolecta.com/v1/reniec/dni?numero=" + dni;
+        if (!SsrfValidator.isAllowedUrl(targetUrlDni)) {
+            LOG.severe("Petición saliente bloqueada por validador Anti-SSRF: " + targetUrlDni);
+            response.setStatus(HttpServletResponse.SC_FORBIDDEN);
+            try (PrintWriter out = response.getWriter()) {
+                out.print("{\"ok\":false,\"mensaje\":\"Destino no autorizado por política de seguridad Anti-SSRF.\"}");
+            }
+            return;
+        }
+
         try {
-            URI uri = URI.create("https://api.decolecta.com/v1/reniec/dni?numero=" + dni);
+            URI uri = URI.create(targetUrlDni);
             URL url = uri.toURL();
             HttpURLConnection conn = (HttpURLConnection) url.openConnection();
             conn.setRequestMethod("GET");
@@ -141,9 +152,17 @@ public class ReniecServlet extends HttpServlet {
 
         ruc = ruc.trim();
 
-        // Intento 1: API oficial Decolecta SUNAT RUC
+        // Intento 1: API oficial Decolecta SUNAT RUC con Blindaje Anti-SSRF
+        String targetUrlRuc = "https://api.decolecta.com/v1/sunat/ruc?numero=" + ruc;
+        if (!SsrfValidator.isAllowedUrl(targetUrlRuc)) {
+            LOG.severe("Petición SUNAT bloqueada por validador Anti-SSRF: " + targetUrlRuc);
+            response.setStatus(HttpServletResponse.SC_FORBIDDEN);
+            out.print("{\"ok\":false,\"mensaje\":\"Destino no autorizado por política Anti-SSRF.\"}");
+            return;
+        }
+
         try {
-            URI uri = URI.create("https://api.decolecta.com/v1/sunat/ruc?numero=" + ruc);
+            URI uri = URI.create(targetUrlRuc);
             URL url = uri.toURL();
             HttpURLConnection conn = (HttpURLConnection) url.openConnection();
             conn.setRequestMethod("GET");

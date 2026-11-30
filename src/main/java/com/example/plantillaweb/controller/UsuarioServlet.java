@@ -3,6 +3,7 @@ package com.example.plantillaweb.controller;
 import com.example.plantillaweb.dao.RolDAO;
 import com.example.plantillaweb.dao.UsuarioDAO;
 import com.example.plantillaweb.model.Usuario;
+import com.example.plantillaweb.security.FileSecurityValidator;
 import com.example.plantillaweb.util.Flash;
 import com.example.plantillaweb.util.Password;
 import jakarta.servlet.ServletException;
@@ -208,6 +209,14 @@ public class UsuarioServlet extends HttpServlet {
         String extension = TIPOS_IMAGEN_PERMITIDOS.get(parte.getContentType());
         if (extension == null) {
             return null;
+        }
+
+        // Validación exhaustiva de Magic Bytes reales
+        try (InputStream testIn = parte.getInputStream()) {
+            if (!FileSecurityValidator.esImagenValida(testIn)) {
+                Logger.getLogger(UsuarioServlet.class.getName()).warning("Intento de subida de archivo no válido bloqueado.");
+                return null;
+            }
         }
 
         Path directorio = Path.of(getServletContext().getRealPath("/assets/images/usuarios"));

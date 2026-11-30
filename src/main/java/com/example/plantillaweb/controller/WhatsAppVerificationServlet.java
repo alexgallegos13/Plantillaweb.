@@ -391,8 +391,8 @@ public class WhatsAppVerificationServlet extends HttpServlet {
             }
             if (idAfiliacion <= 0) {
                 // Seleccionar el registro más reciente por defecto
-                try (Statement st = con.createStatement();
-                     ResultSet rsId = st.executeQuery("SELECT TOP 1 id_afiliacion FROM dbo.afiliacion_negocio ORDER BY id_afiliacion DESC")) {
+                try (PreparedStatement psId = con.prepareStatement("SELECT TOP 1 id_afiliacion FROM dbo.afiliacion_negocio ORDER BY id_afiliacion DESC");
+                     ResultSet rsId = psId.executeQuery()) {
                     if (rsId.next()) idAfiliacion = rsId.getInt(1);
                 }
             }

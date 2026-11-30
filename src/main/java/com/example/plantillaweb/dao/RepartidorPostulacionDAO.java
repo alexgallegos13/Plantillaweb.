@@ -66,7 +66,7 @@ public class RepartidorPostulacionDAO {
     }
 
     public List<RepartidorPostulacion> listarTodas() throws SQLException {
-        String sql = "SELECT * FROM dbo.repartidor_postulacion ORDER BY id_postulacion DESC";
+        String sql = "SELECT TOP 100 * FROM dbo.repartidor_postulacion ORDER BY id_postulacion DESC";
         List<RepartidorPostulacion> lista = new ArrayList<>();
         try (Connection con = Conexion.getConnection();
              PreparedStatement ps = con.prepareStatement(sql);

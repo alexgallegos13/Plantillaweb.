@@ -71,8 +71,8 @@ public class AfiliacionNegocioDAO {
     public int contar() {
         String sql = "SELECT COUNT(*) FROM dbo.afiliacion_negocio";
         try (Connection con = Conexion.getConnection();
-             Statement st = con.createStatement();
-             ResultSet rs = st.executeQuery(sql)) {
+             PreparedStatement ps = con.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
             if (rs.next()) {
                 return rs.getInt(1);
             }
@@ -83,12 +83,14 @@ public class AfiliacionNegocioDAO {
     }
 
     public int contarActivos() {
-        String sql = "SELECT COUNT(*) FROM dbo.afiliacion_negocio WHERE LOWER(estado) = 'activo'";
+        String sql = "SELECT COUNT(*) FROM dbo.afiliacion_negocio WHERE LOWER(estado) = ?";
         try (Connection con = Conexion.getConnection();
-             Statement st = con.createStatement();
-             ResultSet rs = st.executeQuery(sql)) {
-            if (rs.next()) {
-                return rs.getInt(1);
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setString(1, "activo");
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getInt(1);
+                }
             }
         } catch (SQLException e) {
             // Silencioso o log
