@@ -972,6 +972,27 @@
             box-shadow: 0 12px 28px rgba(37, 99, 235, 0.4);
             color: #ffffff;
         }
+        .btn-qr-mesa-hero {
+            background: #ffffff;
+            border: 2px solid #10b981;
+            border-radius: 16px;
+            padding: 12px 16px;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.12);
+            transition: all 0.2s ease;
+            cursor: pointer;
+            width: 100%;
+            text-decoration: none;
+        }
+        .btn-qr-mesa-hero:hover {
+            background: #f0fdf4;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.22);
+            border-color: #059669;
+        }
         .btn-state-card {
             flex: 1;
             display: flex;
@@ -2987,7 +3008,7 @@
                     <div id="mesaModalEstadoBadge" class="mb-4"></div>
 
                     <!-- BOTÓN HERO COMANDA -->
-                    <div class="mb-4">
+                    <div class="mb-3 d-flex flex-column gap-2">
                         <button type="button" class="btn-comanda-hero" onclick="abrirModalTomarPedidoMesa()">
                             <div class="d-flex align-items-center gap-3">
                                 <div style="width: 42px; height: 42px; border-radius: 12px; background: rgba(255, 255, 255, 0.2); display: flex; align-items: center; justify-content: center; font-size: 18px;">
@@ -2999,6 +3020,22 @@
                                 </div>
                             </div>
                             <i class="fa-solid fa-arrow-right" style="font-size: 15px; opacity: 0.85;"></i>
+                        </button>
+
+                        <!-- BOTÓN QR PARA QUE EL CLIENTE ESCANEE -->
+                        <button type="button" class="btn-qr-mesa-hero" onclick="abrirModalQRMesa()">
+                            <div class="d-flex align-items-center gap-3">
+                                <div style="width: 42px; height: 42px; border-radius: 12px; background: rgba(16, 185, 129, 0.15); color: #059669; display: flex; align-items: center; justify-content: center; font-size: 20px;">
+                                    <i class="fa-solid fa-qrcode"></i>
+                                </div>
+                                <div class="text-start">
+                                    <div style="font-weight: 800; font-size: 15px; line-height: 1.2; color: #0f172a;">Generar QR para el Cliente</div>
+                                    <div style="font-size: 12px; color: #64748b; font-weight: 500;">El cliente escanea y envía su pedido al mozo</div>
+                                </div>
+                            </div>
+                            <span class="badge bg-emerald-subtle text-success border border-success-subtle px-2.5 py-1.5 rounded-pill" style="font-size: 11.5px; font-weight: 700;">
+                                <i class="fa-solid fa-mobile-screen-button me-1"></i> Auto-pedido
+                            </span>
                         </button>
                     </div>
 
@@ -3022,6 +3059,99 @@
                     <span class="text-muted" style="font-size: 12px;"><i class="fa-solid fa-bolt me-1 text-warning"></i> Sincronizado en tiempo real</span>
                     <button type="button" class="btn btn-sm btn-light border text-secondary fw-semibold px-3 py-1.5" data-bs-dismiss="modal" style="border-radius: 10px; font-size: 12.5px;">
                         Cerrar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE GENERACIÓN DE CÓDIGO QR PARA EL CLIENTE -->
+    <div class="modal fade" id="modalQRMesaCliente" tabindex="-1" aria-hidden="true" style="z-index: 1085;">
+        <div class="modal-dialog modal-dialog-centered" style="max-width: 440px;">
+            <div class="modal-content text-center p-4 border-0 shadow-lg" style="border-radius: 26px; background: #ffffff;">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <div class="d-flex align-items-center gap-2">
+                        <div style="width: 38px; height: 38px; border-radius: 12px; background: #ecfdf5; color: #10b981; display: flex; align-items: center; justify-content: center; font-size: 18px;">
+                            <i class="fa-solid fa-qrcode"></i>
+                        </div>
+                        <div class="text-start">
+                            <h5 class="mb-0 fw-bold" id="qrMesaModalTitulo" style="color: #0f172a; font-size: 18px;">QR Mesa 01</h5>
+                            <small class="text-muted fw-semibold" style="font-size: 12px;">El cliente escanea con su celular</small>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <div class="p-3 my-2 bg-light rounded-4 border d-inline-block shadow-sm position-relative">
+                    <img id="qrMesaImagen" src="" alt="QR Mesa" style="width: 220px; height: 220px; object-fit: contain; border-radius: 12px;" />
+                    <div id="qrMesaSpinner" class="position-absolute top-50 start-50 translate-middle">
+                        <i class="fa-solid fa-spinner fa-spin text-primary" style="font-size: 32px;"></i>
+                    </div>
+                </div>
+
+                <div class="mt-3 text-start bg-slate-50 p-3 rounded-3 border" style="background: #f8fafc;">
+                    <div class="d-flex align-items-center gap-2 mb-1.5">
+                        <i class="fa-solid fa-circle-info text-primary" style="font-size: 14px;"></i>
+                        <span class="fw-bold text-dark" style="font-size: 12.5px;">Flujo de Comanda Digital:</span>
+                    </div>
+                    <ul class="mb-0 text-muted ps-3" style="font-size: 11.5px; line-height: 1.5;">
+                        <li>El cliente escanea y completa: <strong>Nombre, DNI y Celular</strong>.</li>
+                        <li>Elige sus platos y visualiza el total a pagar en tiempo real.</li>
+                        <li>Al pedir, la solicitud llega a la pantalla del <strong>Mozo</strong> para confirmación y luego a <strong>Cocina</strong>.</li>
+                    </ul>
+                </div>
+
+                <div class="mt-3 d-flex gap-2">
+                    <button type="button" class="btn btn-outline-primary flex-fill rounded-pill py-2 fw-bold" style="font-size: 12.5px;" onclick="copiarEnlaceMesaQR()">
+                        <i class="fa-solid fa-link me-1"></i> Copiar Link
+                    </button>
+                    <button type="button" class="btn btn-success flex-fill rounded-pill py-2 fw-bold text-white" style="font-size: 12.5px;" onclick="probarEnlaceMesaQR()">
+                        <i class="fa-solid fa-arrow-up-right-from-square me-1"></i> Abrir Carta
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE CONFIRMACIÓN DEL MOZO: PEDIDO RECIBIDO POR QR -->
+    <div class="modal fade" id="modalConfirmarPedidoQRMozo" tabindex="-1" aria-hidden="true" data-bs-backdrop="static" style="z-index: 1095;">
+        <div class="modal-dialog modal-dialog-centered" style="max-width: 480px;">
+            <div class="modal-content p-4 border-0 shadow-lg text-center" style="border-radius: 26px; border: 2px solid #3b82f6 !important;">
+                <div class="mx-auto mb-3 d-flex align-items-center justify-content-center" style="width: 70px; height: 70px; border-radius: 50%; background: #eff6ff; color: #2563eb; font-size: 30px;">
+                    <i class="fa-solid fa-bell"></i>
+                </div>
+                <h4 class="fw-bold mb-1" style="color: #0f172a;" id="confirmarQRMozoTitulo">¡Nuevo Pedido QR de Mesa 01!</h4>
+                <p class="text-muted mb-3" style="font-size: 13px;">El cliente ha enviado su solicitud. Revisa los datos antes de enviarla a cocina.</p>
+
+                <div class="text-start bg-light p-3 rounded-3 border mb-3" style="font-size: 13px;">
+                    <div class="d-flex justify-content-between mb-1">
+                        <span class="text-muted">Cliente:</span>
+                        <strong class="text-dark" id="confirmarQRMozoCliente">-</strong>
+                    </div>
+                    <div class="d-flex justify-content-between mb-1">
+                        <span class="text-muted">DNI / Celular:</span>
+                        <span class="text-dark fw-semibold" id="confirmarQRMozoDniCel">-</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">Mesa:</span>
+                        <span class="badge bg-primary text-white" id="confirmarQRMozoMesa">-</span>
+                    </div>
+                    <div class="border-top pt-2 mt-2">
+                        <span class="text-muted d-block mb-1">Platos solicitados:</span>
+                        <div class="fw-bold text-dark p-2 bg-white rounded border" id="confirmarQRMozoProductos" style="font-size: 13.5px; line-height: 1.4;">-</div>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mt-3 pt-2 border-top">
+                        <span class="fw-bold text-muted" style="font-size: 14px;">Total a pagar:</span>
+                        <span class="fw-bold text-success fs-5" id="confirmarQRMozoTotal">S/ 0.00</span>
+                    </div>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button type="button" class="btn btn-light border flex-fill py-2.5 rounded-pill fw-bold text-secondary" data-bs-dismiss="modal">
+                        Cancelar
+                    </button>
+                    <button type="button" class="btn btn-success flex-fill py-2.5 rounded-pill fw-bold text-white shadow" id="btnMozoAprobarQR" onclick="aprobarPedidoQRParaCocina()">
+                        <i class="fa-solid fa-paper-plane me-1"></i> Enviar a Cocina
                     </button>
                 </div>
             </div>
@@ -5266,6 +5396,9 @@
                 if (data.accion === "alerta_pedido_listo_mozo") {
                     // Recibir la señal de la cocina: activar la ventana roja y pitido solo si esta pantalla es del mozo
                     activarAlarmaRojaCocina(data.mesa, data.producto, data.mozo, { id: data.id || ("bc_" + Date.now()) });
+                } else if (data.accion === "solicitud_pedido_qr_cliente") {
+                    // El cliente escaneó el QR y envió el pedido al mozo
+                    recibirPedidoQRClienteParaMozo(data);
                 }
                 // Refrescar KDS y mesas inmediatamente
                 sincronizarKDS();
@@ -5283,6 +5416,13 @@
                 } catch(err) {}
                 sincronizarKDS();
                 cargarMesasSalon();
+            } else if (e.key === "fastorder_qr_solicitud_ping") {
+                try {
+                    var dataQR = JSON.parse(e.newValue || "{}");
+                    if (dataQR && dataQR.mesa) {
+                        recibirPedidoQRClienteParaMozo(dataQR);
+                    }
+                } catch(err) {}
             } else if (e.key === "fastorder_kds_sync_ping") {
                 sincronizarKDS();
                 cargarMesasSalon();
@@ -5970,6 +6110,161 @@
                         }
                     });
             }, 300);
+        }
+
+        var pedidoQRPendienteMozo = null;
+
+        function abrirModalQRMesa() {
+            var mesaModalEl = document.getElementById("modalMesa");
+            if (mesaModalEl) {
+                var mInst = bootstrap.Modal.getInstance(mesaModalEl);
+                if (mInst) mInst.hide();
+            }
+
+            var numEl = document.getElementById("modalMesaTitulo");
+            var mesaNombreTexto = numEl ? numEl.textContent.trim() : "Mesa 01";
+            var mesaNumeroSolo = mesaNombreTexto.replace(/[^0-9]/g, '') || "1";
+
+            var qrTit = document.getElementById("qrMesaModalTitulo");
+            if (qrTit) qrTit.textContent = "QR " + mesaNombreTexto;
+
+            var origin = window.location.origin;
+            var path = "${ctx}/cliente?mesa=" + encodeURIComponent(mesaNombreTexto) + "&mId=" + encodeURIComponent(mesaSeleccionadaId || mesaNumeroSolo);
+            var urlCompleta = origin + path;
+
+            window._urlQRMesaActual = urlCompleta;
+
+            var img = document.getElementById("qrMesaImagen");
+            var spin = document.getElementById("qrMesaSpinner");
+            if (img) {
+                if (spin) spin.style.display = "block";
+                var qrApiUrl = "https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=10&data=" + encodeURIComponent(urlCompleta);
+                img.onload = function() {
+                    if (spin) spin.style.display = "none";
+                };
+                img.onerror = function() {
+                    if (spin) spin.style.display = "none";
+                };
+                img.src = qrApiUrl;
+            }
+
+            var modalQREl = document.getElementById("modalQRMesaCliente");
+            if (modalQREl) {
+                var mQR = bootstrap.Modal.getInstance(modalQREl) || new bootstrap.Modal(modalQREl);
+                mQR.show();
+            }
+        }
+
+        function copiarEnlaceMesaQR() {
+            if (window._urlQRMesaActual) {
+                navigator.clipboard.writeText(window._urlQRMesaActual).then(function() {
+                    alert("¡Enlace copiado al portapapeles!\nPuedes compartirlo o abrirlo en cualquier dispositivo.");
+                }).catch(function() {
+                    prompt("Copia el siguiente enlace:", window._urlQRMesaActual);
+                });
+            }
+        }
+
+        function probarEnlaceMesaQR() {
+            if (window._urlQRMesaActual) {
+                window.open(window._urlQRMesaActual, "_blank");
+            }
+        }
+
+        function recibirPedidoQRClienteParaMozo(data) {
+            pedidoQRPendienteMozo = data;
+            reproducirSonidoCampana();
+
+            var tit = document.getElementById("confirmarQRMozoTitulo");
+            if (tit) tit.textContent = "¡Nuevo Pedido QR de " + (data.mesa || "Mesa") + "!";
+
+            var cli = document.getElementById("confirmarQRMozoCliente");
+            if (cli) cli.textContent = data.cliente || "Cliente";
+
+            var dniCel = document.getElementById("confirmarQRMozoDniCel");
+            if (dniCel) dniCel.textContent = "DNI: " + (data.dni || "-") + " · Cel: " + (data.telefono || "-");
+
+            var mesaBadge = document.getElementById("confirmarQRMozoMesa");
+            if (mesaBadge) mesaBadge.textContent = data.mesa || "Mesa";
+
+            var prod = document.getElementById("confirmarQRMozoProductos");
+            if (prod) prod.textContent = data.productos || "Platos pedidos";
+
+            var tot = document.getElementById("confirmarQRMozoTotal");
+            if (tot) tot.textContent = "S/ " + Number(data.total || 0).toFixed(2);
+
+            var modalConfirm = document.getElementById("modalConfirmarPedidoQRMozo");
+            if (modalConfirm) {
+                var m = bootstrap.Modal.getInstance(modalConfirm) || new bootstrap.Modal(modalConfirm);
+                m.show();
+            }
+        }
+
+        function aprobarPedidoQRParaCocina() {
+            if (!pedidoQRPendienteMozo) return;
+            var btn = document.getElementById("btnMozoAprobarQR");
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-1"></i> Enviando...';
+            }
+
+            var formData = new URLSearchParams();
+            formData.append("accion", "crearManual");
+            formData.append("cliente", pedidoQRPendienteMozo.cliente || "Cliente QR");
+            formData.append("dni", pedidoQRPendienteMozo.dni || "");
+            formData.append("telefono", pedidoQRPendienteMozo.telefono || "");
+            formData.append("ubicacion", pedidoQRPendienteMozo.mesa || "Salón");
+            formData.append("producto", pedidoQRPendienteMozo.productos || "");
+            formData.append("nota", pedidoQRPendienteMozo.nota || "");
+            formData.append("mozoNombre", usuarioLogueadoNombre || "Mozo");
+            formData.append("total", Number(pedidoQRPendienteMozo.total || 0).toFixed(2));
+            formData.append("metodoPago", pedidoQRPendienteMozo.metodoPago || "Efectivo");
+            formData.append("tiempoEstimado", "15 min");
+            formData.append("mesaId", pedidoQRPendienteMozo.mesaId || "");
+            formData.append("_csrf", csrfToken);
+
+            fetch(ctx + "/pedidos", {
+                method: "POST",
+                headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+                body: formData.toString()
+            })
+            .then(function(r) { return r.json(); })
+            .then(function(res) {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fa-solid fa-paper-plane me-1"></i> Enviar a Cocina';
+                }
+                var modalConfirm = document.getElementById("modalConfirmarPedidoQRMozo");
+                if (modalConfirm) {
+                    var m = bootstrap.Modal.getInstance(modalConfirm);
+                    if (m) m.hide();
+                }
+
+                if (res.ok) {
+                    reproducirSonidoCampana();
+                    sincronizarKDS();
+                    cargarMesasSalon();
+                    try {
+                        if (canalComandasEnVivo) {
+                            canalComandasEnVivo.postMessage({ accion: "nueva_comanda", mesa: pedidoQRPendienteMozo.mesa, time: Date.now() });
+                            canalComandasEnVivo.postMessage({ accion: "pedido_qr_aprobado_cocina", mesa: pedidoQRPendienteMozo.mesa, time: Date.now() });
+                        }
+                        localStorage.setItem("fastorder_kds_sync_ping", Date.now());
+                        localStorage.setItem("fastorder_qr_aprobado_ping", JSON.stringify({ mesa: pedidoQRPendienteMozo.mesa, time: Date.now() }));
+                    } catch(e) {}
+                    pedidoQRPendienteMozo = null;
+                    alert("¡Pedido aprobado y enviado a cocina con éxito!");
+                } else {
+                    alert("Error al enviar a cocina: " + (res.mensaje || "Intente nuevamente"));
+                }
+            })
+            .catch(function(err) {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fa-solid fa-paper-plane me-1"></i> Enviar a Cocina';
+                }
+                alert("Error de conexión al enviar a cocina.");
+            });
         }
 
         function abrirModalTomarPedidoMesa() {
