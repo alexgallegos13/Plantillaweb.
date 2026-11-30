@@ -476,6 +476,10 @@
             background: var(--color-celeste);
             color: #ffffff;
         }
+        .btn-role-tab.active-cocina {
+            background: var(--color-morado);
+            color: #ffffff;
+        }
         .btn-role-tab.active-admin {
             background: var(--color-amarillo);
             color: #000000;
@@ -1418,11 +1422,11 @@
                 <!-- SIDEBAR SALÓN -->
                 <aside class="salon-sidebar">
                     <div>
-                        <!-- ROL ADMIN / CAJERO / MOZO -->
+                        <!-- ROL ADMIN / CAJERO / MOZO / COCINA -->
                         <div class="mb-3" style="width: 100%;">
                             <div class="salon-role-switch" style="width: 100%; display: flex; background: transparent; padding: 0; margin-bottom: 4px;">
-                                <button class="btn-role-tab ${rolUsuarioActivo == 'Mozo' ? 'active-mozo' : (rolUsuarioActivo == 'Cajero' ? 'active-cajero' : 'active-admin')}" id="btnRolActual" style="width: 100%; border-radius: 12px; cursor: default; font-weight: 800; font-size: 14px; padding: 9px 12px; display: flex; align-items: center; justify-content: center; gap: 8px;">
-                                    <i class="fa-solid ${rolUsuarioActivo == 'Mozo' ? 'fa-user-tie' : (rolUsuarioActivo == 'Cajero' ? 'fa-cash-register' : 'fa-shield-halved')}"></i>
+                                <button class="btn-role-tab ${rolUsuarioActivo == 'Mozo' ? 'active-mozo' : (rolUsuarioActivo == 'Cajero' ? 'active-cajero' : (rolUsuarioActivo == 'Cocina' ? 'active-cocina' : 'active-admin'))}" id="btnRolActual" style="width: 100%; border-radius: 12px; cursor: default; font-weight: 800; font-size: 14px; padding: 9px 12px; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                                    <i class="fa-solid ${rolUsuarioActivo == 'Mozo' ? 'fa-user-tie' : (rolUsuarioActivo == 'Cajero' ? 'fa-cash-register' : (rolUsuarioActivo == 'Cocina' ? 'fa-fire' : 'fa-shield-halved'))}"></i>
                                     <span>${rolUsuarioActivo}</span>
                                 </button>
                             </div>
@@ -5505,9 +5509,19 @@
         // =====================================================================
         // LOGICA DE SALÓN & MESAS
         // =====================================================================
-        // Persistencia indestructible del rol de pantalla (para soportar recargas con Command+R o F5)
-        var rolGuardadoLS = localStorage.getItem("fastorder_rol_pantalla_activo");
+        // El rol activo de pantalla se vincula y valida estrictamente con el rol autenticado de la sesión
         var rolBaseServidor = "${rolUsuarioActivo}".toLowerCase();
+        var rolGuardadoLS = localStorage.getItem("fastorder_rol_pantalla_activo");
+        var usuarioGuardadoIdLS = localStorage.getItem("fastorder_auth_user_id");
+        var currentUserId = "${empty sessionScope.usuario ? '' : sessionScope.usuario.idUsuario}";
+
+        // Si cambió el usuario logueado o no coincide con el guardado, resetear al rol del servidor
+        if (!usuarioGuardadoIdLS || usuarioGuardadoIdLS !== currentUserId) {
+            rolGuardadoLS = null;
+            localStorage.setItem("fastorder_auth_user_id", currentUserId);
+            localStorage.setItem("fastorder_rol_pantalla_activo", rolBaseServidor);
+        }
+
         var rolSalonActual = (rolGuardadoLS && rolGuardadoLS.trim() !== "") ? rolGuardadoLS.toLowerCase() : rolBaseServidor;
         var mesaSeleccionadaId = null;
 
@@ -5515,6 +5529,7 @@
             var rolElegido = (rol || rolSalonActual || "${rolUsuarioActivo}").toLowerCase();
             rolSalonActual = rolElegido;
             localStorage.setItem("fastorder_rol_pantalla_activo", rolElegido);
+            localStorage.setItem("fastorder_auth_user_id", currentUserId);
 
             var btnActual = document.getElementById("btnRolActual");
             var boxQR = document.getElementById("salonBoxQR");
