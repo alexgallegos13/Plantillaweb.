@@ -1,0 +1,10 @@
+<svg width="683" height="1237" viewBox="0 0 683 1237" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M507.095 1122.43C341.851 1245.01 85.4821 1275.65 -81.0625 1182.93C-766.246 741.977 -603.521 67.3044 -23.5471 3.27544C377.5 -41 62 499 468.5 522.999C780.5 541.42 713.65 969.202 507.095 1122.43Z" fill="url(#fastorder_blob_gradient)"/>
+    <defs>
+        <linearGradient id="fastorder_blob_gradient" x1="736.971" y1="0.695742" x2="446.537" y2="1434.82" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#1A6BFF"/>
+            <stop offset="0.393311" stop-color="#0050FF"/>
+            <stop offset="1" stop-color="#0038C7"/>
+        </linearGradient>
+    </defs>
+</svg>

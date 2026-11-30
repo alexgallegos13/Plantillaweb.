@@ -1,0 +1,998 @@
+19-Oct-2026 14:43:13.669 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Nombre de la versión del servidor: Apache Tomcat/10.1.19
+19-Oct-2026 14:43:13.670 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server built:                      Feb 14 2024 19:36:50 UTC
+19-Oct-2026 14:43:13.670 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Número de versión de servidor:     10.1.19.0
+19-Oct-2026 14:43:13.670 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Name:                           Mac OS X
+19-Oct-2026 14:43:13.670 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Versión de Systema Operativo:      27.0.1
+19-Oct-2026 14:43:13.670 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Arquitectura:                      aarch64
+19-Oct-2026 14:43:13.670 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Java Home:                         /Users/alwx/Library/Java/JavaVirtualMachines/openjdk-ea-28-ea+16-1181/Contents/Home
+19-Oct-2026 14:43:13.670 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Version:                       28-ea+16-1181
+19-Oct-2026 14:43:13.670 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Vededor JVM:                       Oracle Corporation
+19-Oct-2026 14:43:13.670 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_BASE:                     /Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19
+19-Oct-2026 14:43:13.670 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_HOME:                     /Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19
+19-Oct-2026 14:43:13.725 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             -Djava.util.logging.config.file=/Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19/conf/logging.properties
+19-Oct-2026 14:43:13.726 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             -Djava.util.logging.manager=org.apache.juli.ClassLoaderLogManager
+19-Oct-2026 14:43:13.726 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             -Djdk.tls.ephemeralDHKeySize=2048
+19-Oct-2026 14:43:13.726 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             -Djava.protocol.handler.pkgs=org.apache.catalina.webresources
+19-Oct-2026 14:43:13.726 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             -Dorg.apache.catalina.security.SecurityListener.UMASK=0027
+19-Oct-2026 14:43:13.726 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             --add-opens=java.base/java.lang=ALL-UNNAMED
+19-Oct-2026 14:43:13.726 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             --add-opens=java.base/java.io=ALL-UNNAMED
+19-Oct-2026 14:43:13.726 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             --add-opens=java.base/java.util=ALL-UNNAMED
+19-Oct-2026 14:43:13.726 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             --add-opens=java.base/java.util.concurrent=ALL-UNNAMED
+19-Oct-2026 14:43:13.726 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             --add-opens=java.rmi/sun.rmi.transport=ALL-UNNAMED
+19-Oct-2026 14:43:13.726 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             -Dcatalina.base=/Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19
+19-Oct-2026 14:43:13.726 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             -Dcatalina.home=/Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19
+19-Oct-2026 14:43:13.726 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             -Djava.io.tmpdir=/Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19/temp
+19-Oct-2026 14:43:13.731 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent La biblioteca nativa de Apache Tomcat basada en ARP que permite un rendimiento óptimo en entornos de desarrollo no ha sido hallada en java.library.path: [/Users/alwx/Library/Java/Extensions:/Library/Java/Extensions:/Network/Library/Java/Extensions:/System/Library/Java/Extensions:/usr/lib/java:.]
+19-Oct-2026 14:43:13.826 INFO [main] org.apache.coyote.AbstractProtocol.init Inicializando el manejador de protocolo ["http-nio-8081"]
+
+19-Oct-2026 14:43:13.856 INFO [main] org.apache.catalina.startup.Catalina.load Server initialization in [276] milliseconds
+19-Oct-2026 14:43:13.870 INFO [main] org.apache.catalina.core.StandardService.startInternal Arrancando servicio [Catalina]
+19-Oct-2026 14:43:13.870 INFO [main] org.apache.catalina.core.StandardEngine.startInternal Starting Servlet engine: [Apache Tomcat/10.1.19]
+19-Oct-2026 14:43:13.880 INFO [main] org.apache.catalina.startup.HostConfig.deployWAR Despliegue del archivo [/Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19/webapps/Plantillaweb.war] de la aplicación web
+19-Oct-2026 14:43:13.885 INFO [main] org.apache.catalina.startup.ExpandWar.expand An expanded directory [/Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19/webapps/Plantillaweb] was found with a last modified time that did not match the associated WAR. It will be deleted.
+19-Oct-2026 14:43:14.342 INFO [main] org.apache.jasper.servlet.TldScanner.scanJars Al menos un JAR, que se ha explorado buscando TLDs, aún no contenía TLDs. Activar historial de depuración para este historiador para una completa lista de los JARs que fueron explorados y de los que nos se halló TLDs. Saltarse JARs no necesarios durante la exploración puede dar lugar a una mejora de tiempo significativa en el arranque y compilación de JSP .
+19-Oct-2026 14:43:14.356 INFO [main] org.apache.catalina.startup.HostConfig.deployWAR Deployment of web application archive [/Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19/webapps/Plantillaweb.war] has finished in [475] ms
+19-Oct-2026 14:43:14.357 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Desplegando el directorio [/Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19/webapps/docs] de la aplicación web
+19-Oct-2026 14:43:14.362 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [/Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19/webapps/docs] has finished in [5] ms
+19-Oct-2026 14:43:14.362 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Desplegando el directorio [/Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19/webapps/manager] de la aplicación web
+19-Oct-2026 14:43:14.371 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [/Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19/webapps/manager] has finished in [9] ms
+19-Oct-2026 14:43:14.371 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Desplegando el directorio [/Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19/webapps/examples] de la aplicación web
+19-Oct-2026 14:43:14.424 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [/Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19/webapps/examples] has finished in [53] ms
+19-Oct-2026 14:43:14.424 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Desplegando el directorio [/Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19/webapps/ROOT] de la aplicación web
+19-Oct-2026 14:43:14.428 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [/Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19/webapps/ROOT] has finished in [4] ms
+19-Oct-2026 14:43:14.428 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Desplegando el directorio [/Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19/webapps/host-manager] de la aplicación web
+19-Oct-2026 14:43:14.433 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [/Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19/webapps/host-manager] has finished in [5] ms
+19-Oct-2026 14:43:14.435 INFO [main] org.apache.coyote.AbstractProtocol.start Starting ProtocolHandler ["http-nio-8081"]
+19-Oct-2026 14:43:14.439 INFO [main] org.apache.catalina.startup.Catalina.start Server startup in [581] milliseconds
+19-Oct-2026 17:06:16.866 INFO [Thread-1] org.apache.coyote.AbstractProtocol.pause Pausing ProtocolHandler ["http-nio-8081"]
+19-Oct-2026 17:06:16.870 INFO [Thread-1] org.apache.catalina.core.StandardService.stopInternal Parando servicio [Catalina]
+19-Oct-2026 17:06:16.891 WARNING [Thread-1] org.apache.catalina.loader.WebappClassLoaderBase.clearReferencesJdbc La aplicación web [Plantillaweb] registró el conductor JDBC [com.microsoft.sqlserver.jdbc.SQLServerDriver] pero falló al anular el registro mientras la aplicación web estaba parada. Para prevenir un fallo de memoria, se ha anulado el registro del conductor JDBC por la fuerza.
+19-Oct-2026 17:06:16.893 INFO [Thread-1] org.apache.coyote.AbstractProtocol.stop Stopping ProtocolHandler ["http-nio-8081"]
+19-Oct-2026 17:06:16.898 INFO [Thread-1] org.apache.coyote.AbstractProtocol.destroy Destroying ProtocolHandler ["http-nio-8081"]
+19-Oct-2026 17:19:09.594 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Nombre de la versión del servidor: Apache Tomcat/10.1.19
+19-Oct-2026 17:19:09.595 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server built:                      Feb 14 2024 19:36:50 UTC
+19-Oct-2026 17:19:09.596 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Número de versión de servidor:     10.1.19.0
+19-Oct-2026 17:19:09.596 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Name:                           Mac OS X
+19-Oct-2026 17:19:09.596 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Versión de Systema Operativo:      27.0.1
+19-Oct-2026 17:19:09.596 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Arquitectura:                      aarch64
+19-Oct-2026 17:19:09.596 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Java Home:                         /Users/alwx/Library/Java/JavaVirtualMachines/openjdk-ea-28-ea+16-1181/Contents/Home
+19-Oct-2026 17:19:09.596 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Version:                       28-ea+16-1181
+19-Oct-2026 17:19:09.596 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Vededor JVM:                       Oracle Corporation
+19-Oct-2026 17:19:09.596 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_BASE:                     /Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19
+19-Oct-2026 17:19:09.596 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_HOME:                     /Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19
+19-Oct-2026 17:19:09.630 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             -Djava.util.logging.config.file=/Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19/conf/logging.properties
+19-Oct-2026 17:19:09.630 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             -Djava.util.logging.manager=org.apache.juli.ClassLoaderLogManager
+19-Oct-2026 17:19:09.630 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             -Djdk.tls.ephemeralDHKeySize=2048
+19-Oct-2026 17:19:09.630 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             -Djava.protocol.handler.pkgs=org.apache.catalina.webresources
+19-Oct-2026 17:19:09.630 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             -Dorg.apache.catalina.security.SecurityListener.UMASK=0027
+19-Oct-2026 17:19:09.630 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             --add-opens=java.base/java.lang=ALL-UNNAMED
+19-Oct-2026 17:19:09.630 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             --add-opens=java.base/java.io=ALL-UNNAMED
+19-Oct-2026 17:19:09.630 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             --add-opens=java.base/java.util=ALL-UNNAMED
+19-Oct-2026 17:19:09.630 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             --add-opens=java.base/java.util.concurrent=ALL-UNNAMED
+19-Oct-2026 17:19:09.630 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             --add-opens=java.rmi/sun.rmi.transport=ALL-UNNAMED
+19-Oct-2026 17:19:09.630 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             -Dcatalina.base=/Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19
+19-Oct-2026 17:19:09.630 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             -Dcatalina.home=/Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19
+19-Oct-2026 17:19:09.630 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             -Djava.io.tmpdir=/Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19/temp
+19-Oct-2026 17:19:09.635 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent La biblioteca nativa de Apache Tomcat basada en ARP que permite un rendimiento óptimo en entornos de desarrollo no ha sido hallada en java.library.path: [/Users/alwx/Library/Java/Extensions:/Library/Java/Extensions:/Network/Library/Java/Extensions:/System/Library/Java/Extensions:/usr/lib/java:.]
+19-Oct-2026 17:19:09.736 INFO [main] org.apache.coyote.AbstractProtocol.init Inicializando el manejador de protocolo ["http-nio-8081"]
+
+19-Oct-2026 17:19:09.765 INFO [main] org.apache.catalina.startup.Catalina.load Server initialization in [276] milliseconds
+19-Oct-2026 17:19:09.778 INFO [main] org.apache.catalina.core.StandardService.startInternal Arrancando servicio [Catalina]
+19-Oct-2026 17:19:09.779 INFO [main] org.apache.catalina.core.StandardEngine.startInternal Starting Servlet engine: [Apache Tomcat/10.1.19]
+19-Oct-2026 17:19:09.789 INFO [main] org.apache.catalina.startup.HostConfig.deployWAR Despliegue del archivo [/Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19/webapps/Plantillaweb.war] de la aplicación web
+19-Oct-2026 17:19:10.201 INFO [main] org.apache.jasper.servlet.TldScanner.scanJars Al menos un JAR, que se ha explorado buscando TLDs, aún no contenía TLDs. Activar historial de depuración para este historiador para una completa lista de los JARs que fueron explorados y de los que nos se halló TLDs. Saltarse JARs no necesarios durante la exploración puede dar lugar a una mejora de tiempo significativa en el arranque y compilación de JSP .
+19-Oct-2026 17:19:10.217 INFO [main] org.apache.catalina.startup.HostConfig.deployWAR Deployment of web application archive [/Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19/webapps/Plantillaweb.war] has finished in [426] ms
+19-Oct-2026 17:19:10.217 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Desplegando el directorio [/Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19/webapps/docs] de la aplicación web
+19-Oct-2026 17:19:10.223 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [/Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19/webapps/docs] has finished in [6] ms
+19-Oct-2026 17:19:10.223 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Desplegando el directorio [/Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19/webapps/manager] de la aplicación web
+19-Oct-2026 17:19:10.235 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [/Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19/webapps/manager] has finished in [12] ms
+19-Oct-2026 17:19:10.235 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Desplegando el directorio [/Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19/webapps/examples] de la aplicación web
+19-Oct-2026 17:19:10.287 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [/Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19/webapps/examples] has finished in [52] ms
+19-Oct-2026 17:19:10.288 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Desplegando el directorio [/Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19/webapps/ROOT] de la aplicación web
+19-Oct-2026 17:19:10.292 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [/Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19/webapps/ROOT] has finished in [4] ms
+19-Oct-2026 17:19:10.292 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Desplegando el directorio [/Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19/webapps/host-manager] de la aplicación web
+19-Oct-2026 17:19:10.297 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [/Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19/webapps/host-manager] has finished in [5] ms
+19-Oct-2026 17:19:10.298 INFO [main] org.apache.coyote.AbstractProtocol.start Starting ProtocolHandler ["http-nio-8081"]
+19-Oct-2026 17:19:10.302 INFO [main] org.apache.catalina.startup.Catalina.start Server startup in [536] milliseconds
+19-Oct-2026 17:27:13.959 SEVERE [http-nio-8081-exec-1] com.example.plantillaweb.controller.PersonaServlet.doGet Error consultando personas
+	com.microsoft.sqlserver.jdbc.SQLServerException: Invalid column name 'email'.
+		at com.microsoft.sqlserver.jdbc.SQLServerException.makeFromDatabaseError(SQLServerException.java:278)
+		at com.microsoft.sqlserver.jdbc.SQLServerStatement.getNextResult(SQLServerStatement.java:1788)
+		at com.microsoft.sqlserver.jdbc.SQLServerPreparedStatement.doExecutePreparedStatement(SQLServerPreparedStatement.java:688)
+		at com.microsoft.sqlserver.jdbc.SQLServerPreparedStatement$PrepStmtExecCmd.doExecute(SQLServerPreparedStatement.java:607)
+		at com.microsoft.sqlserver.jdbc.TDSCommand.execute(IOBuffer.java:7825)
+		at com.microsoft.sqlserver.jdbc.SQLServerConnection.executeCommand(SQLServerConnection.java:4828)
+		at com.microsoft.sqlserver.jdbc.SQLServerStatement.executeCommand(SQLServerStatement.java:321)
+		at com.microsoft.sqlserver.jdbc.SQLServerStatement.executeStatement(SQLServerStatement.java:253)
+		at com.microsoft.sqlserver.jdbc.SQLServerPreparedStatement.executeQuery(SQLServerPreparedStatement.java:521)
+		at com.example.plantillaweb.dao.PersonaDAO.listar(PersonaDAO.java:40)
+		at com.example.plantillaweb.controller.PersonaServlet.mostrarLista(PersonaServlet.java:72)
+		at com.example.plantillaweb.controller.PersonaServlet.doGet(PersonaServlet.java:36)
+		at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:564)
+		at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+		at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:205)
+		at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+		at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+		at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+		at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+		at com.example.plantillaweb.filter.CsrfFilter.doFilter(CsrfFilter.java:53)
+		at jakarta.servlet.http.HttpFilter.doFilter(HttpFilter.java:53)
+		at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+		at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+		at com.example.plantillaweb.filter.AuthFilter.doFilter(AuthFilter.java:69)
+		at jakarta.servlet.http.HttpFilter.doFilter(HttpFilter.java:53)
+		at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+		at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+		at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+		at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+		at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:482)
+		at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+		at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+		at org.apache.catalina.valves.AbstractAccessLogValve.invoke(AbstractAccessLogValve.java:673)
+		at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+		at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+		at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:391)
+		at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+		at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:896)
+		at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1744)
+		at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+		at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1191)
+		at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+		at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+		at java.base/java.lang.Thread.run(Thread.java:1552)
+19-Oct-2026 17:36:14.887 SEVERE [http-nio-8081-exec-3] com.example.plantillaweb.controller.DashboardServlet.doGet Error cargando los totales del dashboard
+	com.microsoft.sqlserver.jdbc.SQLServerException: La conexión se ha perdido y no es posible recuperarla. El controlador cliente intentó recuperar la conexión una o más veces sin conseguirlo. Aumente el valor de ConnectRetryCount para aumentar el número de intentos de recuperación.
+		at com.microsoft.sqlserver.jdbc.ReconnectThread.run(IdleConnectionResiliency.java:529)
+	Caused by: com.microsoft.sqlserver.jdbc.SQLServerException: No se pudo realizar la conexión TCP/IP al host localhost, puerto 1433. Error: "Connection refused (connect failed). Verifique las propiedades de conexión, compruebe que hay una instancia de SQL Server ejecutándose en el host y aceptando las conexiones TCP/IP en el puerto y compruebe que no hay ningún firewall bloqueando las conexiones TCP en el puerto.".
+		at com.microsoft.sqlserver.jdbc.SQLServerException.makeFromDriverError(SQLServerException.java:250)
+		at com.microsoft.sqlserver.jdbc.SQLServerException.convertConnectExceptionToSQLServerException(SQLServerException.java:316)
+		at com.microsoft.sqlserver.jdbc.SocketFinder.findSocket(IOBuffer.java:2611)
+		at com.microsoft.sqlserver.jdbc.TDSChannel.open(IOBuffer.java:736)
+		at com.microsoft.sqlserver.jdbc.SQLServerConnection.connectHelper(SQLServerConnection.java:4201)
+		at com.microsoft.sqlserver.jdbc.SQLServerConnection.login(SQLServerConnection.java:3817)
+		at com.microsoft.sqlserver.jdbc.SQLServerConnection.connectInternal(SQLServerConnection.java:3595)
+		at com.microsoft.sqlserver.jdbc.SQLServerConnection.connect(SQLServerConnection.java:2286)
+		at com.microsoft.sqlserver.jdbc.ReconnectThread.run(IdleConnectionResiliency.java:465)
+19-Oct-2026 17:53:31.370 SEVERE [http-nio-8081-exec-10] com.example.plantillaweb.controller.ProductoServlet.doGet Error consultando productos
+	com.microsoft.sqlserver.jdbc.SQLServerException: La conexión está cerrada.
+		at com.microsoft.sqlserver.jdbc.SQLServerException.makeFromDriverError(SQLServerException.java:250)
+		at com.microsoft.sqlserver.jdbc.SQLServerConnection.checkClosed(SQLServerConnection.java:2158)
+		at com.microsoft.sqlserver.jdbc.SQLServerConnection.prepareStatement(SQLServerConnection.java:5451)
+		at com.microsoft.sqlserver.jdbc.SQLServerConnection.prepareStatement(SQLServerConnection.java:5058)
+		at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+		at java.base/java.lang.reflect.Method.invoke(Method.java:583)
+		at com.example.plantillaweb.config.Conexion$1.invoke(Conexion.java:94)
+		at jdk.proxy3/jdk.proxy3.$Proxy13.prepareStatement(Unknown Source)
+		at com.example.plantillaweb.dao.ProductoDAO.listar(ProductoDAO.java:28)
+		at com.example.plantillaweb.controller.ProductoServlet.mostrarLista(ProductoServlet.java:64)
+		at com.example.plantillaweb.controller.ProductoServlet.doGet(ProductoServlet.java:31)
+		at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:564)
+		at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+		at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:205)
+		at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+		at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+		at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+		at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+		at com.example.plantillaweb.filter.CsrfFilter.doFilter(CsrfFilter.java:53)
+		at jakarta.servlet.http.HttpFilter.doFilter(HttpFilter.java:53)
+		at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+		at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+		at com.example.plantillaweb.filter.AuthFilter.doFilter(AuthFilter.java:69)
+		at jakarta.servlet.http.HttpFilter.doFilter(HttpFilter.java:53)
+		at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+		at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+		at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+		at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+		at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:482)
+		at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+		at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+		at org.apache.catalina.valves.AbstractAccessLogValve.invoke(AbstractAccessLogValve.java:673)
+		at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+		at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+		at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:391)
+		at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+		at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:896)
+		at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1744)
+		at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+		at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1191)
+		at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+		at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+		at java.base/java.lang.Thread.run(Thread.java:1552)
+19-Oct-2026 17:53:31.383 SEVERE [http-nio-8081-exec-4] com.example.plantillaweb.controller.DashboardServlet.doGet Error cargando los totales del dashboard
+	com.microsoft.sqlserver.jdbc.SQLServerException: La conexión se ha perdido y no es posible recuperarla. El controlador cliente intentó recuperar la conexión una o más veces sin conseguirlo. Aumente el valor de ConnectRetryCount para aumentar el número de intentos de recuperación.
+		at com.microsoft.sqlserver.jdbc.ReconnectThread.run(IdleConnectionResiliency.java:529)
+	Caused by: com.microsoft.sqlserver.jdbc.SQLServerException: No se pudo realizar la conexión TCP/IP al host localhost, puerto 1433. Error: "Connection refused (connect failed). Verifique las propiedades de conexión, compruebe que hay una instancia de SQL Server ejecutándose en el host y aceptando las conexiones TCP/IP en el puerto y compruebe que no hay ningún firewall bloqueando las conexiones TCP en el puerto.".
+		at com.microsoft.sqlserver.jdbc.SQLServerException.makeFromDriverError(SQLServerException.java:250)
+		at com.microsoft.sqlserver.jdbc.SQLServerException.convertConnectExceptionToSQLServerException(SQLServerException.java:316)
+		at com.microsoft.sqlserver.jdbc.SocketFinder.findSocket(IOBuffer.java:2611)
+		at com.microsoft.sqlserver.jdbc.TDSChannel.open(IOBuffer.java:736)
+		at com.microsoft.sqlserver.jdbc.SQLServerConnection.connectHelper(SQLServerConnection.java:4201)
+		at com.microsoft.sqlserver.jdbc.SQLServerConnection.login(SQLServerConnection.java:3817)
+		at com.microsoft.sqlserver.jdbc.SQLServerConnection.connectInternal(SQLServerConnection.java:3595)
+		at com.microsoft.sqlserver.jdbc.SQLServerConnection.connect(SQLServerConnection.java:2286)
+		at com.microsoft.sqlserver.jdbc.ReconnectThread.run(IdleConnectionResiliency.java:465)
+19-Oct-2026 17:53:41.105 SEVERE [http-nio-8081-exec-7] com.example.plantillaweb.controller.LoginServlet.doPost Error consultando el usuario en el login
+	com.microsoft.sqlserver.jdbc.SQLServerException: La conexión se ha perdido y no es posible recuperarla. El controlador cliente intentó recuperar la conexión una o más veces sin conseguirlo. Aumente el valor de ConnectRetryCount para aumentar el número de intentos de recuperación.
+		at com.microsoft.sqlserver.jdbc.ReconnectThread.run(IdleConnectionResiliency.java:529)
+	Caused by: com.microsoft.sqlserver.jdbc.SQLServerException: No se pudo realizar la conexión TCP/IP al host localhost, puerto 1433. Error: "Connection refused (connect failed). Verifique las propiedades de conexión, compruebe que hay una instancia de SQL Server ejecutándose en el host y aceptando las conexiones TCP/IP en el puerto y compruebe que no hay ningún firewall bloqueando las conexiones TCP en el puerto.".
+		at com.microsoft.sqlserver.jdbc.SQLServerException.makeFromDriverError(SQLServerException.java:250)
+		at com.microsoft.sqlserver.jdbc.SQLServerException.convertConnectExceptionToSQLServerException(SQLServerException.java:316)
+		at com.microsoft.sqlserver.jdbc.SocketFinder.findSocket(IOBuffer.java:2611)
+		at com.microsoft.sqlserver.jdbc.TDSChannel.open(IOBuffer.java:736)
+		at com.microsoft.sqlserver.jdbc.SQLServerConnection.connectHelper(SQLServerConnection.java:4201)
+		at com.microsoft.sqlserver.jdbc.SQLServerConnection.login(SQLServerConnection.java:3817)
+		at com.microsoft.sqlserver.jdbc.SQLServerConnection.connectInternal(SQLServerConnection.java:3595)
+		at com.microsoft.sqlserver.jdbc.SQLServerConnection.connect(SQLServerConnection.java:2286)
+		at com.microsoft.sqlserver.jdbc.ReconnectThread.run(IdleConnectionResiliency.java:465)
+19-Oct-2026 17:58:04.445 SEVERE [http-nio-8081-exec-8] com.example.plantillaweb.controller.LoginServlet.doPost Error consultando el usuario en el login
+	com.microsoft.sqlserver.jdbc.SQLServerException: La conexión se ha perdido y no es posible recuperarla. El controlador cliente intentó recuperar la conexión una o más veces sin conseguirlo. Aumente el valor de ConnectRetryCount para aumentar el número de intentos de recuperación.
+		at com.microsoft.sqlserver.jdbc.ReconnectThread.run(IdleConnectionResiliency.java:529)
+	Caused by: com.microsoft.sqlserver.jdbc.SQLServerException: No se pudo realizar la conexión TCP/IP al host localhost, puerto 1433. Error: "Connection refused (connect failed). Verifique las propiedades de conexión, compruebe que hay una instancia de SQL Server ejecutándose en el host y aceptando las conexiones TCP/IP en el puerto y compruebe que no hay ningún firewall bloqueando las conexiones TCP en el puerto.".
+		at com.microsoft.sqlserver.jdbc.SQLServerException.makeFromDriverError(SQLServerException.java:250)
+		at com.microsoft.sqlserver.jdbc.SQLServerException.convertConnectExceptionToSQLServerException(SQLServerException.java:316)
+		at com.microsoft.sqlserver.jdbc.SocketFinder.findSocket(IOBuffer.java:2611)
+		at com.microsoft.sqlserver.jdbc.TDSChannel.open(IOBuffer.java:736)
+		at com.microsoft.sqlserver.jdbc.SQLServerConnection.connectHelper(SQLServerConnection.java:4201)
+		at com.microsoft.sqlserver.jdbc.SQLServerConnection.login(SQLServerConnection.java:3817)
+		at com.microsoft.sqlserver.jdbc.SQLServerConnection.connectInternal(SQLServerConnection.java:3595)
+		at com.microsoft.sqlserver.jdbc.SQLServerConnection.connect(SQLServerConnection.java:2286)
+		at com.microsoft.sqlserver.jdbc.ReconnectThread.run(IdleConnectionResiliency.java:465)
+19-Oct-2026 17:59:00.429 SEVERE [http-nio-8081-exec-8] com.example.plantillaweb.controller.LoginServlet.doPost Error consultando el usuario en el login
+	com.microsoft.sqlserver.jdbc.SQLServerException: La conexión se ha perdido y no es posible recuperarla. El controlador cliente intentó recuperar la conexión una o más veces sin conseguirlo. Aumente el valor de ConnectRetryCount para aumentar el número de intentos de recuperación.
+		at com.microsoft.sqlserver.jdbc.ReconnectThread.run(IdleConnectionResiliency.java:529)
+	Caused by: com.microsoft.sqlserver.jdbc.SQLServerException: No se pudo realizar la conexión TCP/IP al host localhost, puerto 1433. Error: "Connection refused (connect failed). Verifique las propiedades de conexión, compruebe que hay una instancia de SQL Server ejecutándose en el host y aceptando las conexiones TCP/IP en el puerto y compruebe que no hay ningún firewall bloqueando las conexiones TCP en el puerto.".
+		at com.microsoft.sqlserver.jdbc.SQLServerException.makeFromDriverError(SQLServerException.java:250)
+		at com.microsoft.sqlserver.jdbc.SQLServerException.convertConnectExceptionToSQLServerException(SQLServerException.java:316)
+		at com.microsoft.sqlserver.jdbc.SocketFinder.findSocket(IOBuffer.java:2611)
+		at com.microsoft.sqlserver.jdbc.TDSChannel.open(IOBuffer.java:736)
+		at com.microsoft.sqlserver.jdbc.SQLServerConnection.connectHelper(SQLServerConnection.java:4201)
+		at com.microsoft.sqlserver.jdbc.SQLServerConnection.login(SQLServerConnection.java:3817)
+		at com.microsoft.sqlserver.jdbc.SQLServerConnection.connectInternal(SQLServerConnection.java:3595)
+		at com.microsoft.sqlserver.jdbc.SQLServerConnection.connect(SQLServerConnection.java:2286)
+		at com.microsoft.sqlserver.jdbc.ReconnectThread.run(IdleConnectionResiliency.java:465)
+19-Oct-2026 18:00:43.238 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Nombre de la versión del servidor: Apache Tomcat/10.1.19
+19-Oct-2026 18:00:43.239 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server built:                      Feb 14 2024 19:36:50 UTC
+19-Oct-2026 18:00:43.239 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Número de versión de servidor:     10.1.19.0
+19-Oct-2026 18:00:43.239 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Name:                           Mac OS X
+19-Oct-2026 18:00:43.239 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Versión de Systema Operativo:      27.0.1
+19-Oct-2026 18:00:43.239 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Arquitectura:                      aarch64
+19-Oct-2026 18:00:43.239 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Java Home:                         /Users/alwx/Library/Java/JavaVirtualMachines/openjdk-ea-28-ea+16-1181/Contents/Home
+19-Oct-2026 18:00:43.239 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Version:                       28-ea+16-1181
+19-Oct-2026 18:00:43.239 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Vededor JVM:                       Oracle Corporation
+19-Oct-2026 18:00:43.239 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_BASE:                     /Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19
+19-Oct-2026 18:00:43.239 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_HOME:                     /Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19
+19-Oct-2026 18:00:43.245 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             -Djava.util.logging.config.file=/Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19/conf/logging.properties
+19-Oct-2026 18:00:43.245 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             -Djava.util.logging.manager=org.apache.juli.ClassLoaderLogManager
+19-Oct-2026 18:00:43.245 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             -Djdk.tls.ephemeralDHKeySize=2048
+19-Oct-2026 18:00:43.245 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             -Djava.protocol.handler.pkgs=org.apache.catalina.webresources
+19-Oct-2026 18:00:43.245 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             -Dorg.apache.catalina.security.SecurityListener.UMASK=0027
+19-Oct-2026 18:00:43.245 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             --add-opens=java.base/java.lang=ALL-UNNAMED
+19-Oct-2026 18:00:43.245 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             --add-opens=java.base/java.io=ALL-UNNAMED
+19-Oct-2026 18:00:43.245 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             --add-opens=java.base/java.util=ALL-UNNAMED
+19-Oct-2026 18:00:43.245 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             --add-opens=java.base/java.util.concurrent=ALL-UNNAMED
+19-Oct-2026 18:00:43.245 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             --add-opens=java.rmi/sun.rmi.transport=ALL-UNNAMED
+19-Oct-2026 18:00:43.245 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             -Dcatalina.base=/Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19
+19-Oct-2026 18:00:43.245 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             -Dcatalina.home=/Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19
+19-Oct-2026 18:00:43.245 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             -Djava.io.tmpdir=/Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19/temp
+19-Oct-2026 18:00:43.249 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent La biblioteca nativa de Apache Tomcat basada en ARP que permite un rendimiento óptimo en entornos de desarrollo no ha sido hallada en java.library.path: [/Users/alwx/Library/Java/Extensions:/Library/Java/Extensions:/Network/Library/Java/Extensions:/System/Library/Java/Extensions:/usr/lib/java:.]
+19-Oct-2026 18:00:43.361 INFO [main] org.apache.coyote.AbstractProtocol.init Inicializando el manejador de protocolo ["http-nio-8081"]
+
+19-Oct-2026 18:00:43.375 SEVERE [main] org.apache.catalina.util.LifecycleBase.handleSubClassException Fallo al iniciar el componente [Connector["http-nio-8081"]]
+	org.apache.catalina.LifecycleException: Falló la inicialización del manejador de protocolo
+		at org.apache.catalina.connector.Connector.initInternal(Connector.java:1015)
+		at org.apache.catalina.util.LifecycleBase.init(LifecycleBase.java:127)
+		at org.apache.catalina.core.StandardService.initInternal(StandardService.java:554)
+		at org.apache.catalina.util.LifecycleBase.init(LifecycleBase.java:127)
+		at org.apache.catalina.core.StandardServer.initInternal(StandardServer.java:1017)
+		at org.apache.catalina.util.LifecycleBase.init(LifecycleBase.java:127)
+		at org.apache.catalina.startup.Catalina.load(Catalina.java:708)
+		at org.apache.catalina.startup.Catalina.load(Catalina.java:731)
+		at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+		at java.base/java.lang.reflect.Method.invoke(Method.java:583)
+		at org.apache.catalina.startup.Bootstrap.load(Bootstrap.java:302)
+		at org.apache.catalina.startup.Bootstrap.main(Bootstrap.java:475)
+	Caused by: java.net.BindException: Address already in use
+		at java.base/sun.nio.ch.Net.bind0(Native Method)
+		at java.base/sun.nio.ch.Net.bind(Net.java:525)
+		at java.base/sun.nio.ch.ServerSocketChannelImpl.netBind(ServerSocketChannelImpl.java:333)
+		at java.base/sun.nio.ch.ServerSocketChannelImpl.bind(ServerSocketChannelImpl.java:296)
+		at org.apache.tomcat.util.net.NioEndpoint.initServerSocket(NioEndpoint.java:247)
+		at org.apache.tomcat.util.net.NioEndpoint.bind(NioEndpoint.java:202)
+		at org.apache.tomcat.util.net.AbstractEndpoint.bindWithCleanup(AbstractEndpoint.java:1282)
+		at org.apache.tomcat.util.net.AbstractEndpoint.init(AbstractEndpoint.java:1295)
+		at org.apache.coyote.AbstractProtocol.init(AbstractProtocol.java:624)
+		at org.apache.coyote.http11.AbstractHttp11Protocol.init(AbstractHttp11Protocol.java:77)
+		at org.apache.catalina.connector.Connector.initInternal(Connector.java:1013)
+		... 11 more
+19-Oct-2026 18:00:43.375 INFO [main] org.apache.catalina.startup.Catalina.load Server initialization in [217] milliseconds
+19-Oct-2026 18:00:43.407 INFO [main] org.apache.catalina.core.StandardService.startInternal Arrancando servicio [Catalina]
+19-Oct-2026 18:00:43.407 INFO [main] org.apache.catalina.core.StandardEngine.startInternal Starting Servlet engine: [Apache Tomcat/10.1.19]
+19-Oct-2026 18:00:43.420 INFO [main] org.apache.catalina.startup.HostConfig.deployWAR Despliegue del archivo [/Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19/webapps/Plantillaweb.war] de la aplicación web
+19-Oct-2026 18:00:43.855 INFO [main] org.apache.jasper.servlet.TldScanner.scanJars Al menos un JAR, que se ha explorado buscando TLDs, aún no contenía TLDs. Activar historial de depuración para este historiador para una completa lista de los JARs que fueron explorados y de los que nos se halló TLDs. Saltarse JARs no necesarios durante la exploración puede dar lugar a una mejora de tiempo significativa en el arranque y compilación de JSP .
+19-Oct-2026 18:00:43.875 INFO [main] org.apache.catalina.startup.HostConfig.deployWAR Deployment of web application archive [/Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19/webapps/Plantillaweb.war] has finished in [454] ms
+19-Oct-2026 18:00:43.876 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Desplegando el directorio [/Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19/webapps/docs] de la aplicación web
+19-Oct-2026 18:00:43.882 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [/Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19/webapps/docs] has finished in [6] ms
+19-Oct-2026 18:00:43.883 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Desplegando el directorio [/Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19/webapps/manager] de la aplicación web
+19-Oct-2026 18:00:43.893 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [/Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19/webapps/manager] has finished in [9] ms
+19-Oct-2026 18:00:43.893 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Desplegando el directorio [/Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19/webapps/examples] de la aplicación web
+19-Oct-2026 18:00:43.966 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [/Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19/webapps/examples] has finished in [72] ms
+19-Oct-2026 18:00:43.966 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Desplegando el directorio [/Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19/webapps/ROOT] de la aplicación web
+19-Oct-2026 18:00:43.984 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [/Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19/webapps/ROOT] has finished in [18] ms
+19-Oct-2026 18:00:43.984 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Desplegando el directorio [/Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19/webapps/host-manager] de la aplicación web
+19-Oct-2026 18:00:43.992 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [/Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19/webapps/host-manager] has finished in [8] ms
+19-Oct-2026 18:00:43.993 INFO [main] org.apache.catalina.startup.Catalina.start Server startup in [616] milliseconds
+19-Oct-2026 18:00:43.996 SEVERE [main] org.apache.catalina.core.StandardServer.await Failed to create server shutdown socket on address [localhost] and port [8006] (base port [8006] and offset [0])
+	java.net.BindException: Address already in use
+		at java.base/sun.nio.ch.Net.bind0(Native Method)
+		at java.base/sun.nio.ch.Net.bind(Net.java:525)
+		at java.base/sun.nio.ch.Net.bind(Net.java:514)
+		at java.base/sun.nio.ch.NioSocketImpl.bind(NioSocketImpl.java:641)
+		at java.base/java.net.ServerSocket.bind(ServerSocket.java:326)
+		at java.base/java.net.ServerSocket.<init>(ServerSocket.java:222)
+		at org.apache.catalina.core.StandardServer.await(StandardServer.java:577)
+		at org.apache.catalina.startup.Catalina.await(Catalina.java:847)
+		at org.apache.catalina.startup.Catalina.start(Catalina.java:795)
+		at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+		at java.base/java.lang.reflect.Method.invoke(Method.java:583)
+		at org.apache.catalina.startup.Bootstrap.start(Bootstrap.java:345)
+		at org.apache.catalina.startup.Bootstrap.main(Bootstrap.java:476)
+19-Oct-2026 18:00:43.997 INFO [main] org.apache.coyote.AbstractProtocol.pause Pausing ProtocolHandler ["http-nio-8081"]
+19-Oct-2026 18:00:43.997 INFO [main] org.apache.catalina.core.StandardService.stopInternal Parando servicio [Catalina]
+19-Oct-2026 18:00:44.004 INFO [main] org.apache.coyote.AbstractProtocol.stop Stopping ProtocolHandler ["http-nio-8081"]
+19-Oct-2026 18:00:44.004 INFO [main] org.apache.coyote.AbstractProtocol.destroy Destroying ProtocolHandler ["http-nio-8081"]
+19-Oct-2026 18:00:59.460 SEVERE [http-nio-8081-exec-2] com.example.plantillaweb.controller.LoginServlet.doPost Error consultando el usuario en el login
+	com.microsoft.sqlserver.jdbc.SQLServerException: La conexión se ha perdido y no es posible recuperarla. El controlador cliente intentó recuperar la conexión una o más veces sin conseguirlo. Aumente el valor de ConnectRetryCount para aumentar el número de intentos de recuperación.
+		at com.microsoft.sqlserver.jdbc.ReconnectThread.run(IdleConnectionResiliency.java:529)
+	Caused by: com.microsoft.sqlserver.jdbc.SQLServerException: No se pudo realizar la conexión TCP/IP al host localhost, puerto 1433. Error: "Connection refused (connect failed). Verifique las propiedades de conexión, compruebe que hay una instancia de SQL Server ejecutándose en el host y aceptando las conexiones TCP/IP en el puerto y compruebe que no hay ningún firewall bloqueando las conexiones TCP en el puerto.".
+		at com.microsoft.sqlserver.jdbc.SQLServerException.makeFromDriverError(SQLServerException.java:250)
+		at com.microsoft.sqlserver.jdbc.SQLServerException.convertConnectExceptionToSQLServerException(SQLServerException.java:316)
+		at com.microsoft.sqlserver.jdbc.SocketFinder.findSocket(IOBuffer.java:2611)
+		at com.microsoft.sqlserver.jdbc.TDSChannel.open(IOBuffer.java:736)
+		at com.microsoft.sqlserver.jdbc.SQLServerConnection.connectHelper(SQLServerConnection.java:4201)
+		at com.microsoft.sqlserver.jdbc.SQLServerConnection.login(SQLServerConnection.java:3817)
+		at com.microsoft.sqlserver.jdbc.SQLServerConnection.connectInternal(SQLServerConnection.java:3595)
+		at com.microsoft.sqlserver.jdbc.SQLServerConnection.connect(SQLServerConnection.java:2286)
+		at com.microsoft.sqlserver.jdbc.ReconnectThread.run(IdleConnectionResiliency.java:465)
+19-Oct-2026 18:02:59.572 SEVERE [http-nio-8081-exec-9] com.example.plantillaweb.controller.LoginServlet.doPost Error consultando el usuario en el login
+	com.microsoft.sqlserver.jdbc.SQLServerException: La conexión se ha perdido y no es posible recuperarla. El controlador cliente intentó recuperar la conexión una o más veces sin conseguirlo. Aumente el valor de ConnectRetryCount para aumentar el número de intentos de recuperación.
+		at com.microsoft.sqlserver.jdbc.ReconnectThread.run(IdleConnectionResiliency.java:529)
+	Caused by: com.microsoft.sqlserver.jdbc.SQLServerException: No se pudo realizar la conexión TCP/IP al host localhost, puerto 1433. Error: "Connection refused (connect failed). Verifique las propiedades de conexión, compruebe que hay una instancia de SQL Server ejecutándose en el host y aceptando las conexiones TCP/IP en el puerto y compruebe que no hay ningún firewall bloqueando las conexiones TCP en el puerto.".
+		at com.microsoft.sqlserver.jdbc.SQLServerException.makeFromDriverError(SQLServerException.java:250)
+		at com.microsoft.sqlserver.jdbc.SQLServerException.convertConnectExceptionToSQLServerException(SQLServerException.java:316)
+		at com.microsoft.sqlserver.jdbc.SocketFinder.findSocket(IOBuffer.java:2611)
+		at com.microsoft.sqlserver.jdbc.TDSChannel.open(IOBuffer.java:736)
+		at com.microsoft.sqlserver.jdbc.SQLServerConnection.connectHelper(SQLServerConnection.java:4201)
+		at com.microsoft.sqlserver.jdbc.SQLServerConnection.login(SQLServerConnection.java:3817)
+		at com.microsoft.sqlserver.jdbc.SQLServerConnection.connectInternal(SQLServerConnection.java:3595)
+		at com.microsoft.sqlserver.jdbc.SQLServerConnection.connect(SQLServerConnection.java:2286)
+		at com.microsoft.sqlserver.jdbc.ReconnectThread.run(IdleConnectionResiliency.java:465)
+19-Oct-2026 18:03:06.808 SEVERE [http-nio-8081-exec-10] com.example.plantillaweb.controller.LoginServlet.doPost Error consultando el usuario en el login
+	com.microsoft.sqlserver.jdbc.SQLServerException: La conexión se ha perdido y no es posible recuperarla. El controlador cliente intentó recuperar la conexión una o más veces sin conseguirlo. Aumente el valor de ConnectRetryCount para aumentar el número de intentos de recuperación.
+		at com.microsoft.sqlserver.jdbc.ReconnectThread.run(IdleConnectionResiliency.java:529)
+	Caused by: com.microsoft.sqlserver.jdbc.SQLServerException: No se pudo realizar la conexión TCP/IP al host localhost, puerto 1433. Error: "Connection refused (connect failed). Verifique las propiedades de conexión, compruebe que hay una instancia de SQL Server ejecutándose en el host y aceptando las conexiones TCP/IP en el puerto y compruebe que no hay ningún firewall bloqueando las conexiones TCP en el puerto.".
+		at com.microsoft.sqlserver.jdbc.SQLServerException.makeFromDriverError(SQLServerException.java:250)
+		at com.microsoft.sqlserver.jdbc.SQLServerException.convertConnectExceptionToSQLServerException(SQLServerException.java:316)
+		at com.microsoft.sqlserver.jdbc.SocketFinder.findSocket(IOBuffer.java:2611)
+		at com.microsoft.sqlserver.jdbc.TDSChannel.open(IOBuffer.java:736)
+		at com.microsoft.sqlserver.jdbc.SQLServerConnection.connectHelper(SQLServerConnection.java:4201)
+		at com.microsoft.sqlserver.jdbc.SQLServerConnection.login(SQLServerConnection.java:3817)
+		at com.microsoft.sqlserver.jdbc.SQLServerConnection.connectInternal(SQLServerConnection.java:3595)
+		at com.microsoft.sqlserver.jdbc.SQLServerConnection.connect(SQLServerConnection.java:2286)
+		at com.microsoft.sqlserver.jdbc.ReconnectThread.run(IdleConnectionResiliency.java:465)
+19-Oct-2026 18:04:54.386 SEVERE [http-nio-8081-exec-9] com.example.plantillaweb.controller.LoginServlet.doPost Error consultando el usuario en el login
+	com.microsoft.sqlserver.jdbc.SQLServerException: La conexión se ha perdido y no es posible recuperarla. El controlador cliente intentó recuperar la conexión una o más veces sin conseguirlo. Aumente el valor de ConnectRetryCount para aumentar el número de intentos de recuperación.
+		at com.microsoft.sqlserver.jdbc.ReconnectThread.run(IdleConnectionResiliency.java:529)
+	Caused by: com.microsoft.sqlserver.jdbc.SQLServerException: No se pudo realizar la conexión TCP/IP al host localhost, puerto 1433. Error: "Connection refused (connect failed). Verifique las propiedades de conexión, compruebe que hay una instancia de SQL Server ejecutándose en el host y aceptando las conexiones TCP/IP en el puerto y compruebe que no hay ningún firewall bloqueando las conexiones TCP en el puerto.".
+		at com.microsoft.sqlserver.jdbc.SQLServerException.makeFromDriverError(SQLServerException.java:250)
+		at com.microsoft.sqlserver.jdbc.SQLServerException.convertConnectExceptionToSQLServerException(SQLServerException.java:316)
+		at com.microsoft.sqlserver.jdbc.SocketFinder.findSocket(IOBuffer.java:2611)
+		at com.microsoft.sqlserver.jdbc.TDSChannel.open(IOBuffer.java:736)
+		at com.microsoft.sqlserver.jdbc.SQLServerConnection.connectHelper(SQLServerConnection.java:4201)
+		at com.microsoft.sqlserver.jdbc.SQLServerConnection.login(SQLServerConnection.java:3817)
+		at com.microsoft.sqlserver.jdbc.SQLServerConnection.connectInternal(SQLServerConnection.java:3595)
+		at com.microsoft.sqlserver.jdbc.SQLServerConnection.connect(SQLServerConnection.java:2286)
+		at com.microsoft.sqlserver.jdbc.ReconnectThread.run(IdleConnectionResiliency.java:465)
+19-Oct-2026 18:05:10.674 SEVERE [http-nio-8081-exec-6] com.example.plantillaweb.controller.LoginServlet.doPost Error consultando el usuario en el login
+	com.microsoft.sqlserver.jdbc.SQLServerException: La conexión se ha perdido y no es posible recuperarla. El controlador cliente intentó recuperar la conexión una o más veces sin conseguirlo. Aumente el valor de ConnectRetryCount para aumentar el número de intentos de recuperación.
+		at com.microsoft.sqlserver.jdbc.ReconnectThread.run(IdleConnectionResiliency.java:529)
+	Caused by: com.microsoft.sqlserver.jdbc.SQLServerException: No se pudo realizar la conexión TCP/IP al host localhost, puerto 1433. Error: "Connection refused (connect failed). Verifique las propiedades de conexión, compruebe que hay una instancia de SQL Server ejecutándose en el host y aceptando las conexiones TCP/IP en el puerto y compruebe que no hay ningún firewall bloqueando las conexiones TCP en el puerto.".
+		at com.microsoft.sqlserver.jdbc.SQLServerException.makeFromDriverError(SQLServerException.java:250)
+		at com.microsoft.sqlserver.jdbc.SQLServerException.convertConnectExceptionToSQLServerException(SQLServerException.java:316)
+		at com.microsoft.sqlserver.jdbc.SocketFinder.findSocket(IOBuffer.java:2611)
+		at com.microsoft.sqlserver.jdbc.TDSChannel.open(IOBuffer.java:736)
+		at com.microsoft.sqlserver.jdbc.SQLServerConnection.connectHelper(SQLServerConnection.java:4201)
+		at com.microsoft.sqlserver.jdbc.SQLServerConnection.login(SQLServerConnection.java:3817)
+		at com.microsoft.sqlserver.jdbc.SQLServerConnection.connectInternal(SQLServerConnection.java:3595)
+		at com.microsoft.sqlserver.jdbc.SQLServerConnection.connect(SQLServerConnection.java:2286)
+		at com.microsoft.sqlserver.jdbc.ReconnectThread.run(IdleConnectionResiliency.java:465)
+19-Oct-2026 18:06:51.101 SEVERE [http-nio-8081-exec-10] com.example.plantillaweb.controller.LoginServlet.doPost Error consultando el usuario en el login
+	com.microsoft.sqlserver.jdbc.SQLServerException: La conexión está cerrada.
+		at com.microsoft.sqlserver.jdbc.SQLServerException.makeFromDriverError(SQLServerException.java:250)
+		at com.microsoft.sqlserver.jdbc.SQLServerConnection.checkClosed(SQLServerConnection.java:2158)
+		at com.microsoft.sqlserver.jdbc.SQLServerConnection.prepareStatement(SQLServerConnection.java:5451)
+		at com.microsoft.sqlserver.jdbc.SQLServerConnection.prepareStatement(SQLServerConnection.java:5058)
+		at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+		at java.base/java.lang.reflect.Method.invoke(Method.java:583)
+		at com.example.plantillaweb.config.Conexion$1.invoke(Conexion.java:94)
+		at jdk.proxy3/jdk.proxy3.$Proxy13.prepareStatement(Unknown Source)
+		at com.example.plantillaweb.dao.UsuarioDAO.buscarPorUsuario(UsuarioDAO.java:89)
+		at com.example.plantillaweb.controller.LoginServlet.doPost(LoginServlet.java:44)
+		at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590)
+		at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+		at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:205)
+		at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+		at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+		at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+		at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+		at com.example.plantillaweb.filter.CsrfFilter.doFilter(CsrfFilter.java:53)
+		at jakarta.servlet.http.HttpFilter.doFilter(HttpFilter.java:53)
+		at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+		at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+		at com.example.plantillaweb.filter.AuthFilter.doFilter(AuthFilter.java:52)
+		at jakarta.servlet.http.HttpFilter.doFilter(HttpFilter.java:53)
+		at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+		at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+		at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+		at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+		at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:482)
+		at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+		at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+		at org.apache.catalina.valves.AbstractAccessLogValve.invoke(AbstractAccessLogValve.java:673)
+		at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+		at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+		at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:391)
+		at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+		at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:896)
+		at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1744)
+		at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+		at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1191)
+		at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+		at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+		at java.base/java.lang.Thread.run(Thread.java:1552)
+19-Oct-2026 18:06:58.936 SEVERE [http-nio-8081-exec-2] com.example.plantillaweb.controller.LoginServlet.doPost Error consultando el usuario en el login
+	com.microsoft.sqlserver.jdbc.SQLServerException: La conexión está cerrada.
+		at com.microsoft.sqlserver.jdbc.SQLServerException.makeFromDriverError(SQLServerException.java:250)
+		at com.microsoft.sqlserver.jdbc.SQLServerConnection.checkClosed(SQLServerConnection.java:2158)
+		at com.microsoft.sqlserver.jdbc.SQLServerConnection.prepareStatement(SQLServerConnection.java:5451)
+		at com.microsoft.sqlserver.jdbc.SQLServerConnection.prepareStatement(SQLServerConnection.java:5058)
+		at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+		at java.base/java.lang.reflect.Method.invoke(Method.java:583)
+		at com.example.plantillaweb.config.Conexion$1.invoke(Conexion.java:94)
+		at jdk.proxy3/jdk.proxy3.$Proxy13.prepareStatement(Unknown Source)
+		at com.example.plantillaweb.dao.UsuarioDAO.buscarPorUsuario(UsuarioDAO.java:89)
+		at com.example.plantillaweb.controller.LoginServlet.doPost(LoginServlet.java:44)
+		at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590)
+		at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+		at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:205)
+		at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+		at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+		at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+		at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+		at com.example.plantillaweb.filter.CsrfFilter.doFilter(CsrfFilter.java:53)
+		at jakarta.servlet.http.HttpFilter.doFilter(HttpFilter.java:53)
+		at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+		at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+		at com.example.plantillaweb.filter.AuthFilter.doFilter(AuthFilter.java:52)
+		at jakarta.servlet.http.HttpFilter.doFilter(HttpFilter.java:53)
+		at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+		at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+		at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+		at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+		at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:482)
+		at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+		at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+		at org.apache.catalina.valves.AbstractAccessLogValve.invoke(AbstractAccessLogValve.java:673)
+		at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+		at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+		at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:391)
+		at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+		at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:896)
+		at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1744)
+		at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+		at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1191)
+		at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+		at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+		at java.base/java.lang.Thread.run(Thread.java:1552)
+19-Oct-2026 18:07:17.726 SEVERE [http-nio-8081-exec-3] com.example.plantillaweb.controller.LoginServlet.doPost Error consultando el usuario en el login
+	com.microsoft.sqlserver.jdbc.SQLServerException: La conexión está cerrada.
+		at com.microsoft.sqlserver.jdbc.SQLServerException.makeFromDriverError(SQLServerException.java:250)
+		at com.microsoft.sqlserver.jdbc.SQLServerConnection.checkClosed(SQLServerConnection.java:2158)
+		at com.microsoft.sqlserver.jdbc.SQLServerConnection.prepareStatement(SQLServerConnection.java:5451)
+		at com.microsoft.sqlserver.jdbc.SQLServerConnection.prepareStatement(SQLServerConnection.java:5058)
+		at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+		at java.base/java.lang.reflect.Method.invoke(Method.java:583)
+		at com.example.plantillaweb.config.Conexion$1.invoke(Conexion.java:94)
+		at jdk.proxy3/jdk.proxy3.$Proxy13.prepareStatement(Unknown Source)
+		at com.example.plantillaweb.dao.UsuarioDAO.buscarPorUsuario(UsuarioDAO.java:89)
+		at com.example.plantillaweb.controller.LoginServlet.doPost(LoginServlet.java:44)
+		at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590)
+		at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+		at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:205)
+		at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+		at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+		at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+		at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+		at com.example.plantillaweb.filter.CsrfFilter.doFilter(CsrfFilter.java:53)
+		at jakarta.servlet.http.HttpFilter.doFilter(HttpFilter.java:53)
+		at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+		at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+		at com.example.plantillaweb.filter.AuthFilter.doFilter(AuthFilter.java:52)
+		at jakarta.servlet.http.HttpFilter.doFilter(HttpFilter.java:53)
+		at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+		at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+		at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+		at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+		at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:482)
+		at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+		at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+		at org.apache.catalina.valves.AbstractAccessLogValve.invoke(AbstractAccessLogValve.java:673)
+		at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+		at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+		at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:391)
+		at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+		at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:896)
+		at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1744)
+		at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+		at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1191)
+		at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+		at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+		at java.base/java.lang.Thread.run(Thread.java:1552)
+19-Oct-2026 18:07:39.548 SEVERE [http-nio-8081-exec-5] com.example.plantillaweb.controller.LoginServlet.doPost Error consultando el usuario en el login
+	com.microsoft.sqlserver.jdbc.SQLServerException: La conexión está cerrada.
+		at com.microsoft.sqlserver.jdbc.SQLServerException.makeFromDriverError(SQLServerException.java:250)
+		at com.microsoft.sqlserver.jdbc.SQLServerConnection.checkClosed(SQLServerConnection.java:2158)
+		at com.microsoft.sqlserver.jdbc.SQLServerConnection.prepareStatement(SQLServerConnection.java:5451)
+		at com.microsoft.sqlserver.jdbc.SQLServerConnection.prepareStatement(SQLServerConnection.java:5058)
+		at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+		at java.base/java.lang.reflect.Method.invoke(Method.java:583)
+		at com.example.plantillaweb.config.Conexion$1.invoke(Conexion.java:94)
+		at jdk.proxy3/jdk.proxy3.$Proxy13.prepareStatement(Unknown Source)
+		at com.example.plantillaweb.dao.UsuarioDAO.buscarPorUsuario(UsuarioDAO.java:89)
+		at com.example.plantillaweb.controller.LoginServlet.doPost(LoginServlet.java:44)
+		at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590)
+		at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+		at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:205)
+		at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+		at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+		at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+		at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+		at com.example.plantillaweb.filter.CsrfFilter.doFilter(CsrfFilter.java:53)
+		at jakarta.servlet.http.HttpFilter.doFilter(HttpFilter.java:53)
+		at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+		at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+		at com.example.plantillaweb.filter.AuthFilter.doFilter(AuthFilter.java:52)
+		at jakarta.servlet.http.HttpFilter.doFilter(HttpFilter.java:53)
+		at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+		at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+		at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+		at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+		at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:482)
+		at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+		at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+		at org.apache.catalina.valves.AbstractAccessLogValve.invoke(AbstractAccessLogValve.java:673)
+		at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+		at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+		at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:391)
+		at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+		at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:896)
+		at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1744)
+		at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+		at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1191)
+		at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+		at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+		at java.base/java.lang.Thread.run(Thread.java:1552)
+19-Oct-2026 18:08:12.766 SEVERE [http-nio-8081-exec-1] com.example.plantillaweb.controller.LoginServlet.doPost Error consultando el usuario en el login
+	com.microsoft.sqlserver.jdbc.SQLServerException: La conexión está cerrada.
+		at com.microsoft.sqlserver.jdbc.SQLServerException.makeFromDriverError(SQLServerException.java:250)
+		at com.microsoft.sqlserver.jdbc.SQLServerConnection.checkClosed(SQLServerConnection.java:2158)
+		at com.microsoft.sqlserver.jdbc.SQLServerConnection.prepareStatement(SQLServerConnection.java:5451)
+		at com.microsoft.sqlserver.jdbc.SQLServerConnection.prepareStatement(SQLServerConnection.java:5058)
+		at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+		at java.base/java.lang.reflect.Method.invoke(Method.java:583)
+		at com.example.plantillaweb.config.Conexion$1.invoke(Conexion.java:94)
+		at jdk.proxy3/jdk.proxy3.$Proxy13.prepareStatement(Unknown Source)
+		at com.example.plantillaweb.dao.UsuarioDAO.buscarPorUsuario(UsuarioDAO.java:89)
+		at com.example.plantillaweb.controller.LoginServlet.doPost(LoginServlet.java:44)
+		at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590)
+		at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+		at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:205)
+		at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+		at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+		at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+		at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+		at com.example.plantillaweb.filter.CsrfFilter.doFilter(CsrfFilter.java:53)
+		at jakarta.servlet.http.HttpFilter.doFilter(HttpFilter.java:53)
+		at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+		at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+		at com.example.plantillaweb.filter.AuthFilter.doFilter(AuthFilter.java:52)
+		at jakarta.servlet.http.HttpFilter.doFilter(HttpFilter.java:53)
+		at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+		at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+		at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+		at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+		at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:482)
+		at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+		at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+		at org.apache.catalina.valves.AbstractAccessLogValve.invoke(AbstractAccessLogValve.java:673)
+		at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+		at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+		at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:391)
+		at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+		at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:896)
+		at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1744)
+		at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+		at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1191)
+		at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+		at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+		at java.base/java.lang.Thread.run(Thread.java:1552)
+19-Oct-2026 18:10:22.197 SEVERE [http-nio-8081-exec-8] com.example.plantillaweb.controller.LoginServlet.doPost Error consultando el usuario en el login
+	com.microsoft.sqlserver.jdbc.SQLServerException: La conexión está cerrada.
+		at com.microsoft.sqlserver.jdbc.SQLServerException.makeFromDriverError(SQLServerException.java:250)
+		at com.microsoft.sqlserver.jdbc.SQLServerConnection.checkClosed(SQLServerConnection.java:2158)
+		at com.microsoft.sqlserver.jdbc.SQLServerConnection.prepareStatement(SQLServerConnection.java:5451)
+		at com.microsoft.sqlserver.jdbc.SQLServerConnection.prepareStatement(SQLServerConnection.java:5058)
+		at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+		at java.base/java.lang.reflect.Method.invoke(Method.java:583)
+		at com.example.plantillaweb.config.Conexion$1.invoke(Conexion.java:94)
+		at jdk.proxy3/jdk.proxy3.$Proxy13.prepareStatement(Unknown Source)
+		at com.example.plantillaweb.dao.UsuarioDAO.buscarPorUsuario(UsuarioDAO.java:89)
+		at com.example.plantillaweb.controller.LoginServlet.doPost(LoginServlet.java:44)
+		at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590)
+		at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+		at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:205)
+		at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+		at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+		at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+		at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+		at com.example.plantillaweb.filter.CsrfFilter.doFilter(CsrfFilter.java:53)
+		at jakarta.servlet.http.HttpFilter.doFilter(HttpFilter.java:53)
+		at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+		at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+		at com.example.plantillaweb.filter.AuthFilter.doFilter(AuthFilter.java:52)
+		at jakarta.servlet.http.HttpFilter.doFilter(HttpFilter.java:53)
+		at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+		at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+		at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+		at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+		at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:482)
+		at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+		at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+		at org.apache.catalina.valves.AbstractAccessLogValve.invoke(AbstractAccessLogValve.java:673)
+		at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+		at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+		at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:391)
+		at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+		at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:896)
+		at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1744)
+		at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+		at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1191)
+		at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+		at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+		at java.base/java.lang.Thread.run(Thread.java:1552)
+19-Oct-2026 18:11:08.371 SEVERE [http-nio-8081-exec-10] com.example.plantillaweb.controller.LoginServlet.doPost Error consultando el usuario en el login
+	com.microsoft.sqlserver.jdbc.SQLServerException: La conexión está cerrada.
+		at com.microsoft.sqlserver.jdbc.SQLServerException.makeFromDriverError(SQLServerException.java:250)
+		at com.microsoft.sqlserver.jdbc.SQLServerConnection.checkClosed(SQLServerConnection.java:2158)
+		at com.microsoft.sqlserver.jdbc.SQLServerConnection.prepareStatement(SQLServerConnection.java:5451)
+		at com.microsoft.sqlserver.jdbc.SQLServerConnection.prepareStatement(SQLServerConnection.java:5058)
+		at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+		at java.base/java.lang.reflect.Method.invoke(Method.java:583)
+		at com.example.plantillaweb.config.Conexion$1.invoke(Conexion.java:94)
+		at jdk.proxy3/jdk.proxy3.$Proxy13.prepareStatement(Unknown Source)
+		at com.example.plantillaweb.dao.UsuarioDAO.buscarPorUsuario(UsuarioDAO.java:89)
+		at com.example.plantillaweb.controller.LoginServlet.doPost(LoginServlet.java:44)
+		at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590)
+		at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+		at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:205)
+		at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+		at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+		at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+		at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+		at com.example.plantillaweb.filter.CsrfFilter.doFilter(CsrfFilter.java:53)
+		at jakarta.servlet.http.HttpFilter.doFilter(HttpFilter.java:53)
+		at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+		at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+		at com.example.plantillaweb.filter.AuthFilter.doFilter(AuthFilter.java:52)
+		at jakarta.servlet.http.HttpFilter.doFilter(HttpFilter.java:53)
+		at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+		at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+		at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+		at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+		at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:482)
+		at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+		at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+		at org.apache.catalina.valves.AbstractAccessLogValve.invoke(AbstractAccessLogValve.java:673)
+		at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+		at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+		at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:391)
+		at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+		at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:896)
+		at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1744)
+		at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+		at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1191)
+		at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+		at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+		at java.base/java.lang.Thread.run(Thread.java:1552)
+19-Oct-2026 18:11:31.433 SEVERE [http-nio-8081-exec-5] com.example.plantillaweb.controller.LoginServlet.doPost Error consultando el usuario en el login
+	com.microsoft.sqlserver.jdbc.SQLServerException: La conexión está cerrada.
+		at com.microsoft.sqlserver.jdbc.SQLServerException.makeFromDriverError(SQLServerException.java:250)
+		at com.microsoft.sqlserver.jdbc.SQLServerConnection.checkClosed(SQLServerConnection.java:2158)
+		at com.microsoft.sqlserver.jdbc.SQLServerConnection.prepareStatement(SQLServerConnection.java:5451)
+		at com.microsoft.sqlserver.jdbc.SQLServerConnection.prepareStatement(SQLServerConnection.java:5058)
+		at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+		at java.base/java.lang.reflect.Method.invoke(Method.java:583)
+		at com.example.plantillaweb.config.Conexion$1.invoke(Conexion.java:94)
+		at jdk.proxy3/jdk.proxy3.$Proxy13.prepareStatement(Unknown Source)
+		at com.example.plantillaweb.dao.UsuarioDAO.buscarPorUsuario(UsuarioDAO.java:89)
+		at com.example.plantillaweb.controller.LoginServlet.doPost(LoginServlet.java:44)
+		at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590)
+		at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+		at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:205)
+		at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+		at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+		at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+		at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+		at com.example.plantillaweb.filter.CsrfFilter.doFilter(CsrfFilter.java:53)
+		at jakarta.servlet.http.HttpFilter.doFilter(HttpFilter.java:53)
+		at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+		at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+		at com.example.plantillaweb.filter.AuthFilter.doFilter(AuthFilter.java:52)
+		at jakarta.servlet.http.HttpFilter.doFilter(HttpFilter.java:53)
+		at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+		at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+		at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+		at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+		at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:482)
+		at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+		at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+		at org.apache.catalina.valves.AbstractAccessLogValve.invoke(AbstractAccessLogValve.java:673)
+		at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+		at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+		at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:391)
+		at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+		at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:896)
+		at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1744)
+		at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+		at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1191)
+		at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+		at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+		at java.base/java.lang.Thread.run(Thread.java:1552)
+19-Oct-2026 18:12:32.832 INFO [main] org.apache.catalina.core.StandardServer.await Se ha recibido un comando de apagado a través del puerto de apagado. Parando la instancia del Servidor.
+19-Oct-2026 18:12:32.836 INFO [main] org.apache.coyote.AbstractProtocol.pause Pausing ProtocolHandler ["http-nio-8081"]
+19-Oct-2026 18:12:32.839 INFO [main] org.apache.catalina.core.StandardService.stopInternal Parando servicio [Catalina]
+19-Oct-2026 18:12:32.856 WARNING [main] org.apache.catalina.loader.WebappClassLoaderBase.clearReferencesJdbc La aplicación web [Plantillaweb] registró el conductor JDBC [com.microsoft.sqlserver.jdbc.SQLServerDriver] pero falló al anular el registro mientras la aplicación web estaba parada. Para prevenir un fallo de memoria, se ha anulado el registro del conductor JDBC por la fuerza.
+19-Oct-2026 18:12:32.859 INFO [main] org.apache.coyote.AbstractProtocol.stop Stopping ProtocolHandler ["http-nio-8081"]
+19-Oct-2026 18:12:32.866 INFO [main] org.apache.coyote.AbstractProtocol.destroy Destroying ProtocolHandler ["http-nio-8081"]
+19-Oct-2026 18:12:33.088 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Nombre de la versión del servidor: Apache Tomcat/10.1.19
+19-Oct-2026 18:12:33.089 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server built:                      Feb 14 2024 19:36:50 UTC
+19-Oct-2026 18:12:33.090 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Número de versión de servidor:     10.1.19.0
+19-Oct-2026 18:12:33.090 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Name:                           Mac OS X
+19-Oct-2026 18:12:33.090 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Versión de Systema Operativo:      27.0.1
+19-Oct-2026 18:12:33.090 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Arquitectura:                      aarch64
+19-Oct-2026 18:12:33.090 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Java Home:                         /Users/alwx/Library/Java/JavaVirtualMachines/openjdk-ea-28-ea+16-1181/Contents/Home
+19-Oct-2026 18:12:33.090 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Version:                       28-ea+16-1181
+19-Oct-2026 18:12:33.090 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Vededor JVM:                       Oracle Corporation
+19-Oct-2026 18:12:33.090 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_BASE:                     /Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19
+19-Oct-2026 18:12:33.090 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_HOME:                     /Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19
+19-Oct-2026 18:12:33.094 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             -Djava.util.logging.config.file=/Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19/conf/logging.properties
+19-Oct-2026 18:12:33.094 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             -Djava.util.logging.manager=org.apache.juli.ClassLoaderLogManager
+19-Oct-2026 18:12:33.094 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             -Djdk.tls.ephemeralDHKeySize=2048
+19-Oct-2026 18:12:33.094 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             -Djava.protocol.handler.pkgs=org.apache.catalina.webresources
+19-Oct-2026 18:12:33.094 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             -Dorg.apache.catalina.security.SecurityListener.UMASK=0027
+19-Oct-2026 18:12:33.094 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             --add-opens=java.base/java.lang=ALL-UNNAMED
+19-Oct-2026 18:12:33.094 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             --add-opens=java.base/java.io=ALL-UNNAMED
+19-Oct-2026 18:12:33.095 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             --add-opens=java.base/java.util=ALL-UNNAMED
+19-Oct-2026 18:12:33.095 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             --add-opens=java.base/java.util.concurrent=ALL-UNNAMED
+19-Oct-2026 18:12:33.095 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             --add-opens=java.rmi/sun.rmi.transport=ALL-UNNAMED
+19-Oct-2026 18:12:33.095 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             -Dcatalina.base=/Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19
+19-Oct-2026 18:12:33.095 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             -Dcatalina.home=/Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19
+19-Oct-2026 18:12:33.095 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             -Djava.io.tmpdir=/Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19/temp
+19-Oct-2026 18:12:33.100 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent La biblioteca nativa de Apache Tomcat basada en ARP que permite un rendimiento óptimo en entornos de desarrollo no ha sido hallada en java.library.path: [/Users/alwx/Library/Java/Extensions:/Library/Java/Extensions:/Network/Library/Java/Extensions:/System/Library/Java/Extensions:/usr/lib/java:.]
+19-Oct-2026 18:12:33.227 INFO [main] org.apache.coyote.AbstractProtocol.init Inicializando el manejador de protocolo ["http-nio-8081"]
+
+19-Oct-2026 18:12:33.253 INFO [main] org.apache.catalina.startup.Catalina.load Server initialization in [252] milliseconds
+19-Oct-2026 18:12:33.283 INFO [main] org.apache.catalina.core.StandardService.startInternal Arrancando servicio [Catalina]
+19-Oct-2026 18:12:33.283 INFO [main] org.apache.catalina.core.StandardEngine.startInternal Starting Servlet engine: [Apache Tomcat/10.1.19]
+19-Oct-2026 18:12:33.294 INFO [main] org.apache.catalina.startup.HostConfig.deployWAR Despliegue del archivo [/Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19/webapps/Plantillaweb.war] de la aplicación web
+19-Oct-2026 18:12:33.300 INFO [main] org.apache.catalina.startup.ExpandWar.expand An expanded directory [/Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19/webapps/Plantillaweb] was found with a last modified time that did not match the associated WAR. It will be deleted.
+19-Oct-2026 18:12:33.778 INFO [main] org.apache.jasper.servlet.TldScanner.scanJars Al menos un JAR, que se ha explorado buscando TLDs, aún no contenía TLDs. Activar historial de depuración para este historiador para una completa lista de los JARs que fueron explorados y de los que nos se halló TLDs. Saltarse JARs no necesarios durante la exploración puede dar lugar a una mejora de tiempo significativa en el arranque y compilación de JSP .
+19-Oct-2026 18:12:33.793 INFO [main] org.apache.catalina.startup.HostConfig.deployWAR Deployment of web application archive [/Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19/webapps/Plantillaweb.war] has finished in [498] ms
+19-Oct-2026 18:12:33.794 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Desplegando el directorio [/Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19/webapps/docs] de la aplicación web
+19-Oct-2026 18:12:33.801 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [/Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19/webapps/docs] has finished in [7] ms
+19-Oct-2026 18:12:33.801 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Desplegando el directorio [/Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19/webapps/manager] de la aplicación web
+19-Oct-2026 18:12:33.811 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [/Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19/webapps/manager] has finished in [10] ms
+19-Oct-2026 18:12:33.811 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Desplegando el directorio [/Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19/webapps/examples] de la aplicación web
+19-Oct-2026 18:12:33.900 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [/Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19/webapps/examples] has finished in [89] ms
+19-Oct-2026 18:12:33.900 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Desplegando el directorio [/Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19/webapps/ROOT] de la aplicación web
+19-Oct-2026 18:12:33.909 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [/Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19/webapps/ROOT] has finished in [9] ms
+19-Oct-2026 18:12:33.909 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Desplegando el directorio [/Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19/webapps/host-manager] de la aplicación web
+19-Oct-2026 18:12:33.914 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [/Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19/webapps/host-manager] has finished in [5] ms
+19-Oct-2026 18:12:33.916 INFO [main] org.apache.coyote.AbstractProtocol.start Starting ProtocolHandler ["http-nio-8081"]
+19-Oct-2026 18:12:33.920 INFO [main] org.apache.catalina.startup.Catalina.start Server startup in [664] milliseconds
+19-Oct-2026 18:16:30.954 SEVERE [http-nio-8081-exec-1] com.example.plantillaweb.controller.PersonaServlet.doGet Error consultando personas
+	com.microsoft.sqlserver.jdbc.SQLServerException: Invalid column name 'email'.
+		at com.microsoft.sqlserver.jdbc.SQLServerException.makeFromDatabaseError(SQLServerException.java:278)
+		at com.microsoft.sqlserver.jdbc.SQLServerStatement.getNextResult(SQLServerStatement.java:1788)
+		at com.microsoft.sqlserver.jdbc.SQLServerPreparedStatement.doExecutePreparedStatement(SQLServerPreparedStatement.java:688)
+		at com.microsoft.sqlserver.jdbc.SQLServerPreparedStatement$PrepStmtExecCmd.doExecute(SQLServerPreparedStatement.java:607)
+		at com.microsoft.sqlserver.jdbc.TDSCommand.execute(IOBuffer.java:7825)
+		at com.microsoft.sqlserver.jdbc.SQLServerConnection.executeCommand(SQLServerConnection.java:4828)
+		at com.microsoft.sqlserver.jdbc.SQLServerStatement.executeCommand(SQLServerStatement.java:321)
+		at com.microsoft.sqlserver.jdbc.SQLServerStatement.executeStatement(SQLServerStatement.java:253)
+		at com.microsoft.sqlserver.jdbc.SQLServerPreparedStatement.executeQuery(SQLServerPreparedStatement.java:521)
+		at com.example.plantillaweb.dao.PersonaDAO.listar(PersonaDAO.java:40)
+		at com.example.plantillaweb.controller.PersonaServlet.mostrarLista(PersonaServlet.java:72)
+		at com.example.plantillaweb.controller.PersonaServlet.doGet(PersonaServlet.java:36)
+		at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:564)
+		at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+		at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:205)
+		at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+		at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+		at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+		at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+		at com.example.plantillaweb.filter.CsrfFilter.doFilter(CsrfFilter.java:53)
+		at jakarta.servlet.http.HttpFilter.doFilter(HttpFilter.java:53)
+		at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+		at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+		at com.example.plantillaweb.filter.AuthFilter.doFilter(AuthFilter.java:69)
+		at jakarta.servlet.http.HttpFilter.doFilter(HttpFilter.java:53)
+		at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+		at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+		at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+		at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+		at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:482)
+		at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+		at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+		at org.apache.catalina.valves.AbstractAccessLogValve.invoke(AbstractAccessLogValve.java:673)
+		at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+		at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+		at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:391)
+		at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+		at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:896)
+		at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1744)
+		at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+		at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1191)
+		at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+		at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+		at java.base/java.lang.Thread.run(Thread.java:1552)
+19-Oct-2026 18:18:55.196 SEVERE [http-nio-8081-exec-1] com.example.plantillaweb.controller.PersonaServlet.doGet Error consultando personas
+	com.microsoft.sqlserver.jdbc.SQLServerException: Invalid column name 'email'.
+		at com.microsoft.sqlserver.jdbc.SQLServerException.makeFromDatabaseError(SQLServerException.java:278)
+		at com.microsoft.sqlserver.jdbc.SQLServerStatement.getNextResult(SQLServerStatement.java:1788)
+		at com.microsoft.sqlserver.jdbc.SQLServerPreparedStatement.doExecutePreparedStatement(SQLServerPreparedStatement.java:688)
+		at com.microsoft.sqlserver.jdbc.SQLServerPreparedStatement$PrepStmtExecCmd.doExecute(SQLServerPreparedStatement.java:607)
+		at com.microsoft.sqlserver.jdbc.TDSCommand.execute(IOBuffer.java:7825)
+		at com.microsoft.sqlserver.jdbc.SQLServerConnection.executeCommand(SQLServerConnection.java:4828)
+		at com.microsoft.sqlserver.jdbc.SQLServerStatement.executeCommand(SQLServerStatement.java:321)
+		at com.microsoft.sqlserver.jdbc.SQLServerStatement.executeStatement(SQLServerStatement.java:253)
+		at com.microsoft.sqlserver.jdbc.SQLServerPreparedStatement.executeQuery(SQLServerPreparedStatement.java:521)
+		at com.example.plantillaweb.dao.PersonaDAO.listar(PersonaDAO.java:40)
+		at com.example.plantillaweb.controller.PersonaServlet.mostrarLista(PersonaServlet.java:72)
+		at com.example.plantillaweb.controller.PersonaServlet.doGet(PersonaServlet.java:36)
+		at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:564)
+		at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+		at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:205)
+		at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+		at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+		at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+		at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+		at com.example.plantillaweb.filter.CsrfFilter.doFilter(CsrfFilter.java:53)
+		at jakarta.servlet.http.HttpFilter.doFilter(HttpFilter.java:53)
+		at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+		at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+		at com.example.plantillaweb.filter.AuthFilter.doFilter(AuthFilter.java:69)
+		at jakarta.servlet.http.HttpFilter.doFilter(HttpFilter.java:53)
+		at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+		at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+		at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+		at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+		at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:482)
+		at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+		at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+		at org.apache.catalina.valves.AbstractAccessLogValve.invoke(AbstractAccessLogValve.java:673)
+		at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+		at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+		at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:391)
+		at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+		at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:896)
+		at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1744)
+		at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+		at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1191)
+		at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+		at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+		at java.base/java.lang.Thread.run(Thread.java:1552)
+19-Oct-2026 18:26:32.373 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Nombre de la versión del servidor: Apache Tomcat/10.1.19
+19-Oct-2026 18:26:32.375 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server built:                      Feb 14 2024 19:36:50 UTC
+19-Oct-2026 18:26:32.375 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Número de versión de servidor:     10.1.19.0
+19-Oct-2026 18:26:32.375 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Name:                           Mac OS X
+19-Oct-2026 18:26:32.375 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Versión de Systema Operativo:      27.0.1
+19-Oct-2026 18:26:32.375 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Arquitectura:                      aarch64
+19-Oct-2026 18:26:32.375 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Java Home:                         /Users/alwx/Library/Java/JavaVirtualMachines/openjdk-ea-28-ea+16-1181/Contents/Home
+19-Oct-2026 18:26:32.375 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Version:                       28-ea+16-1181
+19-Oct-2026 18:26:32.375 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Vededor JVM:                       Oracle Corporation
+19-Oct-2026 18:26:32.375 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_BASE:                     /Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19
+19-Oct-2026 18:26:32.375 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_HOME:                     /Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19
+19-Oct-2026 18:26:32.383 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             -Djava.util.logging.config.file=/Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19/conf/logging.properties
+19-Oct-2026 18:26:32.383 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             -Djava.util.logging.manager=org.apache.juli.ClassLoaderLogManager
+19-Oct-2026 18:26:32.383 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             -Djdk.tls.ephemeralDHKeySize=2048
+19-Oct-2026 18:26:32.383 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             -Djava.protocol.handler.pkgs=org.apache.catalina.webresources
+19-Oct-2026 18:26:32.383 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             -Dorg.apache.catalina.security.SecurityListener.UMASK=0027
+19-Oct-2026 18:26:32.383 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             --add-opens=java.base/java.lang=ALL-UNNAMED
+19-Oct-2026 18:26:32.383 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             --add-opens=java.base/java.io=ALL-UNNAMED
+19-Oct-2026 18:26:32.383 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             --add-opens=java.base/java.util=ALL-UNNAMED
+19-Oct-2026 18:26:32.383 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             --add-opens=java.base/java.util.concurrent=ALL-UNNAMED
+19-Oct-2026 18:26:32.383 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             --add-opens=java.rmi/sun.rmi.transport=ALL-UNNAMED
+19-Oct-2026 18:26:32.383 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             -Dcatalina.base=/Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19
+19-Oct-2026 18:26:32.383 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             -Dcatalina.home=/Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19
+19-Oct-2026 18:26:32.383 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             -Djava.io.tmpdir=/Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19/temp
+19-Oct-2026 18:26:32.388 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent La biblioteca nativa de Apache Tomcat basada en ARP que permite un rendimiento óptimo en entornos de desarrollo no ha sido hallada en java.library.path: [/Users/alwx/Library/Java/Extensions:/Library/Java/Extensions:/Network/Library/Java/Extensions:/System/Library/Java/Extensions:/usr/lib/java:.]
+19-Oct-2026 18:26:32.494 INFO [main] org.apache.coyote.AbstractProtocol.init Inicializando el manejador de protocolo ["http-nio-8081"]
+
+19-Oct-2026 18:26:32.503 SEVERE [main] org.apache.catalina.util.LifecycleBase.handleSubClassException Fallo al iniciar el componente [Connector["http-nio-8081"]]
+	org.apache.catalina.LifecycleException: Falló la inicialización del manejador de protocolo
+		at org.apache.catalina.connector.Connector.initInternal(Connector.java:1015)
+		at org.apache.catalina.util.LifecycleBase.init(LifecycleBase.java:127)
+		at org.apache.catalina.core.StandardService.initInternal(StandardService.java:554)
+		at org.apache.catalina.util.LifecycleBase.init(LifecycleBase.java:127)
+		at org.apache.catalina.core.StandardServer.initInternal(StandardServer.java:1017)
+		at org.apache.catalina.util.LifecycleBase.init(LifecycleBase.java:127)
+		at org.apache.catalina.startup.Catalina.load(Catalina.java:708)
+		at org.apache.catalina.startup.Catalina.load(Catalina.java:731)
+		at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+		at java.base/java.lang.reflect.Method.invoke(Method.java:583)
+		at org.apache.catalina.startup.Bootstrap.load(Bootstrap.java:302)
+		at org.apache.catalina.startup.Bootstrap.main(Bootstrap.java:475)
+	Caused by: java.net.BindException: Address already in use
+		at java.base/sun.nio.ch.Net.bind0(Native Method)
+		at java.base/sun.nio.ch.Net.bind(Net.java:525)
+		at java.base/sun.nio.ch.ServerSocketChannelImpl.netBind(ServerSocketChannelImpl.java:333)
+		at java.base/sun.nio.ch.ServerSocketChannelImpl.bind(ServerSocketChannelImpl.java:296)
+		at org.apache.tomcat.util.net.NioEndpoint.initServerSocket(NioEndpoint.java:247)
+		at org.apache.tomcat.util.net.NioEndpoint.bind(NioEndpoint.java:202)
+		at org.apache.tomcat.util.net.AbstractEndpoint.bindWithCleanup(AbstractEndpoint.java:1282)
+		at org.apache.tomcat.util.net.AbstractEndpoint.init(AbstractEndpoint.java:1295)
+		at org.apache.coyote.AbstractProtocol.init(AbstractProtocol.java:624)
+		at org.apache.coyote.http11.AbstractHttp11Protocol.init(AbstractHttp11Protocol.java:77)
+		at org.apache.catalina.connector.Connector.initInternal(Connector.java:1013)
+		... 11 more
+19-Oct-2026 18:26:32.503 INFO [main] org.apache.catalina.startup.Catalina.load Server initialization in [229] milliseconds
+19-Oct-2026 18:26:32.519 INFO [main] org.apache.catalina.core.StandardService.startInternal Arrancando servicio [Catalina]
+19-Oct-2026 18:26:32.519 INFO [main] org.apache.catalina.core.StandardEngine.startInternal Starting Servlet engine: [Apache Tomcat/10.1.19]
+19-Oct-2026 18:26:32.528 INFO [main] org.apache.catalina.startup.HostConfig.deployWAR Despliegue del archivo [/Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19/webapps/Plantillaweb.war] de la aplicación web
+19-Oct-2026 18:26:32.936 INFO [main] org.apache.jasper.servlet.TldScanner.scanJars Al menos un JAR, que se ha explorado buscando TLDs, aún no contenía TLDs. Activar historial de depuración para este historiador para una completa lista de los JARs que fueron explorados y de los que nos se halló TLDs. Saltarse JARs no necesarios durante la exploración puede dar lugar a una mejora de tiempo significativa en el arranque y compilación de JSP .
+19-Oct-2026 18:26:32.951 INFO [main] org.apache.catalina.startup.HostConfig.deployWAR Deployment of web application archive [/Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19/webapps/Plantillaweb.war] has finished in [422] ms
+19-Oct-2026 18:26:32.951 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Desplegando el directorio [/Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19/webapps/docs] de la aplicación web
+19-Oct-2026 18:26:32.957 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [/Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19/webapps/docs] has finished in [6] ms
+19-Oct-2026 18:26:32.957 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Desplegando el directorio [/Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19/webapps/manager] de la aplicación web
+19-Oct-2026 18:26:32.966 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [/Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19/webapps/manager] has finished in [9] ms
+19-Oct-2026 18:26:32.966 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Desplegando el directorio [/Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19/webapps/examples] de la aplicación web
+19-Oct-2026 18:26:33.016 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [/Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19/webapps/examples] has finished in [50] ms
+19-Oct-2026 18:26:33.016 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Desplegando el directorio [/Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19/webapps/ROOT] de la aplicación web
+19-Oct-2026 18:26:33.021 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [/Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19/webapps/ROOT] has finished in [5] ms
+19-Oct-2026 18:26:33.021 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Desplegando el directorio [/Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19/webapps/host-manager] de la aplicación web
+19-Oct-2026 18:26:33.025 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [/Users/alwx/Downloads/Plantillaweb/apache-tomcat-10.1.19/webapps/host-manager] has finished in [4] ms
+19-Oct-2026 18:26:33.026 INFO [main] org.apache.catalina.startup.Catalina.start Server startup in [522] milliseconds
+19-Oct-2026 18:26:33.029 SEVERE [main] org.apache.catalina.core.StandardServer.await Failed to create server shutdown socket on address [localhost] and port [8006] (base port [8006] and offset [0])
+	java.net.BindException: Address already in use
+		at java.base/sun.nio.ch.Net.bind0(Native Method)
+		at java.base/sun.nio.ch.Net.bind(Net.java:525)
+		at java.base/sun.nio.ch.Net.bind(Net.java:514)
+		at java.base/sun.nio.ch.NioSocketImpl.bind(NioSocketImpl.java:641)
+		at java.base/java.net.ServerSocket.bind(ServerSocket.java:326)
+		at java.base/java.net.ServerSocket.<init>(ServerSocket.java:222)
+		at org.apache.catalina.core.StandardServer.await(StandardServer.java:577)
+		at org.apache.catalina.startup.Catalina.await(Catalina.java:847)
+		at org.apache.catalina.startup.Catalina.start(Catalina.java:795)
+		at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+		at java.base/java.lang.reflect.Method.invoke(Method.java:583)
+		at org.apache.catalina.startup.Bootstrap.start(Bootstrap.java:345)
+		at org.apache.catalina.startup.Bootstrap.main(Bootstrap.java:476)
+19-Oct-2026 18:26:33.029 INFO [main] org.apache.coyote.AbstractProtocol.pause Pausing ProtocolHandler ["http-nio-8081"]
+19-Oct-2026 18:26:33.029 INFO [main] org.apache.catalina.core.StandardService.stopInternal Parando servicio [Catalina]
+19-Oct-2026 18:26:33.035 INFO [main] org.apache.coyote.AbstractProtocol.stop Stopping ProtocolHandler ["http-nio-8081"]
+19-Oct-2026 18:26:33.036 INFO [main] org.apache.coyote.AbstractProtocol.destroy Destroying ProtocolHandler ["http-nio-8081"]
+19-Oct-2026 18:29:19.120 INFO [Thread-1] org.apache.coyote.AbstractProtocol.pause Pausing ProtocolHandler ["http-nio-8081"]
+19-Oct-2026 18:29:19.123 INFO [Thread-1] org.apache.catalina.core.StandardService.stopInternal Parando servicio [Catalina]
+19-Oct-2026 18:29:19.142 WARNING [Thread-1] org.apache.catalina.loader.WebappClassLoaderBase.clearReferencesJdbc La aplicación web [Plantillaweb] registró el conductor JDBC [com.microsoft.sqlserver.jdbc.SQLServerDriver] pero falló al anular el registro mientras la aplicación web estaba parada. Para prevenir un fallo de memoria, se ha anulado el registro del conductor JDBC por la fuerza.
+19-Oct-2026 18:29:19.146 INFO [Thread-1] org.apache.coyote.AbstractProtocol.stop Stopping ProtocolHandler ["http-nio-8081"]
+19-Oct-2026 18:29:19.162 INFO [Thread-1] org.apache.coyote.AbstractProtocol.destroy Destroying ProtocolHandler ["http-nio-8081"]

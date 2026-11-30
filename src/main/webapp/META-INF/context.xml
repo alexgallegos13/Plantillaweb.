@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Context>
+    <!-- Persistencia de sesiones en disco para evitar que se cierren al reiniciar la app o recargar -->
+    <Manager pathname="SESSIONS.ser" />
+</Context>

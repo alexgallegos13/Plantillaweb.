@@ -1,0 +1,20 @@
+{
+  "name": "plantillaweb",
+  "version": "1.0.0",
+  "description": "Plantilla base para crear aplicaciones web con **Servlets + JSP** (sin frameworks), pensada para ser f\u00e1cil de leer y f\u00e1cil de copiar cuando se necesite un m\u00f3dulo nuevo.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "tailwindcss -i src/main/frontend/app.css -o src/main/webapp/assets/css/app.css --minify",
+    "dev": "tailwindcss -i src/main/frontend/app.css -o src/main/webapp/assets/css/app.css --watch",
+    "cy:open": "env -u ELECTRON_RUN_AS_NODE cypress open",
+    "cy:run": "env -u ELECTRON_RUN_AS_NODE cypress run"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "cypress": "15.21.1"
+  }
+}

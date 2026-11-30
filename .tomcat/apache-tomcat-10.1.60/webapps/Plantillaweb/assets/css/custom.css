@@ -1,0 +1,137 @@
+/* Ajustes propios encima de Bootstrap puro para el layout topbar + sidebar. */
+
+/* El bootstrap.min.css de Velzon reserva estas variables "-custom" para su propio app.min.css
+   (que no copiamos): ahí es donde definen la tipografía y el estilo de los inputs. Sin ellas,
+   .form-control queda con un border-color inválido (no se ve el borde) y sin fondo definido.
+   Les damos aquí el mismo valor por defecto que usa Velzon. */
+:root {
+    --vz-input-bg-custom: #fff;
+    --vz-input-border-custom: var(--vz-border-color);
+}
+
+/* Lo mismo pasa con la fuente: sin esto, el navegador cae a su fuente por defecto (serif).
+   Usamos la fuente nativa de cada sistema operativo: se ve bien, carga al instante y no
+   depende de archivos ni de ningún CDN. */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: #f3f6f9;
+}
+
+.topbar {
+    height: 70px;
+    z-index: 1030;
+}
+
+/* Cuadrito de marca a la izquierda de la topbar, junto al nombre de la app */
+.marca-logo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: .5rem;
+    background-color: var(--vz-primary);
+    color: #fff;
+    font-weight: 700;
+}
+
+/* Empuja el contenido hacia abajo para que la topbar (fixed-top) no lo tape.
+   Solo lo usan las páginas que incluyen menu.jspf; login.jsp no lo necesita. */
+.app-body {
+    padding-top: 70px;
+}
+
+.sidebar {
+    width: 250px;
+}
+
+/* Cada opción del menú: ícono + texto. En mobile van en fila (como un menú normal) */
+.sidebar .nav-link {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    border-radius: .5rem;
+    color: #495057;
+    padding: .65rem .75rem;
+    margin-bottom: .15rem;
+}
+
+.sidebar .nav-link i {
+    font-size: 1.3rem;
+    line-height: 1;
+}
+
+.sidebar .nav-link.active {
+    background-color: var(--vz-primary-bg-subtle);
+    color: var(--vz-primary);
+    font-weight: 600;
+}
+
+@media (min-width: 992px) {
+    /* A partir de "lg" el offcanvas se convierte en una barra angosta, solo con íconos */
+    .sidebar.offcanvas-lg {
+        position: sticky;
+        top: 70px;
+        height: calc(100vh - 70px);
+        width: 84px;
+        border-right: 1px solid #dee2e6 !important;
+    }
+
+    /* En la barra angosta, el ícono va arriba y el texto abajo, centrados */
+    .sidebar.offcanvas-lg .nav-link {
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+        gap: .2rem;
+        padding: .75rem .25rem;
+    }
+
+    .sidebar.offcanvas-lg .nav-link span {
+        font-size: .68rem;
+    }
+}
+
+.contenido {
+    min-width: 0;
+}
+
+/* Tabla estándar de las listas: encabezado del card en gris tenue, columnas con fondo gris
+   claro, texto de los datos en mayúsculas y fila resaltada en celeste al pasar el mouse.
+   Usar en cualquier <table> nueva: class="table table-hover align-middle tabla-plantilla". */
+.card-header-tabla {
+    color: #6c757d;
+    font-weight: 500;
+}
+
+.tabla-plantilla thead th {
+    background-color: #f3f4f6;
+    color: #495057;
+    font-size: .8rem;
+    font-weight: 600;
+    border-bottom: 1px solid #dee2e6;
+    white-space: nowrap;
+}
+
+.tabla-plantilla tbody td {
+    text-transform: uppercase;
+    font-size: .82rem;
+    color: #495057;
+}
+
+/* Los botones de acción (Editar/Eliminar) no heredan el mayúsculas: son etiquetas, no datos */
+.tabla-plantilla tbody td .btn {
+    text-transform: none;
+}
+
+.tabla-plantilla.table-hover tbody tr:hover > * {
+    background-color: #e7f1ff;
+}
+
+/* Página de login: centrada y sin menú */
+.pagina-login {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f3f6f9;
+}

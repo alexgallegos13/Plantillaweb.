@@ -1,0 +1,255 @@
+<%-- Sidebar + topbar. Se incluye en toda pagina privada, justo despues de head.jspf.
+     Cada pagina debe definir antes <c:set var="activo" value="..."/> para marcar su opcion del menu.
+     Estructura: .app-shell > (.sidebar + .main-wrapper > (.topbar + <main>.contenido)).
+     .main-wrapper y el resto de <main> quedan abiertos aqui; los cierra scripts.jspf. --%>
+<div class="app-shell">
+    <div class="offcanvas-lg offcanvas-start sidebar border-end" tabindex="-1" id="sidebar">
+        <div class="offcanvas-header d-lg-none">
+            <h5 class="offcanvas-title">Menú</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#sidebar"></button>
+        </div>
+
+        <a class="sidebar-brand" href="${ctx}/dashboard">
+            <span class="marca-logo">F</span>
+            <span class="marca-texto">Sazón de María</span>
+        </a>
+
+        <div class="flex-grow-1 overflow-auto" data-simplebar>
+            <span class="sidebar-seccion">Navegación</span>
+            <ul class="nav flex-column p-2">
+                <li class="nav-item">
+                    <a class="nav-link ${activo == 'dashboard' ? 'active' : ''}" href="${ctx}/dashboard" title="Inicio">
+                        <i class="fa-solid fa-house"></i><span>Inicio</span>
+                    </a>
+                </li>
+                <c:set var="gestionAbierto" value="${activo == 'usuarios' || activo == 'personas' || activo == 'docentes' || activo == 'estudiantes' || activo == 'administrativos' || activo == 'pedidos' || activo == 'productos'}" />
+                <li class="nav-item">
+                    <%-- Submenu de ejemplo (patron para agrupar futuros modulos): el toggle usa el
+                         Collapse de Bootstrap (ya viene en bootstrap.bundle.min.js, sin JS propio).
+                         Se abre solo si una de sus paginas hijas esta activa. --%>
+                    <a class="nav-link submenu-toggle ${gestionAbierto ? 'active' : ''}" href="#submenuGestion"
+                       data-bs-toggle="collapse" role="button"
+                       aria-expanded="${gestionAbierto ? 'true' : 'false'}" aria-controls="submenuGestion">
+                        <i class="fa-solid fa-layer-group"></i><span>Gestión</span>
+                        <i class="fa-solid fa-chevron-down submenu-caret"></i>
+                    </a>
+                    <div class="collapse ${gestionAbierto ? 'show' : ''}" id="submenuGestion">
+                        <ul class="nav flex-column submenu">
+                            <c:if test="${sessionScope.usuario.administrador}">
+                                <li class="nav-item">
+                                    <a class="nav-link ${activo == 'usuarios' ? 'active' : ''}" href="${ctx}/usuarios" title="Usuarios">
+                                        <span>Usuarios</span>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link ${activo == 'productos' ? 'active' : ''}" href="${ctx}/productos" title="Productos">
+                                        <span>Productos</span>
+                                    </a>
+                                </li>
+                            </c:if>
+                            <li class="nav-item">
+                                <a class="nav-link ${activo == 'personas' ? 'active' : ''}" href="${ctx}/personas" title="Personas">
+                                    <span>Personas</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link ${activo == 'docentes' ? 'active' : ''}" href="${ctx}/docentes" title="Docentes">
+                                    <span>Docentes</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link ${activo == 'estudiantes' ? 'active' : ''}" href="${ctx}/estudiantes" title="Estudiantes">
+                                    <span>Estudiantes</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link ${activo == 'administrativos' ? 'active' : ''}" href="${ctx}/administrativos" title="Administrativos">
+                                    <span>Administrativos</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link ${activo == 'pedidos' ? 'active' : ''}" href="${ctx}/pedidos" title="Últimos pedidos">
+                                    <span>Cocina · Mamita María</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link ${activo == 'repartidor' ? 'active' : ''}" href="${ctx}/repartidor" title="Panel de Diego">
+                                    <span>Repartos · Diego</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link ${activo == 'cliente' ? 'active' : ''}" href="${ctx}/cliente" title="Carta y pedidos">
+                                    <span>Carta para clientes</span>
+                                </a>
+                            </li>
+
+                        </ul>
+                    </div>
+                </li>
+            </ul>
+
+            <span class="sidebar-seccion">Cuenta</span>
+            <ul class="nav flex-column p-2">
+                <li class="nav-item">
+                    <a class="nav-link ${activo == 'perfil' ? 'active' : ''}" href="${ctx}/perfil" title="Mi perfil">
+                        <i class="fa-solid fa-id-card"></i><span>Mi perfil</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <div class="sidebar-footer">
+            <form method="post" action="${ctx}/logout">
+                <input type="hidden" name="_csrf" value="${sessionScope.csrf}">
+                <button class="btn btn-outline-danger btn-sm d-flex align-items-center" type="submit" title="Cerrar sesión">
+                    <i class="fa-solid fa-right-from-bracket"></i><span>Cerrar sesión</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="main-wrapper">
+        <nav class="navbar topbar border-bottom px-3">
+            <button class="btn btn-light d-lg-none me-2" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebar">
+                <i class="fa-solid fa-bars fs-4"></i>
+            </button>
+
+            <button type="button" class="topbar-icon-btn d-none d-lg-inline-flex" id="btnSidebar" title="Contraer/expandir menú">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <div class="d-flex align-items-center gap-1 ms-auto">
+                <button type="button" class="topbar-icon-btn d-none d-md-inline-flex" id="btnPantallaCompleta" title="Pantalla completa">
+                    <i class="fa-solid fa-expand"></i>
+                </button>
+
+                <button type="button" class="topbar-icon-btn" id="btnTema" title="Cambiar tema">
+                    <i class="fa-solid fa-moon"></i>
+                    <i class="fa-solid fa-sun"></i>
+                </button>
+
+                <div class="dropdown">
+                    <button class="topbar-icon-btn dropdown-toggle" type="button" data-bs-toggle="dropdown" title="Notificaciones">
+                        <i class="fa-solid fa-bell"></i>
+                    </button>
+                    <div class="dropdown-menu dropdown-menu-end notificaciones-menu">
+                        <div class="notificaciones-menu-header">Notificaciones</div>
+                        <div class="empty-state py-4">
+                            <i class="fa-solid fa-bell-slash"></i>
+                            <span class="empty-state-titulo">Sin novedades</span>
+                            <span class="empty-state-texto">No tienes notificaciones nuevas por ahora.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <button class="btn btn-light dropdown-toggle d-flex align-items-center" type="button" data-bs-toggle="dropdown">
+                        <img src="${ctx}/assets/images/users/avatar-1.jpg" class="rounded-circle me-2" width="32" height="32" alt="Avatar">
+                        <span class="d-none d-sm-inline text-start lh-sm">
+                            <span class="d-block"><c:out value="${sessionScope.usuario.nombreCompleto}" /></span>
+                            <span class="d-block text-muted small"><c:out value="${sessionScope.usuario.nombreRol}" /></span>
+                        </span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" href="${ctx}/perfil"><i class="fa-solid fa-id-card me-2"></i>Mi perfil</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li>
+                            <form method="post" action="${ctx}/logout">
+                                <input type="hidden" name="_csrf" value="${sessionScope.csrf}">
+                                <button class="dropdown-item text-danger" type="submit">
+                                    <i class="fa-solid fa-right-from-bracket me-2"></i>Salir
+                                </button>
+                            </form>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <script>
+            // Comportamiento puramente visual de la topbar: tema claro/oscuro y colapso del
+            // sidebar (persistidos en localStorage) y pantalla completa. No toca sesion, CSRF
+            // ni ningun dato del servidor.
+            (function () {
+                var btnTema = document.getElementById("btnTema");
+                if (btnTema) {
+                    btnTema.addEventListener("click", function () {
+                        var oscuro = document.body.classList.toggle("tema-oscuro");
+                        localStorage.setItem("tema", oscuro ? "oscuro" : "claro");
+                    });
+                }
+
+                var btnPantallaCompleta = document.getElementById("btnPantallaCompleta");
+                if (btnPantallaCompleta) {
+                    btnPantallaCompleta.addEventListener("click", function () {
+                        if (!document.fullscreenElement) {
+                            document.documentElement.requestFullscreen();
+                        } else {
+                            document.exitFullscreen();
+                        }
+                    });
+                }
+
+                var btnSidebar = document.getElementById("btnSidebar");
+                if (btnSidebar) {
+                    btnSidebar.addEventListener("click", function () {
+                        var colapsado = document.body.classList.toggle("sidebar-colapsado");
+                        localStorage.setItem("sidebarColapsado", colapsado ? "1" : "0");
+                        // El sidebar cambia de ancho con una transicion CSS, no con un resize real
+                        // de la ventana. El evento "resize" sintetico no basta: el plugin Responsive
+                        // de DataTables calcula el ancho disponible contra la ventana, no contra el
+                        // contenedor, asi que hay que pedirle explicitamente que reajuste columnas
+                        // una vez terminada la transicion (200ms, ver --transition en variables.css).
+                        setTimeout(function () {
+                            window.dispatchEvent(new Event("resize"));
+                            if (window.jQuery && $.fn.dataTable) {
+                                $.fn.dataTable.tables({ visible: true, api: true })
+                                    .columns.adjust()
+                                    .responsive.recalc();
+                            }
+                        }, 250);
+                    });
+                }
+
+                // Submenus (ver "Gestión"): con el sidebar colapsado (riel de iconos) aparecen
+                // como panel flotante junto al icono, porque .sidebar y su nav interno
+                // (data-simplebar) recortan cualquier cosa posicionada "absolute" contra ellos.
+                // "position: fixed" (puesto en sidebar.css) esquiva ese recorte, pero al ubicarse
+                // contra el viewport necesita que JS le calcule el "top/left" segun donde esta
+                // el icono realmente en pantalla; con el sidebar expandido no hace falta nada de
+                // esto, el Collapse de Bootstrap ya lo muestra en linea con clic.
+                document.querySelectorAll(".sidebar .submenu-toggle").forEach(function (toggle) {
+                    var li = toggle.closest(".nav-item");
+                    var flotante = toggle.nextElementSibling;
+                    if (!li || !flotante) {
+                        return;
+                    }
+
+                    function mostrar() {
+                        if (!document.body.classList.contains("sidebar-colapsado")) {
+                            return;
+                        }
+                        var rect = toggle.getBoundingClientRect();
+                        flotante.style.top = rect.top + "px";
+                        flotante.style.left = rect.right + "px";
+                        flotante.classList.add("submenu-flotante-visible");
+                    }
+
+                    function ocultar() {
+                        flotante.classList.remove("submenu-flotante-visible");
+                    }
+
+                    li.addEventListener("mouseenter", mostrar);
+                    li.addEventListener("mouseleave", ocultar);
+                    li.addEventListener("focusin", mostrar);
+                    li.addEventListener("focusout", function (evento) {
+                        if (!li.contains(evento.relatedTarget)) {
+                            ocultar();
+                        }
+                    });
+                });
+            })();
+        </script>
+
+        <main class="contenido">
+            <div class="page-content">

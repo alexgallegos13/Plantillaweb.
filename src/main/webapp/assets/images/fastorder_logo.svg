@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" width="100%" height="100%">
+  <defs>
+    <!-- Middle arm gradient: soft shadow emerging from the fold into pure #0050FF -->
+    <linearGradient id="middleArmGrad" x1="545" y1="578" x2="690" y2="578" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#023BAC"/>
+      <stop offset="45%" stop-color="#0246D3"/>
+      <stop offset="100%" stop-color="#0050FF"/>
+    </linearGradient>
+
+    <!-- Folded stem gradient: pure #0050FF upper curve darkening slightly toward the bottom tip -->
+    <linearGradient id="stemGrad" x1="510" y1="650" x2="585" y2="945" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0050FF"/>
+      <stop offset="40%" stop-color="#014BF0"/>
+      <stop offset="100%" stop-color="#053DB0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Top Bar -->
+  <path id="top-bar"
+        d="M 438 349
+           L 928 349
+           L 864 460
+           C 852 480, 834 486, 811 486
+           L 320 486
+           L 384 375
+           C 396 355, 414 349, 438 349 Z"
+        fill="#0050FF"/>
+
+  <!-- Middle Arm (behind the folded stem) -->
+  <path id="middle-arm"
+        d="M 605 509
+           L 836 509
+           L 772 620
+           C 760 640, 742 646, 719 646
+           L 568 646
+           L 548 580
+           C 555 536, 578 514, 605 509 Z"
+        fill="url(#middleArmGrad)"/>
+
+  <!-- Folded Curved Stem -->
+  <path id="ribbon-stem"
+        d="M 605 509
+           C 510 509, 447 572, 447 666
+           C 447 704, 460 738, 484 778
+           L 585 945
+           L 639 852
+           C 655 824, 655 796, 639 768
+           L 570 646
+           C 555 619, 550 598, 552 576
+           C 555 538, 576 513, 605 509 Z"
+        fill="url(#stemGrad)"/>
+</svg>

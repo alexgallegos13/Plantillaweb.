@@ -1,0 +1,17 @@
+<header class="rol-topbar">
+    <a class="rol-marca" href="${ctx}/" style="text-decoration: none; display: flex; align-items: center; gap: 10px;">
+        <span style="display: flex; flex-direction: column;">
+            <strong style="font-size: 1.35rem; letter-spacing: -0.5px; color: #0052ff; line-height: 1.1;">FASTORDER <span style="color: #000000;">PE</span></strong>
+            <small style="display: block; font-size: 0.8rem; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px;"><c:out value="${rolPantalla}" /></small>
+        </span>
+    </a>
+    <div class="rol-cuenta" style="display: flex; align-items: center; gap: 14px;">
+        <form method="post" action="${ctx}/logout" style="margin: 0;">
+            <input type="hidden" name="_csrf" value="${sessionScope.csrf}">
+            <button type="submit" class="rol-cerrar" style="background-color: #dc3545 !important; border-color: #dc3545 !important; color: #ffffff !important; font-weight: 700; border-radius: 10px; padding: 9px 18px; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; box-shadow: 0 4px 12px rgba(220, 53, 69, 0.25);">
+                <i class="fa-solid fa-power-off"></i>
+                <span>Cerrar sesión</span>
+            </button>
+        </form>
+    </div>
+</header>

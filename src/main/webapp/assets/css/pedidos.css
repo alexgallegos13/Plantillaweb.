@@ -1,0 +1,848 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800;900&display=swap');
+
+:root {
+    /* Paleta Oficial FastOrder del Sistema (#0052ff) */
+    --fo-primary: #0052ff;
+    --fo-primary-hover: #0045d8;
+    --fo-primary-soft: #eaf1ff;
+    
+    --fo-secondary: #64748b;
+    --fo-secondary-soft: #f1f5f9;
+    
+    --fo-success: #0ab39c;
+    --fo-success-hover: #089683;
+    --fo-success-soft: #e6f7f5;
+    
+    --fo-warning: #f7b84b;
+    --fo-warning-hover: #e0a33a;
+    --fo-warning-soft: #fef8ee;
+    --fo-warning-text: #9a6507;
+    
+    --fo-danger: #f06548;
+    --fo-danger-soft: #fce9e6;
+    
+    --fo-info: #299cdb;
+    --fo-info-soft: #e3f3fb;
+    
+    --fo-bg: #f2f8ff;
+    --fo-card: #feffff;
+    --fo-border: #dbe7f6;
+    --fo-border-subtle: #edf4fc;
+    
+    --fo-text-dark: #000000;
+    --fo-text-muted: #5b7088;
+}
+
+body {
+    background-color: var(--fo-bg);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: var(--fo-text-dark);
+    margin: 0;
+    padding: 0;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ==========================================================================
+   Contenedor Principal de Cocina
+   ========================================================================== */
+
+.pedidos-modulo {
+    max-width: 1560px;
+    margin: 20px auto 40px;
+    padding: 0 20px;
+    background: transparent;
+    border: none;
+}
+
+/* Encabezado Principal con Paleta FastOrder */
+.pedidos-encabezado {
+    background: var(--fo-card);
+    border: 2px solid var(--fo-border);
+    border-radius: 20px;
+    padding: 24px 30px;
+    margin-bottom: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    box-shadow: 0 6px 20px rgba(1, 113, 227, 0.06);
+}
+
+.pedidos-encabezado h1 {
+    font-size: clamp(26px, 3vw, 36px);
+    font-weight: 900;
+    color: var(--fo-text-dark);
+    margin: 0 0 6px;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.pedidos-encabezado h1 i {
+    color: var(--fo-primary);
+}
+
+.pedidos-encabezado p {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--fo-text-muted);
+    margin: 0;
+    line-height: 1.4;
+}
+
+.pedidos-encabezado p strong {
+    color: var(--fo-text-dark);
+}
+
+/* Botón Nuevo Pedido Manual (Azul FastOrder grande) */
+.pedidos-boton-nuevo {
+    background: var(--fo-primary);
+    color: #ffffff;
+    border: none;
+    padding: 16px 28px;
+    border-radius: 14px;
+    font-size: 17px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 8px 20px rgba(1, 113, 227, 0.25);
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    white-space: nowrap;
+}
+
+.pedidos-boton-nuevo:hover {
+    background: var(--fo-primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 25px rgba(1, 113, 227, 0.35);
+}
+
+.pedidos-boton-nuevo i {
+    font-size: 19px;
+}
+
+/* ==========================================================================
+   Filtros con Paleta FastOrder (Grandes y claros)
+   ========================================================================== */
+
+.pedidos-filtros {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 25px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    scrollbar-width: none;
+}
+
+.pedidos-filtros::-webkit-scrollbar {
+    display: none;
+}
+
+.pedidos-filtro {
+    background: var(--fo-card);
+    border: 2px solid var(--fo-border);
+    color: var(--fo-text-dark);
+    padding: 14px 24px;
+    border-radius: 9999px;
+    font-size: 17px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 8px rgba(1, 113, 227, 0.04);
+    white-space: nowrap;
+}
+
+.pedidos-filtro:hover {
+    border-color: var(--fo-primary);
+    color: var(--fo-primary);
+    transform: translateY(-2px);
+}
+
+.pedidos-filtro span {
+    background: var(--fo-secondary-soft);
+    color: var(--fo-text-dark);
+    font-size: 15px;
+    font-weight: 900;
+    padding: 3px 10px;
+    border-radius: 9999px;
+}
+
+/* Filtro Activo Global */
+.pedidos-filtro.activo {
+    background: var(--fo-primary);
+    border-color: var(--fo-primary);
+    color: #ffffff;
+    box-shadow: 0 6px 18px rgba(1, 113, 227, 0.25);
+}
+
+.pedidos-filtro.activo span {
+    background: #ffffff;
+    color: var(--fo-primary);
+}
+
+/* Colores específicos de filtros según paleta FastOrder */
+.pedidos-filtro[data-filtro="espera"].activo {
+    background: #e2951b;
+    border-color: #e2951b;
+}
+
+.pedidos-filtro[data-filtro="espera"].activo span {
+    color: #e2951b;
+}
+
+.pedidos-filtro[data-filtro="preparando"].activo {
+    background: var(--fo-primary);
+    border-color: var(--fo-primary);
+}
+
+.pedidos-filtro[data-filtro="listo"].activo {
+    background: var(--fo-success);
+    border-color: var(--fo-success);
+}
+
+.pedidos-filtro[data-filtro="listo"].activo span {
+    color: var(--fo-success);
+}
+
+/* ==========================================================================
+   Tarjetas Comandas de Cocina (KDS Premium A1 FastOrder)
+   ========================================================================== */
+
+.pedidos-lista {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+    gap: 24px;
+    align-items: stretch;
+}
+
+.pedido-fila {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-top: 6px solid #cbd5e1;
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+}
+
+.pedido-fila:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 32px rgba(0, 82, 255, 0.08);
+}
+
+.pedido-fila[hidden] {
+    display: none !important;
+}
+
+/* Bordes superiores y estilos por estado */
+.pedido-fila[data-estado="espera"] {
+    border-top-color: #f59e0b;
+}
+
+.pedido-fila[data-estado="preparando"] {
+    border-top-color: #0052FF;
+    box-shadow: 0 8px 24px rgba(0, 82, 255, 0.1);
+}
+
+.pedido-fila[data-estado="listo"] {
+    border-top-color: #10b981;
+}
+
+/* 1. Cabecera de la Tarjeta */
+.card-header-comanda {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.pedido-cliente p {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.3;
+}
+
+.pedido-numero {
+    display: inline-block;
+    color: #0052FF;
+    font-size: 20px;
+    font-weight: 900;
+    margin-right: 6px;
+    letter-spacing: -0.02em;
+}
+
+.pedido-cliente small {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 6px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #64748b;
+    line-height: 1.3;
+}
+
+/* Pastillas de Estado (Pills modernas) */
+.pedido-estado {
+    padding: 6px 14px;
+    border-radius: 9999px;
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.pedido-fila[data-estado="espera"] .pedido-estado {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+.pedido-fila[data-estado="preparando"] .pedido-estado {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.pedido-fila[data-estado="listo"] .pedido-estado {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+/* 2. Cuerpo del Producto */
+.pedido-producto {
+    background: #f8fafc;
+    border-radius: 14px;
+    padding: 16px;
+    border: 1px solid #f1f5f9;
+}
+
+.pedido-producto p {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 800;
+    color: #1e293b;
+    line-height: 1.4;
+}
+
+.pedido-nota {
+    display: block;
+    margin-top: 10px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: #fffbeb;
+    border: 1px solid #fef3c7;
+    color: #92400e;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* 3. Hora y Tiempo */
+.pedido-hora {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 14px;
+    font-weight: 700;
+    color: #475569;
+}
+
+.pedido-hora span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.pedido-tiempo {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: #f1f5f9;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.pedido-tiempo-alerta {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+/* 4. Botones de Acción */
+.pedido-acciones {
+    display: flex;
+    gap: 10px;
+    margin-top: 4px;
+}
+
+.pedido-accion-principal {
+    flex: 1;
+    padding: 14px 20px;
+    border: none;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.pedido-fila[data-estado="espera"] .pedido-accion-principal {
+    background: #0052FF;
+}
+
+.pedido-fila[data-estado="espera"] .pedido-accion-principal:hover {
+    background: #0040cc;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 82, 255, 0.25);
+}
+
+.pedido-fila[data-estado="preparando"] .pedido-accion-principal {
+    background: #10b981;
+}
+
+.pedido-fila[data-estado="preparando"] .pedido-accion-principal:hover {
+    background: #059669;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(16, 185, 129, 0.25);
+}
+
+.pedido-accion-mas {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    border: 1.5px solid #e2e8f0;
+    background: #ffffff;
+    color: #64748b;
+    font-size: 18px;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+.pedido-accion-mas:hover {
+    background: #f8fafc;
+    color: #0f172a;
+    border-color: #cbd5e1;
+}
+
+/* 2. Sección del Plato / Comanda Principal (Letra Gigante) */
+.pedido-producto {
+    background: #f8fbff;
+    border: 1.5px solid var(--fo-border);
+    border-radius: 14px;
+    padding: 18px 20px;
+}
+
+.pedido-producto p {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--fo-text-dark);
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+}
+
+/* Caja de Nota Especial (Ámbar FastOrder resaltado) */
+.pedido-producto .pedido-nota {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    padding: 10px 14px;
+    background: #fef8ee;
+    border: 2px solid #f7b84b;
+    border-radius: 10px;
+    color: #9a6507;
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.35;
+}
+
+.pedido-producto .pedido-nota::before {
+    content: "📢 NOTA:";
+    font-size: 14px;
+    font-weight: 900;
+    color: #b27306;
+}
+
+/* 3. Horarios y Tiempos */
+.pedido-hora {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 4px 4px 0;
+}
+
+.pedido-hora span {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--fo-text-dark);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.pedido-hora span i {
+    color: var(--fo-primary);
+}
+
+.pedido-tiempo {
+    padding: 6px 12px;
+    border-radius: 9999px;
+    font-size: 14px;
+    font-weight: 800;
+    background: var(--fo-secondary-soft);
+    color: var(--fo-text-muted);
+    border: 1px solid var(--fo-border);
+    white-space: nowrap;
+}
+
+.pedido-tiempo-alerta {
+    background: var(--fo-warning-soft);
+    border-color: #f7b84b;
+    color: var(--fo-warning-text);
+    font-size: 15px;
+    font-weight: 900;
+    animation: alertPulse 2s infinite;
+}
+
+.pedido-tiempo-atrasado {
+    background: var(--fo-danger-soft);
+    border-color: var(--fo-danger);
+    color: var(--fo-danger);
+    font-size: 15px;
+    font-weight: 900;
+}
+
+@keyframes alertPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.03); }
+}
+
+/* 4. Botones de Acción Gigantes (Paleta FastOrder) */
+.pedido-acciones {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+    margin-top: 6px;
+}
+
+.pedido-accion-principal {
+    width: 100%;
+    min-height: 56px;
+    padding: 14px 20px;
+    border-radius: 14px;
+    font-size: 18px;
+    font-weight: 900;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border: none;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+}
+
+.pedido-accion-principal:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(1, 113, 227, 0.2);
+}
+
+.pedido-accion-principal:active {
+    transform: translateY(1px);
+}
+
+/* Colores de acción según estado en paleta FastOrder */
+.pedido-fila[data-estado="espera"] .pedido-accion-principal {
+    background: #e2951b;
+    color: #ffffff;
+    box-shadow: 0 6px 18px rgba(226, 149, 27, 0.3);
+}
+
+.pedido-fila[data-estado="espera"] .pedido-accion-principal:hover {
+    background: #c88012;
+}
+
+.pedido-fila[data-estado="preparando"] .pedido-accion-principal {
+    background: var(--fo-success);
+    color: #ffffff;
+    box-shadow: 0 6px 18px rgba(10, 179, 156, 0.3);
+}
+
+.pedido-fila[data-estado="preparando"] .pedido-accion-principal:hover {
+    background: var(--fo-success-hover);
+}
+
+.pedido-fila[data-estado="listo"] .pedido-accion-principal {
+    background: var(--fo-primary);
+    color: #ffffff;
+    box-shadow: 0 6px 18px rgba(1, 113, 227, 0.3);
+}
+
+.pedido-fila[data-estado="listo"] .pedido-accion-principal:hover {
+    background: var(--fo-primary-hover);
+}
+
+.pedido-accion-mas {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    background: #ffffff;
+    border: 2px solid var(--fo-border);
+    color: var(--fo-primary);
+    font-size: 20px;
+    font-weight: 900;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: all 0.15s ease;
+}
+
+.pedido-accion-mas:hover {
+    background: var(--fo-primary-soft);
+    border-color: var(--fo-primary);
+}
+
+/* ==========================================================================
+   Modal Nuevo Pedido con Paleta FastOrder
+   ========================================================================== */
+
+.modal-content {
+    border-radius: 20px;
+    border: 2px solid var(--fo-border);
+    box-shadow: 0 20px 40px rgba(1, 113, 227, 0.15);
+}
+
+.modal-header {
+    background: #f8fbff;
+    border-bottom: 2px solid var(--fo-border);
+    padding: 20px 24px;
+    border-radius: 18px 18px 0 0;
+}
+
+.modal-title {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--fo-text-dark);
+}
+
+.modal-title i {
+    color: var(--fo-primary);
+}
+
+.modal-body {
+    padding: 24px;
+}
+
+.modal-body .form-label {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--fo-text-dark);
+    margin-bottom: 8px;
+}
+
+.modal-body .form-control {
+    font-size: 17px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    border: 2px solid var(--fo-border);
+    background: #ffffff;
+    color: var(--fo-text-dark);
+    margin-bottom: 18px;
+    font-weight: 600;
+}
+
+.modal-body .form-control:focus {
+    border-color: var(--fo-primary);
+    box-shadow: 0 0 0 4px rgba(1, 113, 227, 0.15);
+}
+
+.modal-footer {
+    border-top: 2px solid var(--fo-border);
+    padding: 16px 24px;
+    gap: 12px;
+}
+
+.modal-footer .btn {
+    font-size: 16px;
+    font-weight: 800;
+    padding: 12px 24px;
+    border-radius: 12px;
+}
+
+/* ==========================================================================
+   Barra Superior de Rol con Azul FastOrder (#0052ff)
+   ========================================================================== */
+
+.rol-topbar {
+    min-height: 80px;
+    padding: 14px clamp(16px, 4vw, 40px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background: #ffffff;
+    border-bottom: 2px solid var(--fo-border);
+}
+
+.rol-marca {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+}
+
+.rol-marca-icono {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: var(--fo-primary);
+    color: #ffffff;
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+    font-weight: 900;
+    box-shadow: 0 6px 16px rgba(1, 113, 227, 0.3);
+}
+
+.rol-marca strong {
+    display: block;
+    font-size: 19px;
+    color: var(--fo-text-dark);
+    font-weight: 800;
+}
+
+.rol-marca small {
+    display: block;
+    font-size: 13px;
+    color: var(--fo-primary);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.rol-cuenta {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.rol-cuenta > span {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--fo-text-dark);
+    background: var(--fo-primary-soft);
+    padding: 8px 16px;
+    border-radius: 9999px;
+    border: 1px solid var(--fo-border);
+}
+
+.rol-cerrar {
+    background: #dc3545 !important;
+    border: 1px solid #dc3545 !important;
+    color: #ffffff !important;
+    padding: 9px 18px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(220, 53, 69, 0.25);
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.rol-cerrar:hover {
+    background: #bb2d3b !important;
+    border-color: #b02a37 !important;
+    color: #ffffff !important;
+    transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+
+@media (max-width: 768px) {
+    .pedidos-lista {
+        grid-template-columns: 1fr;
+    }
+    
+    .pedidos-encabezado {
+        padding: 18px;
+    }
+    
+    .pedidos-boton-nuevo {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* ==========================================================================
+   Minutero Deslizante de Cocina (FASTORDER)
+   ========================================================================== */
+.custom-minutero-range {
+    height: 10px;
+    border-radius: 6px;
+    accent-color: #2563eb;
+}
+
+.btn-preset-min {
+    border-radius: 20px !important;
+    font-weight: 700 !important;
+    padding: 3px 14px !important;
+    font-size: 13px !important;
+    border: 1.5px solid #2563eb !important;
+    transition: all 0.2s ease;
+}
+
+.btn-preset-min.active,
+.btn-preset-min:hover {
+    background-color: #2563eb !important;
+    color: #ffffff !important;
+}
+
+.btn-entregar-reparto {
+    transition: all 0.25s ease;
+}
+
+.btn-entregar-reparto:hover {
+    background-color: #089683 !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(10, 179, 156, 0.3);
+}

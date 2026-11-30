@@ -1,0 +1,75 @@
+<%-- Topbar + sidebar. Se incluye en toda página privada, justo después de head.jspf.
+     Cada página debe definir antes <c:set var="activo" value="..."/> para marcar su opción del menú. --%>
+<nav class="navbar navbar-expand-lg bg-white border-bottom topbar fixed-top px-3">
+    <button class="btn btn-light d-lg-none me-2" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebar">
+        <i class="fa-solid fa-bars fs-4"></i>
+    </button>
+
+    <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="${ctx}/dashboard">
+        <span class="marca-logo">P</span>
+        <span>Plantilla Web</span>
+    </a>
+
+    <div class="dropdown ms-auto">
+        <button class="btn btn-light dropdown-toggle d-flex align-items-center" type="button" data-bs-toggle="dropdown">
+            <img src="${ctx}/assets/images/users/avatar-1.jpg" class="rounded-circle me-2" width="32" height="32" alt="Avatar">
+            <span class="d-none d-sm-inline text-start lh-sm">
+                <span class="d-block"><c:out value="${sessionScope.usuario.nombreCompleto}" /></span>
+                <span class="d-block text-muted small"><c:out value="${sessionScope.usuario.nombreRol}" /></span>
+            </span>
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" href="${ctx}/perfil"><i class="fa-solid fa-id-card me-2"></i>Mi perfil</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li>
+                <form method="post" action="${ctx}/logout">
+                    <input type="hidden" name="_csrf" value="${sessionScope.csrf}">
+                    <button class="dropdown-item text-danger" type="submit">
+                        <i class="fa-solid fa-right-from-bracket me-2"></i>Salir
+                    </button>
+                </form>
+            </li>
+        </ul>
+    </div>
+</nav>
+
+<div class="d-flex app-body">
+    <div class="offcanvas-lg offcanvas-start sidebar bg-white border-end" tabindex="-1" id="sidebar">
+        <div class="offcanvas-header d-lg-none">
+            <h5 class="offcanvas-title">Menú</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#sidebar"></button>
+        </div>
+        <div class="offcanvas-body p-0" data-simplebar style="height: 100%;">
+            <ul class="nav flex-column p-2">
+                <li class="nav-item">
+                    <a class="nav-link ${activo == 'dashboard' ? 'active' : ''}" href="${ctx}/dashboard">
+                        <i class="fa-solid fa-house"></i><span>Inicio</span>
+                    </a>
+                </li>
+                <c:if test="${sessionScope.usuario.administrador}">
+                    <li class="nav-item">
+                        <a class="nav-link ${activo == 'usuarios' ? 'active' : ''}" href="${ctx}/usuarios">
+                            <i class="fa-solid fa-users"></i><span>Usuarios</span>
+                        </a>
+                    </li>
+                </c:if>
+                <li class="nav-item">
+                    <a class="nav-link ${activo == 'personas' ? 'active' : ''}" href="${ctx}/personas">
+                        <i class="fa-solid fa-address-book"></i><span>Personas</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link ${activo == 'productos' ? 'active' : ''}" href="${ctx}/productos">
+                        <i class="fa-solid fa-box"></i><span>Productos</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link ${activo == 'perfil' ? 'active' : ''}" href="${ctx}/perfil">
+                        <i class="fa-solid fa-id-card"></i><span>Mi perfil</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <main class="flex-grow-1 contenido px-4 py-4">
