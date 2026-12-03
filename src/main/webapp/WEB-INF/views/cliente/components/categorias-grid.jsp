@@ -24,7 +24,7 @@
             <!-- 1. Restaurantes (Naranja #FF5C28) - Imagen 2 (Hamburguesa 3D) -->
             <a href="#carta" class="fo-cat-card fo-card-restaurantes" title="Restaurantes">
                 <div class="fo-cat-media">
-                    <img src="${ctx}/assets/images/!Encuentra%20m%C3%A1s%20de%20lo%20que%20necesitas!/runonweb-remover%20(2).png" alt="Restaurantes" class="fo-cat-3d-img">
+                    <img src="${ctx}/assets/images/fastorder/categoria-restaurantes.png" alt="Restaurantes" class="fo-cat-3d-img">
                 </div>
                 <span class="fo-cat-title">Restaurantes</span>
             </a>
@@ -32,7 +32,7 @@
             <!-- 2. Supermercados (Ámbar Dorado #F7AC26) - Imagen 1 (Canasta 3D) -->
             <a href="#carta" class="fo-cat-card fo-card-supermercados" title="Supermercados">
                 <div class="fo-cat-media">
-                    <img src="${ctx}/assets/images/!Encuentra%20m%C3%A1s%20de%20lo%20que%20necesitas!/runonweb-remover%20(1).png" alt="Supermercados" class="fo-cat-3d-img">
+                    <img src="${ctx}/assets/images/fastorder/categoria-supermercados.png" alt="Supermercados" class="fo-cat-3d-img">
                 </div>
                 <span class="fo-cat-title">Supermercados</span>
             </a>
@@ -40,7 +40,7 @@
             <!-- 3. Licores (Turquesa #26C6B2) - Imagen 3 (Botella 3D) -->
             <a href="#carta" class="fo-cat-card fo-card-licores" title="Licores">
                 <div class="fo-cat-media">
-                    <img src="${ctx}/assets/images/!Encuentra%20m%C3%A1s%20de%20lo%20que%20necesitas!/runonweb-remover%20(3).png" alt="Licores" class="fo-cat-3d-img">
+                    <img src="${ctx}/assets/images/fastorder/categoria-licores.png" alt="Licores" class="fo-cat-3d-img">
                 </div>
                 <span class="fo-cat-title">Licores</span>
             </a>
@@ -48,7 +48,7 @@
             <!-- 4. Regalos (Azul Celeste #79A4FA) - Imagen 4 (Caja de Regalo 3D) -->
             <a href="#carta" class="fo-cat-card fo-card-regalos" title="Regalos">
                 <div class="fo-cat-media">
-                    <img src="${ctx}/assets/images/!Encuentra%20m%C3%A1s%20de%20lo%20que%20necesitas!/runonweb-remover%20(4).png" alt="Regalos" class="fo-cat-3d-img">
+                    <img src="${ctx}/assets/images/fastorder/categoria-regalos.png" alt="Regalos" class="fo-cat-3d-img">
                 </div>
                 <span class="fo-cat-title">Regalos</span>
             </a>
@@ -56,7 +56,7 @@
             <!-- 5. Farmacias (Verde Lima #9CD63A) - Imagen 5 (Pastillas 3D) -->
             <a href="#carta" class="fo-cat-card fo-card-farmacias" title="Farmacias">
                 <div class="fo-cat-media">
-                    <img src="${ctx}/assets/images/!Encuentra%20m%C3%A1s%20de%20lo%20que%20necesitas!/runonweb-remover%20(5).png" alt="Farmacias" class="fo-cat-3d-img">
+                    <img src="${ctx}/assets/images/fastorder/categoria-farmacias.png" alt="Farmacias" class="fo-cat-3d-img">
                 </div>
                 <span class="fo-cat-title">Farmacias</span>
             </a>
@@ -64,7 +64,7 @@
             <!-- 6. Ferreterías (Azul Cobalto #3C85D7) - Imagen 6 (Herramientas 3D) -->
             <a href="#carta" class="fo-cat-card fo-card-ferreterias" title="Ferreterías">
                 <div class="fo-cat-media">
-                    <img src="${ctx}/assets/images/!Encuentra%20m%C3%A1s%20de%20lo%20que%20necesitas!/runonweb-remover%20(6).png" alt="Ferreterías" class="fo-cat-3d-img">
+                    <img src="${ctx}/assets/images/fastorder/categoria-ferreterias.png" alt="Ferreterías" class="fo-cat-3d-img">
                 </div>
                 <span class="fo-cat-title">Ferreterías</span>
             </a>
@@ -72,7 +72,7 @@
             <!-- 7. Librerías (Rosa Coral #FF7088) - Imagen 7 (Libros 3D) -->
             <a href="#carta" class="fo-cat-card fo-card-librerias" title="Librerías">
                 <div class="fo-cat-media">
-                    <img src="${ctx}/assets/images/!Encuentra%20m%C3%A1s%20de%20lo%20que%20necesitas!/runonweb-remover%20(7).png" alt="Librerías" class="fo-cat-3d-img">
+                    <img src="${ctx}/assets/images/fastorder/categoria-librerias.png" alt="Librerías" class="fo-cat-3d-img">
                 </div>
                 <span class="fo-cat-title">Librerías</span>
             </a>
@@ -80,7 +80,7 @@
             <!-- 8. Más categorías (Púrpura Lavanda #B485EC) - Imagen 8 (Más 3D) -->
             <a href="#carta" class="fo-cat-card fo-card-mas" title="Más categorías">
                 <div class="fo-cat-media">
-                    <img src="${ctx}/assets/images/!Encuentra%20m%C3%A1s%20de%20lo%20que%20necesitas!/runonweb-remover%20(8).png" alt="Más categorías" class="fo-cat-3d-img">
+                    <img src="${ctx}/assets/images/fastorder/categoria-mas.png" alt="Más categorías" class="fo-cat-3d-img">
                 </div>
                 <span class="fo-cat-title">Más categorías</span>
             </a>

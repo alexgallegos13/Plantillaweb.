@@ -243,10 +243,6 @@
                                         <i class="fa-solid fa-user-tie"></i>
                                         <span>Administrador</span>
                                     </a>
-                                    <a href="javascript:void(0);" onclick="foBizSelectLogin('driver');">
-                                        <i class="fa-solid fa-motorcycle"></i>
-                                        <span>Delivery</span>
-                                    </a>
                                 </div>
                             </div>
 
@@ -413,8 +409,8 @@
                                             </svg>
                                             <span>+51</span>
                                         </span>
-                                        <input type="tel" id="foBizRegTelefono" placeholder="916100181" value="916100181"
-                                            style="flex: 1;" required>
+                                        <input type="tel" id="foBizRegTelefono" placeholder="9XXXXXXXX" inputmode="numeric"
+                                            maxlength="9" oninput="foBizPhoneChanged();" style="flex: 1;" required>
                                     </div>
                                 </div>
 
@@ -437,7 +433,8 @@
                                     <label>Código de verificación (WhatsApp) *</label>
                                     <div style="position: relative;">
                                         <input type="text" id="foBizRegCode" placeholder="Ingresa el código de 6 dígitos"
-                                            value="" maxlength="6" oninput="foBizValidateCodeInput();"
+                                            value="" maxlength="6" inputmode="numeric" autocomplete="one-time-code"
+                                            oninput="foBizValidateCodeInput();" disabled
                                             style="font-weight: 700; letter-spacing: 3px; font-size: 16px; padding-right: 42px;"
                                             required>
                                         <div id="foBizCodeStatusIcon"
@@ -473,18 +470,10 @@
                                 </button>
                             </form>
 
-                            <div style="margin-top: 16px; padding-top: 14px; border-top: 1px solid #f1f5f9; text-align: center;">
-                                <button type="button" onclick="foBizShowScreen('mis-negocios'); foBizSetTab('docs');"
-                                    style="width: 100%; padding: 8px 12px; background: #eff6ff; color: #1d4ed8; border: 1px dashed #93c5fd; border-radius: 8px; font-weight: 700; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px;">
-                                    <i class="fa-solid fa-shield-halved"></i>
-                                    <span>Ir al Verificador de Documentos (DNI / Ficha RUC)</span>
-                                </button>
-                            </div>
-
                             <div class="fo-biz-auth-footer"
                                 style="text-align: center; margin-top: 16px; font-size: 13.5px; color: #64748b;">
                                 <span>¿Ya tienes cuenta?</span>
-                                <a href="javascript:void(0);" onclick="foBizShowScreen('mis-negocios');"
+                                <a href="${ctx}/login"
                                     style="color: #0050FF; font-weight: 750; text-decoration: none; margin-left: 6px;">Ir al
                                     inicio de sesión</a>
                             </div>
@@ -496,7 +485,7 @@
                 <!-- ===================================================================
          VISTA 3: DASHBOARD PRINCIPAL
          =================================================================== -->
-                <div id="foBizScreenMisNegocios" class="fo-biz-screen"
+                <div id="foBizScreenMisNegocios" class="fo-biz-screen" style="display: none !important;"
                     style="background: #ffffff; min-height: 100vh; font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
                     <div style="max-width: 1380px; margin: 0 auto; padding: 36px 40px 70px 40px;">
 
@@ -2485,9 +2474,11 @@ document.addEventListener("click", function() {
 // =========================================================================
 // VERIFICACIÓN WHATSAPP, SONIDO CORPORATIVO Y BLOQUEO 4 MINUTOS
 // =========================================================================
-window.foBizActiveWaCode = null;
 window.foBizWaTimer = null;
 window.foBizPhoneIsVerified = false;
+window.foBizVerifiedPhone = null;
+window.foBizCodeRequestedForPhone = null;
+window.foBizCodeCheckId = 0;
 window.foBizOtpFailedAttempts = 0;
 window.foBizOtpLockoutSeconds = 0;
 window.foBizOtpLockTimer = null;
@@ -2586,6 +2577,21 @@ function foBizStartLockout(seconds) {
     }, 1000);
 }
 
+function foBizPhoneChanged() {
+    var codeInput = document.getElementById("foBizRegCode");
+    var statusIcon = document.getElementById("foBizCodeStatusIcon");
+    window.foBizPhoneIsVerified = false;
+    window.foBizVerifiedPhone = null;
+    window.foBizCodeRequestedForPhone = null;
+    window.foBizCodeCheckId++;
+    if (codeInput) {
+        codeInput.value = "";
+        codeInput.disabled = true;
+        codeInput.style.borderColor = "#cbd5e1";
+    }
+    if (statusIcon) statusIcon.style.display = "none";
+}
+
 function foBizSendWaCode() {
     if (window.foBizOtpLockoutSeconds > 0) {
         if (typeof mostrarToast === 'function') mostrarToast("Debes esperar a que termine el tiempo de bloqueo", "fa-solid fa-clock");
@@ -2594,55 +2600,72 @@ function foBizSendWaCode() {
 
     var phoneInput = document.getElementById("foBizRegTelefono");
     var tel = phoneInput ? phoneInput.value.trim().replace(/\D/g, "") : "";
-    if (!tel || tel.length < 8) {
-        if (typeof mostrarToast === 'function') mostrarToast("Ingresa un número de celular válido para WhatsApp", "fa-solid fa-triangle-exclamation");
+    if (!/^\d{9}$/.test(tel)) {
+        if (typeof mostrarToast === 'function') mostrarToast("Ingresa un celular peruano válido de 9 dígitos", "fa-solid fa-triangle-exclamation");
         if (phoneInput) phoneInput.focus();
         return;
     }
 
     var btn = document.getElementById("foBizBtnSendWa");
     var btnText = document.getElementById("foBizWaBtnText");
+    var codeInput = document.getElementById("foBizRegCode");
+    window.foBizPhoneIsVerified = false;
+    window.foBizVerifiedPhone = null;
+    window.foBizCodeRequestedForPhone = null;
+    window.foBizCodeCheckId++;
     if (btn) btn.disabled = true;
     if (btnText) btnText.innerText = "Enviando por WhatsApp...";
 
     var endpoint = (typeof ctx !== 'undefined' ? ctx : '/Plantillaweb') + '/api/enviar-codigo-whatsapp?telefono=' + encodeURIComponent(tel);
     fetch(endpoint, { method: 'POST', headers: { 'Accept': 'application/json' } })
-    .then(function(res) { return res.json(); })
+    .then(function(res) {
+        return res.json().then(function(data) {
+            if (!res.ok || !data.ok || data.enviado_openwa !== true) {
+                if (data.bloqueado) foBizStartLockout(data.segundos_restantes || 240);
+                throw new Error(data.mensaje || "No se pudo enviar el código por WhatsApp.");
+            }
+            return data;
+        });
+    })
     .then(function(data) {
-        if (data.ok) {
-            window.foBizActiveWaCode = data.codigo;
-            window.foBizVerifiedPhone = tel;
-            foBizPlayNotificationSound();
+        var currentPhone = phoneInput ? phoneInput.value.trim().replace(/\D/g, "") : "";
+        if (currentPhone !== tel) {
+            throw new Error("El número cambió. Solicita un nuevo código para ese celular.");
+        }
 
-            var countdown = 30;
-            if (window.foBizWaTimer) clearInterval(window.foBizWaTimer);
-            if (btnText) btnText.innerText = "Reenviar en " + countdown + "s";
-            window.foBizWaTimer = setInterval(function() {
-                countdown--;
-                if (countdown > 0) {
-                    if (btnText) btnText.innerText = "Reenviar en " + countdown + "s";
-                } else {
-                    clearInterval(window.foBizWaTimer);
-                    if (btn && window.foBizOtpLockoutSeconds <= 0) btn.disabled = false;
-                    if (btnText) btnText.innerText = "Reenviar código (WhatsApp)";
-                }
-            }, 1000);
+        window.foBizCodeRequestedForPhone = tel;
+        foBizPlayNotificationSound();
+        var countdown = 30;
+        if (window.foBizWaTimer) clearInterval(window.foBizWaTimer);
+        if (btnText) btnText.innerText = "Reenviar en " + countdown + "s";
+        window.foBizWaTimer = setInterval(function() {
+            countdown--;
+            if (countdown > 0) {
+                if (btnText) btnText.innerText = "Reenviar en " + countdown + "s";
+            } else {
+                clearInterval(window.foBizWaTimer);
+                if (btn && window.foBizOtpLockoutSeconds <= 0) btn.disabled = false;
+                if (btnText) btnText.innerText = "Reenviar código (WhatsApp)";
+            }
+        }, 1000);
 
-            if (typeof mostrarToast === 'function') mostrarToast("📲 Código enviado al WhatsApp (+51 " + tel + ")", "fa-brands fa-whatsapp");
-            var codeInput = document.getElementById("foBizRegCode");
-            if (codeInput) { codeInput.value = ""; codeInput.focus(); }
-        } else {
-            if (btn && window.foBizOtpLockoutSeconds <= 0) btn.disabled = false;
-            if (btnText) btnText.innerText = "Enviar código (WhatsApp)";
-            if (data.bloqueado) foBizStartLockout(data.segundosRestantes || 240);
+        if (typeof mostrarToast === 'function') mostrarToast(data.mensaje || "Código enviado por WhatsApp.", "fa-brands fa-whatsapp");
+        if (codeInput) {
+            codeInput.value = "";
+            codeInput.disabled = false;
+            codeInput.focus();
         }
     })
-    .catch(function() {
-        var localCode = Math.floor(100000 + Math.random() * 900000).toString();
-        window.foBizActiveWaCode = localCode;
-        foBizPlayNotificationSound();
+    .catch(function(error) {
         if (btn && window.foBizOtpLockoutSeconds <= 0) btn.disabled = false;
-        if (btnText) btnText.innerText = "Reenviar código (WhatsApp)";
+        if (btnText) btnText.innerText = "Enviar código (WhatsApp)";
+        if (codeInput) {
+            codeInput.value = "";
+            codeInput.disabled = true;
+        }
+        if (typeof mostrarToast === 'function') {
+            mostrarToast(error.message || "No se pudo conectar con WhatsApp. Inténtalo nuevamente.", "fa-solid fa-triangle-exclamation");
+        }
     });
 }
 
@@ -2655,8 +2678,11 @@ function foBizValidateCodeInput() {
     var val = codeInput.value.trim();
     var phoneInput = document.getElementById("foBizRegTelefono");
     var tel = phoneInput ? phoneInput.value.trim().replace(/\D/g, "") : "";
+    var checkId = ++window.foBizCodeCheckId;
+    window.foBizPhoneIsVerified = false;
+    window.foBizVerifiedPhone = null;
 
-    if (val.length < 6) {
+    if (window.foBizCodeRequestedForPhone !== tel || val.length !== 6) {
         codeInput.style.borderColor = "#cbd5e1";
         if (statusIcon) statusIcon.style.display = "none";
         return;
@@ -2666,20 +2692,25 @@ function foBizValidateCodeInput() {
     fetch(endpoint, { method: 'POST', headers: { 'Accept': 'application/json' } })
     .then(function(res) { return res.json().then(function(data) { return { status: res.status, data: data }; }); })
     .then(function(resp) {
+        if (checkId !== window.foBizCodeCheckId) return;
         var data = resp.data;
         if (resp.status === 429 || data.bloqueado) {
             codeInput.style.borderColor = "#ef4444";
             window.foBizPhoneIsVerified = false;
-            foBizStartLockout(data.segundosRestantes || 240);
+            window.foBizVerifiedPhone = null;
+            foBizStartLockout(data.segundos_restantes || data.segundosRestantes || 240);
             return;
         }
-        if (data.ok || (window.foBizActiveWaCode && val === window.foBizActiveWaCode)) {
+        if (data.ok && checkId === window.foBizCodeCheckId
+                && codeInput.value.trim() === val
+                && window.foBizCodeRequestedForPhone === tel) {
             codeInput.style.borderColor = "#16a34a";
             if (statusIcon) {
                 statusIcon.style.display = "block";
                 statusIcon.innerHTML = '<i class="fa-solid fa-circle-check" style="color: #16a34a; font-size: 18px;"></i>';
             }
             window.foBizPhoneIsVerified = true;
+            window.foBizVerifiedPhone = tel;
             window.foBizOtpFailedAttempts = 0;
         } else {
             codeInput.style.borderColor = "#ef4444";
@@ -2688,19 +2719,21 @@ function foBizValidateCodeInput() {
                 statusIcon.innerHTML = '<i class="fa-solid fa-circle-xmark" style="color: #ef4444; font-size: 18px;"></i>';
             }
             window.foBizPhoneIsVerified = false;
+            window.foBizVerifiedPhone = null;
             window.foBizOtpFailedAttempts++;
             if (window.foBizOtpFailedAttempts >= 3) foBizStartLockout(240);
         }
     })
     .catch(function() {
-        if (window.foBizActiveWaCode && val === window.foBizActiveWaCode) {
-            codeInput.style.borderColor = "#16a34a";
-            if (statusIcon) {
-                statusIcon.style.display = "block";
-                statusIcon.innerHTML = '<i class="fa-solid fa-circle-check" style="color: #16a34a; font-size: 18px;"></i>';
-            }
-            window.foBizPhoneIsVerified = true;
+        if (checkId !== window.foBizCodeCheckId) return;
+        window.foBizPhoneIsVerified = false;
+        window.foBizVerifiedPhone = null;
+        codeInput.style.borderColor = "#ef4444";
+        if (statusIcon) {
+            statusIcon.style.display = "block";
+            statusIcon.innerHTML = '<i class="fa-solid fa-circle-xmark" style="color: #ef4444; font-size: 18px;"></i>';
         }
+        if (typeof mostrarToast === 'function') mostrarToast("No se pudo validar el código. Inténtalo nuevamente.", "fa-solid fa-triangle-exclamation");
     });
 }
 
@@ -2718,7 +2751,7 @@ function foBizHandleRegister(e) {
     var phoneInput = document.getElementById("foBizRegTelefono");
     var tel = phoneInput ? phoneInput.value.trim().replace(/\D/g, "") : "";
 
-    if (!window.foBizPhoneIsVerified && (!window.foBizActiveWaCode || codeVal !== window.foBizActiveWaCode)) {
+    if (!window.foBizPhoneIsVerified || window.foBizVerifiedPhone !== tel) {
         if (typeof mostrarToast === 'function') mostrarToast("Ingresa y valida el código de WhatsApp primero", "fa-brands fa-whatsapp");
         if (codeInput) codeInput.focus();
         return;
@@ -2727,6 +2760,14 @@ function foBizHandleRegister(e) {
     var nombre = document.getElementById("foBizRegNombre") ? document.getElementById("foBizRegNombre").value.trim() : "Alex";
     var apellido = document.getElementById("foBizRegApellido") ? document.getElementById("foBizRegApellido").value.trim() : "Inga";
     var email = document.getElementById("foBizRegEmail") ? document.getElementById("foBizRegEmail").value.trim() : "gallegosingaa@gmail.com";
+    var pass = document.getElementById("foBizRegPass") ? document.getElementById("foBizRegPass").value : "";
+    var pass2 = document.getElementById("foBizRegPass2") ? document.getElementById("foBizRegPass2").value : "";
+
+    if (!pass || pass !== pass2) {
+        if (typeof mostrarToast === 'function') mostrarToast("Las contraseñas no coinciden", "fa-solid fa-triangle-exclamation");
+        return;
+    }
+
     var storeName = "Tienda de " + nombre + " " + apellido;
 
     var endpoint = (typeof ctx !== 'undefined' ? ctx : '/Plantillaweb') + '/api/afiliar-negocio';
@@ -2735,22 +2776,18 @@ function foBizHandleRegister(e) {
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify({
             nombre: nombre, apellido: apellido, email: email, telefono: tel,
+            password: pass,
             nombre_tienda: storeName, categoria: "Restaurante", direccion: "Huancayo, Perú",
             ruc: "10" + (tel.length >= 8 ? tel : "99999999") + "1"
         })
     })
     .then(function(res) { return res.json(); })
     .then(function() {
-        var fullName = nombre + " " + apellido;
-        document.querySelectorAll(".fo-biz-user-name").forEach(function(el) { el.innerText = fullName + " (" + email + ")"; });
-        document.querySelectorAll(".fo-biz-user-email-tag").forEach(function(el) { el.innerText = email; });
-        if (typeof mostrarToast === 'function') mostrarToast("✓ ¡Negocio afiliado y guardado en SQL Server!", "fa-solid fa-circle-check");
-        foBizLoadAfiliaciones();
-        foBizShowScreen('mis-negocios');
-        foBizSetTab('afilia');
+        if (typeof mostrarToast === 'function') mostrarToast("✓ Cuenta registrada. Inicia sesión para continuar.", "fa-solid fa-circle-check");
+        window.location.href = (typeof ctx !== 'undefined' ? ctx : '/Plantillaweb') + '/login';
     })
     .catch(function() {
-        foBizShowScreen('mis-negocios');
+        window.location.href = (typeof ctx !== 'undefined' ? ctx : '/Plantillaweb') + '/login';
     });
 }
 

@@ -9,7 +9,7 @@
 
     <!-- Hamburguesa Explosiva con efecto de caída al hacer scroll (sin límites ni bordes cortados) -->
     <div class="fo-features-burger-wrapper" id="foBurgerWrapper" aria-hidden="true">
-        <img src="${ctx}/assets/images/!Encuentra%20m%C3%A1s%20de%20lo%20que%20necesitas!/amburgesa.png?v=20261121_noLimitsClean" 
+        <img src="${ctx}/assets/images/fastorder/hamburguesa.png?v=20261121_noLimitsClean" 
              alt="Hamburguesa Gourmet Fastorder" 
              id="foBurgerImg"
              class="fo-features-burger-img" />
@@ -27,7 +27,7 @@
             <!-- Tarjeta 1: Manda y pide (Group2.jpeg / Group2.png) -->
             <div class="fo-features-card fo-feat-card-1">
                 <div class="fo-feat-badge">
-                    <img src="${ctx}/assets/images/!Encuentra%20m%C3%A1s%20de%20lo%20que%20necesitas!/Llamafood%20_%20Delivery%20de%20comida,%20farmacias%20y%20m%C3%A1s%20en%20todo%20el%20Per%C3%BA/Group2.png?v=20261121_v1" 
+                    <img src="${ctx}/assets/images/fastorder/caracteristica-pedido.png?v=20261121_v1" 
                          alt="Manda y pide lo que quieras" 
                          class="fo-feat-icon-img" />
                 </div>
@@ -37,7 +37,7 @@
             <!-- Tarjeta 2: Sigue tu pedido (Group1.jpeg / Group1.png) -->
             <div class="fo-features-card fo-feat-card-2">
                 <div class="fo-feat-badge">
-                    <img src="${ctx}/assets/images/!Encuentra%20m%C3%A1s%20de%20lo%20que%20necesitas!/Llamafood%20_%20Delivery%20de%20comida,%20farmacias%20y%20m%C3%A1s%20en%20todo%20el%20Per%C3%BA/Group1.png?v=20261121_v1" 
+                    <img src="${ctx}/assets/images/fastorder/caracteristica-seguimiento.png?v=20261121_v1" 
                          alt="Sigue tu pedido o envio" 
                          class="fo-feat-icon-img" />
                 </div>
@@ -47,7 +47,7 @@
             <!-- Tarjeta 3: Recíbelo en tiempo record (Group3.jpeg / Group3.png) -->
             <div class="fo-features-card fo-feat-card-3">
                 <div class="fo-feat-badge">
-                    <img src="${ctx}/assets/images/!Encuentra%20m%C3%A1s%20de%20lo%20que%20necesitas!/Llamafood%20_%20Delivery%20de%20comida,%20farmacias%20y%20m%C3%A1s%20en%20todo%20el%20Per%C3%BA/Group3.png?v=20261121_v1" 
+                    <img src="${ctx}/assets/images/fastorder/caracteristica-entrega.png?v=20261121_v1" 
                          alt="Recíbelo en tiempo record" 
                          class="fo-feat-icon-img" />
                 </div>

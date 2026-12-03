@@ -20,7 +20,7 @@
         <!-- Columna Izquierda: Driver (solo imagen) -->
         <div class="fo-mision-driver-col">
             <!-- Imagen del Muchacho / Repartidor -->
-            <img src="${ctx}/assets/images/!Encuentra%20m%C3%A1s%20de%20lo%20que%20necesitas!/muchacho.png?v=20261121_muchacho" alt="Repartidor Fastorder" class="fo-mision-driver-img" />
+            <img src="${ctx}/assets/images/fastorder/repartidor.png?v=20261121_muchacho" alt="Repartidor Fastorder" class="fo-mision-driver-img" />
         </div>
 
         <!-- Columna Derecha: Información y Botón Hazte Driver -->

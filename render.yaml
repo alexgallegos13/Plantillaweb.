@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: plantillaweb-fastorder
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    envVars:
+      - key: PORT
+        value: "8080"
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        value: "1433"
+      - key: DB_NAME
+        value: "PlantillaWeb"
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: OPENWA_API_KEY
+        value: "fastorder_secret_otp_key_2026"

@@ -1,0 +1,46 @@
+FROM openwa/wa-automate:latest
+
+USER root
+
+RUN printf '%s\n' \
+        'deb [check-valid-until=no] http://snapshot.debian.org/archive/debian/20250203T000000Z bullseye main' \
+        'deb [check-valid-until=no] http://snapshot.debian.org/archive/debian-security/20250203T000000Z bullseye-security main' \
+        'deb [check-valid-until=no] http://snapshot.debian.org/archive/debian/20250203T000000Z bullseye-updates main' \
+        > /etc/apt/sources.list \
+    && apt-get -o Acquire::Check-Valid-Until=false update \
+    && apt-get install -y --no-install-recommends \
+        libasound2 \
+        libatk-bridge2.0-0 \
+        libatk1.0-0 \
+        libatspi2.0-0 \
+        libdbus-1-3 \
+        libgbm1 \
+        libglib2.0-0 \
+        libgtk-3-0 \
+        libnspr4 \
+        libnss3 \
+        libpango-1.0-0 \
+        libcairo2 \
+        libcups2 \
+        libx11-xcb1 \
+        libxcomposite1 \
+        libxdamage1 \
+        libxfixes3 \
+        libxrandr2 \
+        libxkbcommon0 \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN mkdir -p /opt/openwa && chown owauser:owauser /opt/openwa
+
+COPY openwa-entrypoint.sh /usr/local/bin/openwa-entrypoint
+RUN chmod 755 /usr/local/bin/openwa-entrypoint
+
+USER owauser
+
+RUN PUPPETEER_SKIP_DOWNLOAD=true npm install \
+        --prefix /opt/openwa \
+        --no-audit \
+        --no-fund \
+        @open-wa/wa-automate@5.15.1
+
+ENTRYPOINT ["/usr/bin/dumb-init", "--", "/usr/local/bin/openwa-entrypoint"]

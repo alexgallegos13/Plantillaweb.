@@ -152,7 +152,7 @@
             <!-- Mapa del Perú (Izquierda) + Cuadrícula de Ciudades con Fotos (Derecha) -->
             <div class="fo-about-coverage-body">
                 <div class="fo-about-coverage-map-wrap" data-img-slot="mapa-peru">
-                    <img src="${ctx}/assets/images/!Encuentra%20m%C3%A1s%20de%20lo%20que%20necesitas!/mapa_peru_azul.png?v=20261121_aboutMap" alt="Mapa Cobertura Perú Fastorder" class="fo-about-map-img">
+                    <img src="${ctx}/assets/images/fastorder/mapa-peru-azul.png?v=20261121_aboutMap" alt="Mapa Cobertura Perú Fastorder" class="fo-about-map-img">
                 </div>
 
                 <div class="fo-about-cities-grid">

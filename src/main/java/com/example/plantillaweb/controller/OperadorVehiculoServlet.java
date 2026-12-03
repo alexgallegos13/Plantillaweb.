@@ -47,7 +47,9 @@ public class OperadorVehiculoServlet extends HttpServlet {
         int pref = Integer.parseInt(prefijo);
 
         // Identificación de operadores según asignación en Perú (Claro, Movistar, Entel, Bitel)
-        if (pref >= 986 && pref <= 989 || pref >= 991 && pref <= 994 || pref >= 940 && pref <= 944 || pref == 997 || pref == 987) {
+        if ((pref >= 986 && pref <= 989) || (pref >= 991 && pref <= 994) || (pref >= 940 && pref <= 944)
+                || (pref >= 950 && pref <= 959) || (pref >= 964 && pref <= 969) || (pref >= 976 && pref <= 979)
+                || pref == 997 || pref == 987) {
             operador = "Claro";
             color = "#da291c";
             logo = "fa-solid fa-mobile-screen";

@@ -36,8 +36,6 @@ public class WhatsAppVerificationServlet extends HttpServlet {
 
     private static final Logger LOG = Logger.getLogger(WhatsAppVerificationServlet.class.getName());
     private static final SecureRandom RANDOM = new SecureRandom();
-    private static final String OPENWA_KEY = "fastorder_secret_otp_key_2026";
-
     // Registro en memoria como respaldo (además de la sesión HTTP)
     private static final Map<String, VerificationRecord> CODIGOS_ACTIVOS = new ConcurrentHashMap<>();
 
@@ -133,7 +131,7 @@ public class WhatsAppVerificationServlet extends HttpServlet {
             // =================================================================
             // FLUJO 1: GENERAR Y ENVIAR CÓDIGO POR WHATSAPP
             // =================================================================
-            if (telefono == null || telefono.length() < 9) {
+            if (telefono == null || telefono.length() != 9) {
                 response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
                 out.print("{\"ok\":false,\"mensaje\":\"Número de teléfono inválido. Debe contener 9 dígitos.\"}");
                 return;
@@ -152,6 +150,14 @@ public class WhatsAppVerificationServlet extends HttpServlet {
             String codigo = String.valueOf(num);
             long expira = System.currentTimeMillis() + (5 * 60 * 1000); // 5 minutos
 
+            // No activar el código hasta que OpenWA confirme el envío.
+            if (!enviarWhatsAppViaOpenWA(telefono, codigo)) {
+                LOG.warning("[WhatsApp Auth] No se pudo enviar el código: OpenWA no está disponible o no tiene sesión activa.");
+                response.setStatus(HttpServletResponse.SC_SERVICE_UNAVAILABLE);
+                out.print("{\"ok\":false,\"mensaje\":\"No se pudo enviar el código por WhatsApp. Inténtalo nuevamente en unos minutos.\"}");
+                return;
+            }
+
             VerificationRecord record = (existing != null) ? existing : new VerificationRecord(telefono, codigo, expira);
             record.codigo = codigo;
             record.expiraEnMillis = expira;
@@ -165,18 +171,14 @@ public class WhatsAppVerificationServlet extends HttpServlet {
             session.setAttribute("WA_VERIF_EXPIRA", expira);
             session.setAttribute("WA_VERIF_ESTADO", "PENDIENTE");
 
-            LOG.info("[WhatsApp Auth] Código generado para +51 " + telefono + ": " + codigo);
-
-            // Despacho directo a través de OpenWA Gateway (sin abrir pestañas externas)
-            boolean despachadoOpenWa = enviarWhatsAppViaOpenWA(telefono, codigo);
+            LOG.info("[WhatsApp Auth] Código enviado por OpenWA para +51 " + telefono);
 
             out.print("{"
                     + "\"ok\":true,"
-                    + "\"mensaje\":\"Código generado y enviado a +51 " + telefono + "\","
+                    + "\"mensaje\":\"Código enviado por WhatsApp.\","
                     + "\"telefono\":\"" + telefono + "\","
-                    + "\"codigo\":\"" + codigo + "\","
                     + "\"expira_en_segundos\":300,"
-                    + "\"enviado_openwa\":" + despachadoOpenWa
+                    + "\"enviado_openwa\":true"
                     + "}");
 
         } else if (uri.endsWith("/validar-codigo-whatsapp")) {
@@ -522,31 +524,39 @@ public class WhatsAppVerificationServlet extends HttpServlet {
     }
 
     private boolean enviarWhatsAppViaOpenWA(String telefono, String codigo) {
-        String[] hosts = {"host.docker.internal", "localhost", "127.0.0.1", "openwa"};
-        String jsonPayload = "{\"chatId\":\"51" + telefono + "@c.us\",\"text\":\"Tu código de verificación de Fastorder es: " + codigo + ". Por tu seguridad, no lo compartas.\"}";
+        String apiKey = System.getenv("OPENWA_API_KEY");
+        if (apiKey == null || apiKey.isBlank()) {
+            LOG.severe("[WhatsApp Auth] Falta configurar OPENWA_API_KEY.");
+            return false;
+        }
 
-        for (String host : hosts) {
-            try {
-                java.net.URI uri = java.net.URI.create("http://" + host + ":2785/api/sessions/default/messages/send-text");
-                java.net.HttpURLConnection conn = (java.net.HttpURLConnection) uri.toURL().openConnection();
-                conn.setRequestMethod("POST");
-                conn.setRequestProperty("Content-Type", "application/json");
-                conn.setRequestProperty("X-Api-Key", OPENWA_KEY);
-                conn.setConnectTimeout(2000);
-                conn.setReadTimeout(2500);
-                conn.setDoOutput(true);
+        String jsonPayload = "{\"to\":\"51" + telefono + "@c.us\",\"content\":\"Tu código de verificación de Fastorder es: " + codigo + ". Por tu seguridad, no lo compartas.\"}";
+        java.net.HttpURLConnection conn = null;
+        try {
+            java.net.URI uri = java.net.URI.create("http://openwa:2785/api/messages/sendText");
+            conn = (java.net.HttpURLConnection) uri.toURL().openConnection();
+            conn.setRequestMethod("POST");
+            conn.setRequestProperty("Content-Type", "application/json");
+            conn.setRequestProperty("X-Api-Key", apiKey);
+            conn.setConnectTimeout(5000);
+            conn.setReadTimeout(20000);
+            conn.setDoOutput(true);
 
-                try (java.io.OutputStream os = conn.getOutputStream()) {
-                    os.write(jsonPayload.getBytes(java.nio.charset.StandardCharsets.UTF_8));
-                }
+            try (java.io.OutputStream os = conn.getOutputStream()) {
+                os.write(jsonPayload.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+            }
 
-                int respCode = conn.getResponseCode();
-                if (respCode >= 200 && respCode < 300) {
-                    LOG.info("[WhatsApp Auth] Mensaje OTP enviado con éxito a través de OpenWA (" + host + ") para +51 " + telefono);
-                    return true;
-                }
-            } catch (Exception e) {
-                // Siguiente host o fallback
+            int respCode = conn.getResponseCode();
+            if (respCode >= 200 && respCode < 300) {
+                LOG.info("[WhatsApp Auth] Mensaje OTP enviado con éxito a través de OpenWA para +51 " + telefono);
+                return true;
+            }
+            LOG.warning("[WhatsApp Auth] OpenWA respondió con HTTP " + respCode + ".");
+        } catch (java.io.IOException e) {
+            LOG.log(Level.WARNING, "[WhatsApp Auth] No se pudo contactar con OpenWA.", e);
+        } finally {
+            if (conn != null) {
+                conn.disconnect();
             }
         }
         return false;

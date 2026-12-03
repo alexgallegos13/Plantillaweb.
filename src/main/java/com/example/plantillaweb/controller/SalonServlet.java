@@ -152,21 +152,29 @@ public class SalonServlet extends HttpServlet {
                     .append(esc(ok ? "Estado actualizado" : "Error al actualizar")).append("\"}");
             } 
             else if ("/api/salon/usuarios".equals(path)) {
-                String nombres = request.getParameter("nombres");
-                String apellidos = request.getParameter("apellidos");
-                String nroDoc = request.getParameter("nro_doc");
-                String telefono = request.getParameter("telefono");
-                String correo = request.getParameter("correo");
-                String password = request.getParameter("password");
-                String rol = request.getParameter("rol"); // "mozo", "cajero", "admin"
+                String accion = request.getParameter("accion");
+                if ("eliminar".equalsIgnoreCase(accion)) {
+                    long id = Long.parseLong(request.getParameter("id"));
+                    boolean ok = eliminarUsuarioSql(id);
+                    json.append("{\"ok\":").append(ok).append(",\"mensaje\":\"")
+                        .append(esc(ok ? "Usuario eliminado correctamente" : "No se pudo eliminar el usuario")).append("\"}");
+                } else {
+                    String nombres = request.getParameter("nombres");
+                    String apellidos = request.getParameter("apellidos");
+                    String nroDoc = request.getParameter("nro_doc");
+                    String telefono = request.getParameter("telefono");
+                    String correo = request.getParameter("correo");
+                    String password = request.getParameter("password");
+                    String rol = request.getParameter("rol"); // "mozo", "cajero", "admin"
 
-                long idRol = 6; // mozo por defecto
-                if ("cajero".equalsIgnoreCase(rol)) idRol = 2;
-                else if ("admin".equalsIgnoreCase(rol)) idRol = 3;
+                    long idRol = 6; // mozo por defecto
+                    if ("cajero".equalsIgnoreCase(rol)) idRol = 2;
+                    else if ("admin".equalsIgnoreCase(rol)) idRol = 3;
 
-                boolean ok = crearUsuarioSql(nombres, apellidos, nroDoc, telefono, correo, password, idRol);
-                json.append("{\"ok\":").append(ok).append(",\"mensaje\":\"")
-                    .append(esc(ok ? "¡Usuario registrado correctamente!" : "No se pudo registrar el usuario")).append("\"}");
+                    boolean ok = crearUsuarioSql(nombres, apellidos, nroDoc, telefono, correo, password, idRol);
+                    json.append("{\"ok\":").append(ok).append(",\"mensaje\":\"")
+                        .append(esc(ok ? "¡Usuario registrado correctamente!" : "No se pudo registrar el usuario")).append("\"}");
+                }
             }
             else if ("/api/salon/categorias".equals(path)) {
                 String accion = request.getParameter("accion");
@@ -337,6 +345,7 @@ public class SalonServlet extends HttpServlet {
               .append("\"correo\":\"").append(esc(u.get("correo"))).append("\",")
               .append("\"id_rol\":").append(u.get("id_rol")).append(",")
               .append("\"rol_nombre\":\"").append(esc(u.get("rol_nombre"))).append("\",")
+              .append("\"fecharegistro\":\"").append(esc(u.get("fecharegistro"))).append("\",")
               .append("\"estado\":\"").append(esc(u.get("estado"))).append("\"")
               .append("}");
         }
@@ -483,9 +492,21 @@ public class SalonServlet extends HttpServlet {
         }
     }
 
+    private boolean eliminarUsuarioSql(long id) {
+        String sql = "DELETE FROM [dbo].[usuarios] WHERE id = ?";
+        try (Connection con = Conexion.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setLong(1, id);
+            return ps.executeUpdate() > 0;
+        } catch (Exception e) {
+            LOG.log(Level.WARNING, "Error eliminando usuario", e);
+            return false;
+        }
+    }
+
     private List<Map<String, Object>> obtenerUsuariosSql() {
         List<Map<String, Object>> lista = new ArrayList<>();
-        String sql = "SELECT u.id, u.nombres, ISNULL(u.apellidos, '') as apellidos, u.nro_doc, u.telefono, u.correo, u.id_rol, r.nombre as rol_nombre, u.estado " +
+        String sql = "SELECT u.id, u.nombres, ISNULL(u.apellidos, '') as apellidos, u.nro_doc, u.telefono, u.correo, u.id_rol, r.nombre as rol_nombre, ISNULL(CONVERT(varchar(16), u.fecharegistro, 120), '-') as fecharegistro, u.estado " +
                      "FROM [dbo].[usuarios] u LEFT JOIN [dbo].[roles] r ON u.id_rol = r.id ORDER BY u.id DESC";
 
         try (Connection con = Conexion.getConnection();
@@ -502,6 +523,7 @@ public class SalonServlet extends HttpServlet {
                 u.put("correo", rs.getString("correo"));
                 u.put("id_rol", rs.getLong("id_rol"));
                 u.put("rol_nombre", rs.getString("rol_nombre") != null ? rs.getString("rol_nombre") : "mozo");
+                u.put("fecharegistro", rs.getString("fecharegistro") != null ? rs.getString("fecharegistro") : "-");
                 u.put("estado", rs.getString("estado") != null ? rs.getString("estado") : "ACTIVO");
                 lista.add(u);
             }

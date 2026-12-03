@@ -26,17 +26,38 @@ services:
       DB_NAME: ${DB_NAME:-PlantillaWeb}
       DB_USER: ${DB_USER:-plantilla_app}
       DB_PASSWORD: ${DB_PASSWORD:-Plantilla#2025}
+      OPENWA_API_KEY: ${OPENWA_API_KEY:-fastorder_secret_otp_key_2026}
 
   openwa:
-    image: openwa/wa-automate:latest
+    build:
+      context: .
+      dockerfile: Dockerfile.openwa
+    image: fastorder-openwa:5.15.1
     container_name: openwa-gateway
+    working_dir: /sessions
     ports:
-      - "2785:2785"
+      - "127.0.0.1:2785:2785"
     environment:
       PORT: 2785
-      AUTH_KEY: fastorder_secret_otp_key_2026
+      OPENWA_API_KEY: ${OPENWA_API_KEY:-fastorder_secret_otp_key_2026}
+      WA_EXECUTABLE_PATH: /usr/bin/google-chrome
+      WA_CHROMIUM_ARGS: '["--no-sandbox"]'
+      WA_SESSION_DATA_PATH: /sessions
+      WA_USE_CHROME: "true"
+    command:
+      - --host
+      - 0.0.0.0
+      - --port
+      - "2785"
+      - --session-id
+      - default
+      - --api-key
+      - ${OPENWA_API_KEY:-fastorder_secret_otp_key_2026}
+      - --qr-timeout
+      - "0"
+      - --use-chrome
     volumes:
-      - openwa_data:/root/.config
+      - openwa_data:/sessions
 
 volumes:
   mssql_data:

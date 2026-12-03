@@ -1,5 +1,6 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<c:set var="ctx" value="${pageContext.request.contextPath}" />
 <!-- =======================================================================
      PANTALLA COMPLETA OFICIAL BEMBOS: ¿CÓMO QUIERES HACER TU PEDIDO?
      ======================================================================= -->
@@ -62,7 +63,7 @@
             <!-- Columna Derecha: Imagen del Plato Limpia y Grande -->
             <div class="clean-source-right-col">
                 <div class="clean-source-photo-wrap">
-                    <img src="${ctx}/assets/images/platos/pollo-broaster-clasico.jpg" id="imgSourceBanner" alt="Plato Seleccionado" class="clean-source-photo">
+                    <img src="${ctx}/assets/images/platos/hero/runonweb-remover.png" id="imgSourceBanner" alt="Plato Seleccionado" class="clean-source-photo">
                 </div>
             </div>
 

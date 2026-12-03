@@ -1325,14 +1325,14 @@
 
             <!-- SELECTOR INTEGRADO DE VISTAS (NO SEPARADO) -->
             <nav class="master-nav-tabs" aria-label="Navegación del sistema">
-                <c:if test="${rolUsuarioActivo != 'Mozo'}">
+                <c:if test="${rolUsuarioActivo != 'Mozo' and rolUsuarioActivo != 'Cajero'}">
                 <button class="btn-nav-tab active-cocina" id="tabNavCocina" onclick="activarVista('cocina')">
                     <i class="fa-solid fa-kitchen-set"></i>
                     <span>Cocina en Vivo</span>
                     <span class="badge bg-secondary ms-1" id="badgeTotalCocina">0</span>
                 </button>
                 </c:if>
-                <button class="btn-nav-tab ${rolUsuarioActivo == 'Mozo' ? 'active-salon' : ''}" id="tabNavSalon" onclick="activarVista('salon')">
+                <button class="btn-nav-tab ${rolUsuarioActivo == 'Mozo' or rolUsuarioActivo == 'Cajero' ? 'active-salon' : ''}" id="tabNavSalon" onclick="activarVista('salon')">
                     <i class="fa-solid fa-chair"></i>
                     <span>Salón & Mesas</span>
                 </button>
@@ -1501,12 +1501,16 @@
                                         <i class="fa-solid fa-bell-concierge"></i> Platos (<span id="countSidebarPlatosMozo">0</span>)
                                     </button>
                                 </c:when>
+                                <c:when test="${rolUsuarioActivo == 'Cajero'}">
+                                </c:when>
                                 <c:otherwise>
                                     <button type="button" class="btn-3d btn-rgb-cocina" onclick="activarVista('cocina')"><i class="fa-solid fa-fire"></i> Cocina</button>
                                 </c:otherwise>
                             </c:choose>
+                            <c:if test="${rolUsuarioActivo != 'Cajero'}">
                             <button type="button" class="btn-3d btn-rgb-delivery" onclick="abrirModulo('delivery')"><i class="fa-solid fa-motorcycle"></i> Delivery</button>
                             <button type="button" class="btn-3d btn-rgb-llevar" onclick="abrirModulo('deudores')"><i class="fa-solid fa-bag-shopping"></i> Para llevar</button>
+                            </c:if>
                             <c:choose>
                                 <c:when test="${rolUsuarioActivo == 'Mozo'}">
                                     <button type="button" class="btn-3d btn-rgb-caja" style="opacity: 0.45; cursor: not-allowed;" title="Permiso de Cajero requerido"><i class="fa-solid fa-cash-register"></i> Cerrar caja</button>
@@ -1734,7 +1738,10 @@
                                     <th class="py-2">Personal</th>
                                     <th class="py-2">Cargo / Rol</th>
                                     <th class="py-2">DNI / Phone</th>
+                                    <th class="py-2">Creación</th>
+                                    <th class="py-2">Contraseña</th>
                                     <th class="py-2 text-end">Estado</th>
+                                    <th class="py-2 text-end">Acción</th>
                                 </tr>
                             </thead>
                             <tbody id="tbodyUsuariosList"></tbody>
@@ -3009,6 +3016,7 @@
 
                     <!-- BOTÓN HERO COMANDA -->
                     <div class="mb-3 d-flex flex-column gap-2">
+                        <c:if test="${rolUsuarioActivo != 'Cajero'}">
                         <button type="button" class="btn-comanda-hero" onclick="abrirModalTomarPedidoMesa()">
                             <div class="d-flex align-items-center gap-3">
                                 <div style="width: 42px; height: 42px; border-radius: 12px; background: rgba(255, 255, 255, 0.2); display: flex; align-items: center; justify-content: center; font-size: 18px;">
@@ -3021,22 +3029,22 @@
                             </div>
                             <i class="fa-solid fa-arrow-right" style="font-size: 15px; opacity: 0.85;"></i>
                         </button>
+                        </c:if>
 
-                        <!-- BOTÓN QR PARA QUE EL CLIENTE ESCANEE -->
-                        <button type="button" class="btn-qr-mesa-hero" onclick="abrirModalQRMesa()">
+                        <c:if test="${rolUsuarioActivo == 'Cajero' or rolUsuarioActivo == 'Admin' or rolUsuarioActivo == 'Administrador'}">
+                        <button type="button" onclick="abrirModalCobroCaja()" style="width: 100%; border: none; border-radius: 14px; padding: 14px 18px; background: linear-gradient(135deg, #16a34a, #15803d); color: #fff; display: flex; align-items: center; justify-content: space-between; cursor: pointer; box-shadow: 0 6px 16px rgba(22,163,74,0.28);">
                             <div class="d-flex align-items-center gap-3">
-                                <div style="width: 42px; height: 42px; border-radius: 12px; background: rgba(16, 185, 129, 0.15); color: #059669; display: flex; align-items: center; justify-content: center; font-size: 20px;">
-                                    <i class="fa-solid fa-qrcode"></i>
+                                <div style="width: 40px; height: 40px; border-radius: 10px; background: rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; font-size: 18px;">
+                                    <i class="fa-solid fa-cash-register"></i>
                                 </div>
                                 <div class="text-start">
-                                    <div style="font-weight: 800; font-size: 15px; line-height: 1.2; color: #0f172a;">Generar QR para el Cliente</div>
-                                    <div style="font-size: 12px; color: #64748b; font-weight: 500;">El cliente escanea y envía su pedido al mozo</div>
+                                    <div style="font-weight: 800; font-size: 15px; line-height: 1.2;">Cobrar Mesa / Emitir Ticket</div>
+                                    <div style="font-size: 12px; opacity: 0.9;">DNI, Efectivo / Tarjeta / Yape y liberar mesa</div>
                                 </div>
                             </div>
-                            <span class="badge bg-emerald-subtle text-success border border-success-subtle px-2.5 py-1.5 rounded-pill" style="font-size: 11.5px; font-weight: 700;">
-                                <i class="fa-solid fa-mobile-screen-button me-1"></i> Auto-pedido
-                            </span>
+                            <i class="fa-solid fa-arrow-right" style="font-size: 15px;"></i>
                         </button>
+                        </c:if>
                     </div>
 
                     <!-- SELECTOR DE ESTADOS SUAVE -->
@@ -3678,11 +3686,17 @@
                         var rolLabel = rol === "admin" ? "Admin" : (rol === "cajero" ? "Cajero" : "Mozo");
                         var nombreCompleto = u.nombres + (u.apellidos ? " " + u.apellidos : "");
 
+                        var fechaCreacion = u.fecharegistro || u.fecha_registro || u.fechaCreacion || '-';
+                        var passInfo = '<span class="badge bg-light text-secondary border" style="font-size: 11px;" title="Protegida con hash BCrypt"><i class="fa-solid fa-lock me-1"></i>••••••••</span>';
+
                         html += '<tr style="border-bottom: 1px solid #f8fafc;">' +
-                            '<td class="py-2.5"><div><strong class="text-dark">' + nombreCompleto + '</strong></div><div class="text-muted" style="font-size: 11.5px;">' + (u.correo || 'No email') + '</div></td>' +
+                            '<td class="py-2.5"><div><strong class="text-dark">' + nombreCompleto + '</strong></div><div class="text-muted" style="font-size: 11.5px;">' + (u.correo || u.email || 'No email') + '</div></td>' +
                             '<td class="py-2.5"><span class="badge bg-light text-dark border px-2 py-1 rounded-pill fw-semibold" style="font-size: 11.5px;">' + rolLabel + '</span></td>' +
-                            '<td class="py-2.5"><div class="fw-semibold text-secondary" style="font-size: 12px;">' + (u.nro_doc || '-') + '</div><div class="text-muted" style="font-size: 11px;">' + (u.telefono || '-') + '</div></td>' +
+                            '<td class="py-2.5"><div class="fw-semibold text-secondary" style="font-size: 12px;">' + (u.nro_doc || u.dni || '-') + '</div><div class="text-muted" style="font-size: 11px;">' + (u.telefono || '-') + '</div></td>' +
+                            '<td class="py-2.5"><div class="text-muted" style="font-size: 11.5px;">' + fechaCreacion + '</div></td>' +
+                            '<td class="py-2.5">' + passInfo + '</td>' +
                             '<td class="py-2.5 text-end"><span class="badge-drewhub-active">Activo</span></td>' +
+                            '<td class="py-2.5 text-end"><button type="button" class="btn btn-sm btn-outline-danger rounded-pill px-2 py-1" style="font-size: 11px;" onclick="confirmarEliminarUsuario(' + u.id + ', \'' + nombreCompleto.replace(/'/g, "\\'") + '\')"><i class="fa-solid fa-trash-can"></i> Eliminar</button></td>' +
                         '</tr>';
                     });
                     tbody.innerHTML = html;
@@ -6875,5 +6889,275 @@
         <c:remove var="mostrar_bienvenida_rol" scope="session" />
         <c:remove var="mostrar_bienvenida_nombre" scope="session" />
     </c:if>
+<!-- MODAL COBRO EN CAJA (DNI + MÉTODO DE PAGO + TICKET + LIBERAR MESA) -->
+<div class="modal fade" id="modalCobroCaja" tabindex="-1" aria-hidden="true" style="z-index: 1085;">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content border-0 shadow-lg" style="border-radius: 20px; overflow: hidden;">
+            <div class="modal-header border-0 text-white" style="background: linear-gradient(135deg, #0f172a, #1e293b); padding: 18px 24px;">
+                <div>
+                    <h5 class="modal-title fw-bold mb-0"><i class="fa-solid fa-cash-register me-2 text-success"></i>Cobro en Caja — <span id="cobroMesaLabel">Mesa</span></h5>
+                    <small class="text-white-50">Verifica consumo, consulta DNI, cobra y libera la mesa</small>
+                </div>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body p-4">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <div class="p-3 rounded-3 border bg-light h-100">
+                            <h6 class="fw-bold mb-2"><i class="fa-solid fa-utensils me-1 text-primary"></i> Consumo de la Mesa</h6>
+                            <div id="cobroDetalleItems" style="max-height: 180px; overflow-y: auto; font-size: 13px;">Cargando pedidos...</div>
+                            <hr>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="fw-bold text-muted">TOTAL A PAGAR:</span>
+                                <span id="cobroTotalMonto" class="fs-4 fw-black text-success">S/ 0.00</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold small">DNI del Cliente</label>
+                            <div class="input-group">
+                                <input type="text" id="cobroDniInput" class="form-control" maxlength="8" placeholder="8 dígitos (opcional)">
+                                <button type="button" class="btn btn-outline-primary fw-bold" onclick="buscarDniCobroCaja()">
+                                    <i class="fa-solid fa-magnifying-glass"></i> Buscar
+                                </button>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold small">Nombre / Razón Social</label>
+                            <input type="text" id="cobroNombreInput" class="form-control" placeholder="Cliente General">
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label fw-bold small">Método de Pago</label>
+                            <div class="btn-group w-100" role="group">
+                                <input type="radio" class="btn-check" name="cobroMetodoPago" id="pagoEfectivo" value="Efectivo" checked>
+                                <label class="btn btn-outline-success fw-bold" for="pagoEfectivo"><i class="fa-solid fa-money-bill-wave me-1"></i>Efectivo</label>
+                                <input type="radio" class="btn-check" name="cobroMetodoPago" id="pagoTarjeta" value="Tarjeta">
+                                <label class="btn btn-outline-primary fw-bold" for="pagoTarjeta"><i class="fa-solid fa-credit-card me-1"></i>Tarjeta</label>
+                                <input type="radio" class="btn-check" name="cobroMetodoPago" id="pagoYape" value="Yape">
+                                <label class="btn btn-outline-secondary fw-bold" for="pagoYape" style="border-color:#742284;color:#742284;"><i class="fa-solid fa-mobile-screen me-1"></i>Yape</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer border-0 bg-light px-4 py-3 d-flex justify-content-between">
+                <button type="button" class="btn btn-outline-dark fw-bold" onclick="imprimirTicketCobroCaja()">
+                    <i class="fa-solid fa-print me-1"></i> Imprimir Ticket
+                </button>
+                <button type="button" class="btn btn-success fw-bold px-4" onclick="confirmarPagoYLiberarMesa()">
+                    <i class="fa-solid fa-circle-check me-1"></i> Ya pagó (Liberar Mesa)
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+var cobroMesaActual = { numero: '', total: 0, items: [] };
+
+var usuarioEliminarIdPendiente = null;
+
+function confirmarEliminarUsuario(id, nombre) {
+    usuarioEliminarIdPendiente = id;
+    var modalEl = document.getElementById('modalConfirmarEliminarUsuario');
+    if (!modalEl) {
+        var div = document.createElement('div');
+        div.innerHTML = '<div class="modal fade" id="modalConfirmarEliminarUsuario" tabindex="-1" aria-hidden="true" style="z-index: 1080;">'
+            + '<div class="modal-dialog modal-dialog-centered modal-sm">'
+            + '<div class="modal-content border-0 shadow-lg" style="border-radius: 20px; overflow: hidden;">'
+            + '<div class="modal-body text-center p-4">'
+            + '<div style="width: 56px; height: 56px; border-radius: 50%; background: #fef2f2; color: #dc2626; display: inline-flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 12px;"><i class="fa-solid fa-triangle-exclamation"></i></div>'
+            + '<h5 class="fw-bold mb-2" style="color: #0f172a;">¿Estás seguro?</h5>'
+            + '<p class="text-muted small mb-4">¿Deseas eliminar a <strong id="eliminarUsuarioNombre"></strong>? Luego podrás crear otro usuario.</p>'
+            + '<div class="d-flex gap-2 justify-content-center">'
+            + '<button type="button" class="btn btn-light fw-bold px-3 rounded-pill" data-bs-dismiss="modal">Cancelar</button>'
+            + '<button type="button" id="btnConfirmarEliminarUsuario" class="btn btn-danger fw-bold px-3 rounded-pill">Sí, eliminar</button>'
+            + '</div></div></div></div></div>';
+        document.body.appendChild(div.firstChild);
+        modalEl = document.getElementById('modalConfirmarEliminarUsuario');
+    }
+    var nombreEl = document.getElementById('eliminarUsuarioNombre');
+    if (nombreEl) nombreEl.textContent = nombre;
+    var btnConfirm = document.getElementById('btnConfirmarEliminarUsuario');
+    if (btnConfirm) {
+        btnConfirm.onclick = function() {
+            if (!usuarioEliminarIdPendiente) return;
+            fetch((typeof ctx !== 'undefined' ? ctx : '/Plantillaweb') + '/api/salon/usuarios', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: 'accion=eliminar&id=' + encodeURIComponent(usuarioEliminarIdPendiente)
+            })
+            .then(function(r) { return r.json(); })
+            .then(function(res) {
+                if (modalEl && window.bootstrap) {
+                    var inst = bootstrap.Modal.getInstance(modalEl);
+                    if (inst) inst.hide();
+                }
+                if (res.ok) {
+                    if (typeof cargarUsuarios === 'function') cargarUsuarios();
+                    else location.reload();
+                } else {
+                    alert(res.mensaje || 'No se pudo eliminar el usuario.');
+                }
+            });
+        };
+    }
+    if (modalEl && window.bootstrap) {
+        new bootstrap.Modal(modalEl).show();
+    }
+}
+
+function abrirModalCobroCaja() {
+    var modalMesaEl = document.getElementById('modalMesa');
+    if (modalMesaEl && window.bootstrap) {
+        var inst = bootstrap.Modal.getInstance(modalMesaEl);
+        if (inst) inst.hide();
+    }
+    var tituloMesa = document.getElementById('modalMesaTitulo') ? document.getElementById('modalMesaTitulo').textContent : '';
+    var numMesa = tituloMesa.replace(/\D/g, '') || '01';
+    cobroMesaActual.numero = numMesa;
+    document.getElementById('cobroMesaLabel').textContent = 'Mesa ' + numMesa;
+    document.getElementById('cobroDniInput').value = '';
+    document.getElementById('cobroNombreInput').value = '';
+    document.getElementById('cobroDetalleItems').innerHTML = '<div class="text-muted">Consultando consumo...</div>';
+    document.getElementById('cobroTotalMonto').textContent = 'S/ 0.00';
+
+    fetch((typeof ctx !== 'undefined' ? ctx : '/Plantillaweb') + '/pedidos?formato=json')
+        .then(function(r) { return r.json(); })
+        .then(function(lista) {
+            var numTarget = parseInt(numMesa, 10);
+            var pedidosMesa = (Array.isArray(lista) ? lista : []).filter(function(p) {
+                var ubNum = parseInt(String(p.ubicacion || p.mesa || p.numeroMesa || '').replace(/\D/g, ''), 10);
+                var estPago = (p.estadoPago || '').toLowerCase();
+                return ubNum === numTarget && estPago !== 'pagado' && estPago !== 'cancelado';
+            });
+            var total = 0;
+            var html = '';
+            cobroMesaActual.items = pedidosMesa;
+            if (pedidosMesa.length === 0) {
+                html = '<div class="text-muted">No hay pedidos pendientes registrados en esta mesa.</div>';
+            } else {
+                var primer = pedidosMesa[0];
+                if (primer.cliente && document.getElementById('cobroNombreInput')) {
+                    document.getElementById('cobroNombreInput').value = primer.cliente;
+                }
+                if ((primer.dni || primer.telefono) && document.getElementById('cobroDniInput')) {
+                    var docVal = (primer.dni || primer.telefono || '').replace(/\D/g, '');
+                    if (docVal.length === 8) document.getElementById('cobroDniInput').value = docVal;
+                }
+                pedidosMesa.forEach(function(p) {
+                    var sub = parseFloat(p.total || p.montoTotal || 0);
+                    total += sub;
+                    html += '<div class="d-flex justify-content-between border-bottom py-1"><span>' + (p.productosResumen || p.detalle || p.descripcion || ('Pedido #' + p.idPedido)) + '</span><strong>S/ ' + sub.toFixed(2) + '</strong></div>';
+                });
+            }
+            cobroMesaActual.total = total;
+            document.getElementById('cobroDetalleItems').innerHTML = html;
+            document.getElementById('cobroTotalMonto').textContent = 'S/ ' + total.toFixed(2);
+        })
+        .catch(function() {
+            document.getElementById('cobroDetalleItems').innerHTML = '<div class="text-muted">Listo para registrar cobro manual.</div>';
+        });
+
+    var cobroEl = document.getElementById('modalCobroCaja');
+    if (cobroEl && window.bootstrap) {
+        new bootstrap.Modal(cobroEl).show();
+    }
+}
+
+function buscarDniCobroCaja() {
+    var dni = (document.getElementById('cobroDniInput').value || '').trim();
+    if (!/^\d{8}$/.test(dni)) {
+        alert('Ingresa un DNI válido de 8 dígitos.');
+        return;
+    }
+    fetch((typeof ctx !== 'undefined' ? ctx : '/Plantillaweb') + '/api/reniec?dni=' + dni)
+        .then(function(r) { return r.json(); })
+        .then(function(d) {
+            if (d && (d.nombreCompleto || d.nombres)) {
+                document.getElementById('cobroNombreInput').value = d.nombreCompleto || (d.nombres + ' ' + (d.apellidoPaterno || '') + ' ' + (d.apellidoMaterno || '')).trim();
+            } else {
+                alert('No se encontró el DNI en RENIEC.');
+            }
+        })
+        .catch(function() { alert('Error consultando DNI.'); });
+}
+
+function imprimirTicketCobroCaja() {
+    var dni = document.getElementById('cobroDniInput').value || '-';
+    var nombre = document.getElementById('cobroNombreInput').value || 'Cliente General';
+    var metodoEl = document.querySelector('input[name="cobroMetodoPago"]:checked');
+    var metodo = metodoEl ? metodoEl.value : 'Efectivo';
+    var ahora = new Date();
+    var fechaStr = ahora.toLocaleDateString('es-PE') + ' ' + ahora.toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit' });
+    var totalNum = cobroMesaActual.total || 0;
+    var opGravada = totalNum / 1.18;
+    var igv = totalNum - opGravada;
+
+    var win = window.open('', '_blank', 'width=340,height=600');
+    win.document.write('<!DOCTYPE html><html><head><meta charset="UTF-8"><style>'
+        + '@page { size: 80mm auto; margin: 0; }'
+        + 'body { font-family: "Courier New", Courier, monospace; width: 72mm; margin: 0 auto; padding: 6mm 4mm; color: #000; font-size: 11.5px; line-height: 1.35; }'
+        + '.center { text-align: center; } .right { text-align: right; } .bold { font-weight: bold; }'
+        + '.line { border-top: 1px dashed #000; margin: 6px 0; }'
+        + '.row { display: flex; justify-content: space-between; gap: 6px; margin: 2px 0; }'
+        + '</style></head><body>'
+        + '<div class="center bold" style="font-size:15px;letter-spacing:1px;">FASTORDER PE</div>'
+        + '<div class="center" style="font-size:10.5px;">RUC: 20608945123</div>'
+        + '<div class="center" style="font-size:10.5px;">BOLETA DE VENTA ELECTRÓNICA</div>'
+        + '<div class="line"></div>'
+        + '<div><span class="bold">Mesa:</span> ' + cobroMesaActual.numero + '</div>'
+        + '<div><span class="bold">Fecha:</span> ' + fechaStr + '</div>'
+        + '<div><span class="bold">Cliente:</span> ' + nombre + '</div>'
+        + '<div><span class="bold">DNI:</span> ' + dni + '</div>'
+        + '<div><span class="bold">Pago:</span> ' + metodo + '</div>'
+        + '<div class="line"></div>'
+        + '<div class="bold" style="margin-bottom:4px;">DESCRIPCIÓN &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; IMPORTE</div>'
+        + document.getElementById('cobroDetalleItems').innerHTML
+        + '<div class="line"></div>'
+        + '<div class="row"><span>OP. GRAVADA:</span><span>S/ ' + opGravada.toFixed(2) + '</span></div>'
+        + '<div class="row"><span>I.G.V. (18%):</span><span>S/ ' + igv.toFixed(2) + '</span></div>'
+        + '<div class="row bold" style="font-size:14px;margin-top:4px;"><span>TOTAL A PAGAR:</span><span>S/ ' + totalNum.toFixed(2) + '</span></div>'
+        + '<div class="line"></div>'
+        + '<div class="center" style="font-size:10.5px;margin-top:6px;">¡Gracias por su preferencia!<br>Vuelva pronto</div>'
+        + '<script>window.onload=function(){window.print();};<\/script></body></html>');
+    win.document.close();
+}
+
+function confirmarPagoYLiberarMesa() {
+    var base = (typeof ctx !== 'undefined' ? ctx : '/Plantillaweb');
+    var idMesa = (typeof mesaActualId !== 'undefined' && mesaActualId) ? mesaActualId : parseInt(cobroMesaActual.numero, 10);
+
+    var promesas = (cobroMesaActual.items || []).map(function(p) {
+        return fetch(base + '/pedidos', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: 'accion=cambiarEstado&id=' + encodeURIComponent(p.idPedido || p.id) + '&nuevoEstado=entregado'
+        });
+    });
+
+    promesas.push(fetch(base + '/api/salon/cambiar-estado-mesa', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: 'id=' + encodeURIComponent(idMesa) + '&estado=LIBRE'
+    }));
+
+    Promise.all(promesas).then(function() {
+        var cobroEl = document.getElementById('modalCobroCaja');
+        if (cobroEl && window.bootstrap) {
+            var inst = bootstrap.Modal.getInstance(cobroEl);
+            if (inst) inst.hide();
+        }
+        if (typeof cargarMesasSalon === 'function') cargarMesasSalon();
+        else location.reload();
+    });
+}
+setInterval(function() {
+    if (document.hidden) return;
+    if (typeof cargarMesasSalon === 'function') cargarMesasSalon();
+    if (typeof sincronizarKDS === 'function') sincronizarKDS();
+}, 3000);
+</script>
 </body>
 </html>

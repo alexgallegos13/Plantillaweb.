@@ -76,7 +76,7 @@
                     <!-- Lado Izquierdo: Mapa de Perú con departamentos resaltados en Azul -->
                     <div class="fo-corp-map-wrap">
                         <div class="fo-corp-map-frame">
-                            <img src="${ctx}/assets/images/!Encuentra%20m%C3%A1s%20de%20lo%20que%20necesitas!/mapa_peru_azul.png?v=20261121_blueMap" alt="Mapa Cobertura Fastorder Perú" class="fo-corp-map-img">
+                            <img src="${ctx}/assets/images/fastorder/mapa-peru-azul.png?v=20261121_blueMap" alt="Mapa Cobertura Fastorder Perú" class="fo-corp-map-img">
                         </div>
                         <p class="fo-corp-map-hint">
                             <i class="fa-solid fa-hand-pointer" style="margin-right: 6px; color: #0050FF;"></i>

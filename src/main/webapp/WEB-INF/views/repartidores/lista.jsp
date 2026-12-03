@@ -115,7 +115,7 @@
                     </div>
                     <div>
                         <span class="text-muted small fw-semibold d-block">Conexión Flexible</span>
-                        <h4 class="fw-bold text-success mb-0" id="txtRepartidoresConectados">1 Conectado</h4>
+                        <h4 class="fw-bold text-success mb-0" id="txtRepartidoresConectados">${totalConectados != null ? totalConectados : 0} Conectado(s)</h4>
                     </div>
                 </div>
             </div>
@@ -229,8 +229,11 @@
                                     </div>
                                 </td>
                                 <td>
-                                    <span class="status-pill online" id="statusPill_${r.idPostulacion}">
-                                        <i class="fa-solid fa-circle" style="font-size: 7px;"></i> Conectado
+                                    <c:set var="repEmailKey" value="${not empty r.email ? r.email.trim().toLowerCase() : ''}" />
+                                    <c:set var="estaConectado" value="${estadosConexion[repEmailKey] == true}" />
+                                    <span class="status-pill ${estaConectado ? 'online' : 'offline'}" id="statusPill_${r.idPostulacion}" data-rep-email="${repEmailKey}"
+                                          style="${estaConectado ? '' : 'background:#fef2f2;color:#dc2626;border:1px solid #fecaca;'}">
+                                        <i class="fa-solid fa-circle" style="font-size: 7px;"></i> ${estaConectado ? 'Conectado' : 'Desconectado'}
                                     </span>
                                 </td>
                                 <td>
@@ -261,6 +264,202 @@
             </table>
         </div>
     </div>
+
+    <!-- Sección de Solicitudes de Retiro (Pagos Yape) -->
+    <div class="card border-0 shadow-sm mt-4" style="border-radius: 18px; overflow: hidden;">
+        <div class="card-header bg-white border-bottom py-3 px-4 d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <h5 class="mb-0 fw-bold text-dark">
+                <i class="fa-solid fa-wallet text-success me-2"></i>Solicitudes de Retiro (Pagos Yape a Repartidores)
+            </h5>
+            <div class="d-flex align-items-center gap-2">
+                <button type="button" id="btnRecargarSolicitudes" class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-bold" onclick="recargarSolicitudesRetiro(true);" title="Actualizar en tiempo real">
+                    <i class="fa-solid fa-rotate" id="iconRecargarSolicitudes"></i> Actualizar
+                </button>
+                <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-2 rounded-pill fw-bold">
+                    Tarifa: S/ 5.00 / entrega
+                </span>
+            </div>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="bg-light">
+                    <tr>
+                        <th class="ps-4">Repartidor</th>
+                        <th>Número Yape</th>
+                        <th>Monto</th>
+                        <th>Fecha y Hora</th>
+                        <th>Estado</th>
+                        <th class="text-end pe-4">Acción</th>
+                    </tr>
+                </thead>
+                <tbody id="tbodySolicitudesRetiro">
+                <c:choose>
+                    <c:when test="${not empty solicitudesRetiro}">
+                        <c:forEach var="sol" items="${solicitudesRetiro}">
+                            <tr>
+                                <td class="ps-4">
+                                    <div class="fw-bold text-dark">${sol.nombre}</div>
+                                    <div class="small text-muted">${sol.email}</div>
+                                </td>
+                                <td><span class="badge bg-light text-dark border px-2 py-1 fw-bold"><i class="fa-solid fa-mobile-screen me-1 text-primary"></i>${sol.telefonoYape}</span></td>
+                                <td class="fw-bold text-success fs-6">S/ ${sol.monto}</td>
+                                <td class="small text-muted">
+                                    <div><i class="fa-regular fa-clock me-1"></i>Sol: ${sol.fechaSolicitud}</div>
+                                    <c:if test="${not empty sol.fechaPago}">
+                                        <div class="text-success"><i class="fa-solid fa-check me-1"></i>Pag: ${sol.fechaPago}</div>
+                                    </c:if>
+                                </td>
+                                <td>
+                                    <c:choose>
+                                        <c:when test="${sol.estado == 'PAGADO'}">
+                                            <span class="badge bg-success text-white px-2 py-1"><i class="fa-solid fa-check me-1"></i>PAGADO</span>
+                                            <c:if test="${not empty sol.codigoOperacion}">
+                                                <div class="small text-muted mt-1">Op: ${sol.codigoOperacion}</div>
+                                            </c:if>
+                                        </c:when>
+                                        <c:otherwise>
+                                            <span class="badge bg-warning text-dark px-2 py-1"><i class="fa-solid fa-clock me-1"></i>PENDIENTE</span>
+                                        </c:otherwise>
+                                    </c:choose>
+                                </td>
+                                <td class="text-end pe-4">
+                                    <c:if test="${sol.estado == 'PENDIENTE'}">
+                                        <button type="button" class="btn btn-sm btn-success rounded-pill px-3 fw-bold" onclick="abrirModalPagoYape(${sol.id}, '${sol.nombre}', '${sol.telefonoYape}', ${sol.monto});">
+                                            <i class="fa-solid fa-check-double me-1"></i> Marcar Pagado
+                                        </button>
+                                    </c:if>
+                                </td>
+                            </tr>
+                        </c:forEach>
+                    </c:when>
+                    <c:otherwise>
+                        <tr>
+                            <td colspan="6" class="text-center py-4 text-muted">No hay solicitudes de retiro pendientes.</td>
+                        </tr>
+                    </c:otherwise>
+                </c:choose>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Modal Emergente Confirmar Pago Yape -->
+    <div class="modal fade" id="modalConfirmarPagoYape" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content" style="border-radius: 18px;">
+                <div class="modal-header border-bottom">
+                    <h5 class="modal-title fw-bold"><i class="fa-solid fa-money-bill-transfer text-success me-2"></i>Confirmar Pago Yape</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="pagoYapeSolId">
+                    <div class="p-3 rounded-3 bg-light border mb-3">
+                        <div class="small text-muted">Repartidor: <strong id="pagoYapeNombre" class="text-dark"></strong></div>
+                        <div class="small text-muted">Número Yape: <strong id="pagoYapeTel" class="text-primary"></strong></div>
+                        <div class="fs-5 fw-bold text-success mt-1">Monto a pagar: S/ <span id="pagoYapeMonto"></span></div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold small">N° de operación Yape (opcional)</label>
+                        <input type="text" class="form-control" id="pagoYapeCodigoOp" placeholder="Ej. 00123456">
+                    </div>
+                    <button type="button" class="btn btn-success w-100 rounded-pill fw-bold py-2" onclick="confirmarPagoYape();">
+                        <i class="fa-solid fa-check-double me-1"></i> Confirmar y Notificar al Repartidor
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    function abrirModalPagoYape(id, nombre, tel, monto) {
+        document.getElementById('pagoYapeSolId').value = id;
+        document.getElementById('pagoYapeNombre').textContent = nombre;
+        document.getElementById('pagoYapeTel').textContent = tel;
+        document.getElementById('pagoYapeMonto').textContent = Number(monto).toFixed(2);
+        document.getElementById('pagoYapeCodigoOp').value = '';
+        new bootstrap.Modal(document.getElementById('modalConfirmarPagoYape')).show();
+    }
+    function confirmarPagoYape() {
+        var id = document.getElementById('pagoYapeSolId').value;
+        var op = document.getElementById('pagoYapeCodigoOp').value.trim();
+        var token = '${sessionScope.csrf}';
+        fetch('${pageContext.request.contextPath}/repartidores', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8',
+                'X-CSRF-TOKEN': token
+            },
+            body: 'accion=marcarPagado&id=' + id + '&codigoOperacion=' + encodeURIComponent(op) + '&_csrf=' + encodeURIComponent(token)
+        })
+        .then(function(r) { return r.json(); })
+        .then(function(data) {
+            var m = bootstrap.Modal.getInstance(document.getElementById('modalConfirmarPagoYape'));
+            if (m) m.hide();
+            recargarSolicitudesRetiro(true);
+        });
+    }
+    function recargarSolicitudesRetiro(animar) {
+        var icon = document.getElementById('iconRecargarSolicitudes');
+        if (animar && icon) icon.classList.add('fa-spin');
+        recargarEstadosConexion();
+        fetch('${pageContext.request.contextPath}/repartidores?formato=solicitudesJson')
+        .then(function(r) { return r.json(); })
+        .then(function(list) {
+            var tbody = document.getElementById('tbodySolicitudesRetiro');
+            if (!tbody) return;
+            if (!list || list.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="text-center py-4 text-muted">No hay solicitudes de retiro pendientes.</td></tr>';
+                return;
+            }
+            tbody.innerHTML = list.map(function(s) {
+                var estadoHtml = s.estado === 'PAGADO'
+                    ? '<span class="badge bg-success text-white px-2 py-1"><i class="fa-solid fa-check me-1"></i>PAGADO</span>' + (s.codigoOperacion ? '<div class="small text-muted mt-1">Op: ' + s.codigoOperacion + '</div>' : '')
+                    : '<span class="badge bg-warning text-dark px-2 py-1"><i class="fa-solid fa-clock me-1"></i>PENDIENTE</span>';
+                var fechaHtml = '<div><i class="fa-regular fa-clock me-1"></i>Sol: ' + s.fechaSolicitud + '</div>' + (s.fechaPago ? '<div class="text-success"><i class="fa-solid fa-check me-1"></i>Pag: ' + s.fechaPago + '</div>' : '');
+                var btnHtml = s.estado === 'PENDIENTE'
+                    ? '<button type="button" class="btn btn-sm btn-success rounded-pill px-3 fw-bold" onclick="abrirModalPagoYape(' + s.id + ', \'' + s.nombre.replace(/'/g, "\\'") + '\', \'' + s.telefonoYape + '\', ' + s.monto + ');"><i class="fa-solid fa-check-double me-1"></i> Marcar Pagado</button>'
+                    : '';
+                return '<tr>'
+                    + '<td class="ps-4"><div class="fw-bold text-dark">' + s.nombre + '</div><div class="small text-muted">' + s.email + '</div></td>'
+                    + '<td><span class="badge bg-light text-dark border px-2 py-1 fw-bold"><i class="fa-solid fa-mobile-screen me-1 text-primary"></i>' + s.telefonoYape + '</span></td>'
+                    + '<td class="fw-bold text-success fs-6">S/ ' + Number(s.monto).toFixed(2) + '</td>'
+                    + '<td class="small text-muted">' + fechaHtml + '</td>'
+                    + '<td>' + estadoHtml + '</td>'
+                    + '<td class="text-end pe-4">' + btnHtml + '</td>'
+                    + '</tr>';
+            }).join('');
+        })
+        .finally(function() {
+            if (icon) setTimeout(function() { icon.classList.remove('fa-spin'); }, 400);
+        });
+    }
+    function recargarEstadosConexion() {
+        fetch('${pageContext.request.contextPath}/repartidores?formato=estadosConexionJson')
+        .then(function(r) { return r.json(); })
+        .then(function(map) {
+            var pills = document.querySelectorAll('[data-rep-email]');
+            var conectadosCount = 0;
+            pills.forEach(function(pill) {
+                var email = pill.getAttribute('data-rep-email') || '';
+                var on = map[email] === true;
+                if (on) {
+                    conectadosCount++;
+                    pill.className = 'status-pill online';
+                    pill.removeAttribute('style');
+                    pill.innerHTML = '<i class="fa-solid fa-circle" style="font-size: 7px;"></i> Conectado';
+                } else {
+                    pill.className = 'status-pill offline';
+                    pill.setAttribute('style', 'background:#fef2f2;color:#dc2626;border:1px solid #fecaca;');
+                    pill.innerHTML = '<i class="fa-solid fa-circle" style="font-size: 7px;"></i> Desconectado';
+                }
+            });
+            var cntEl = document.getElementById('txtRepartidoresConectados');
+            if (cntEl) cntEl.textContent = conectadosCount + ' Conectado(s)';
+        })
+        .catch(function() {});
+    }
+    setInterval(function() { recargarSolicitudesRetiro(false); recargarEstadosConexion(); }, 6000);
+    </script>
 
 </div>
 

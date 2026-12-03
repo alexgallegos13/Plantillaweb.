@@ -23,6 +23,29 @@
                 --fo-text-muted: #64748b;
             }
 
+            [data-theme="dark"] {
+                --color2: #1e293b;
+                --fo-bg: #0f172a;
+                --fo-border: #334155;
+                --fo-text-main: #f1f5f9;
+                --fo-text-muted: #94a3b8;
+            }
+
+            [data-theme="dark"] .op-order-card,
+            [data-theme="dark"] .op-metric-card,
+            [data-theme="dark"] .op-card,
+            [data-theme="dark"] .btn-tab-reparto {
+                background: #1e293b !important;
+                border-color: #334155 !important;
+                color: #f1f5f9 !important;
+            }
+
+            [data-theme="dark"] .op-head h1,
+            [data-theme="dark"] .op-order-card h4,
+            [data-theme="dark"] .op-empty h4 {
+                color: #f8fafc !important;
+            }
+
             html, body {
                 background: var(--fo-bg) !important;
                 color: var(--fo-text-main) !important;
@@ -727,20 +750,38 @@
                     font-size: 1.6rem !important;
                 }
                 .op-order-card {
+                    display: flex !important;
                     flex-direction: column !important;
-                    align-items: flex-start !important;
-                    gap: 14px !important;
+                    align-items: stretch !important;
+                    gap: 12px !important;
                     padding: 16px !important;
+                    width: 100% !important;
+                    max-width: 100% !important;
+                    box-sizing: border-box !important;
+                    overflow: hidden !important;
+                }
+                .op-order-card > * {
+                    width: 100% !important;
+                    min-width: 0 !important;
+                    max-width: 100% !important;
+                    overflow-wrap: break-word !important;
                 }
                 .op-order-actions {
                     width: 100% !important;
-                    justify-content: flex-start !important;
-                    flex-wrap: wrap !important;
+                    display: grid !important;
+                    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                    gap: 8px !important;
                 }
                 .op-order-actions .btn {
-                    flex: 1 !important;
-                    min-width: 130px !important;
-                    text-align: center !important;
+                    width: 100% !important;
+                    min-width: 0 !important;
+                    padding: 8px 10px !important;
+                    font-size: 0.84rem !important;
+                    display: inline-flex !important;
+                    align-items: center !important;
+                    justify-content: center !important;
+                    gap: 6px !important;
+                    white-space: nowrap !important;
                 }
             }
         </style>
@@ -754,14 +795,46 @@
                         entregas.</p>
                 </div>
                 <div class="d-flex align-items-center gap-2 flex-wrap">
-                    <button type="button" id="btnToggleConexionRepartidor" class="btn btn-sm fw-bold shadow-sm" style="background: #ecfdf5; color: #059669; border: 1.5px solid #a7f3d0; border-radius: 999px; padding: 6px 14px; display: inline-flex; align-items: center; gap: 6px; cursor: pointer;">
-                        <i class="fa-solid fa-circle text-success" id="iconConexionRepartidor" style="font-size: 8px;"></i>
-                        <span id="lblConexionEstado">Conectado</span>
+                    <!-- Perfil del Repartidor -->
+                    <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill border shadow-sm" style="background: var(--color2); border-color: var(--fo-border) !important;">
+                        <c:choose>
+                            <c:when test="${not empty sessionScope.usuario.foto}">
+                                <img src="${sessionScope.usuario.foto}" alt="Perfil" style="width: 28px; height: 28px; border-radius: 50%; object-fit: cover;">
+                            </c:when>
+                            <c:otherwise>
+                                <span style="width: 28px; height: 28px; border-radius: 50%; background: #0041FF; color: #fff; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12px;">
+                                    ${not empty sessionScope.usuario.nombres ? sessionScope.usuario.nombres.substring(0,1) : 'R'}
+                                </span>
+                            </c:otherwise>
+                        </c:choose>
+                        <span class="fw-bold small" style="color: var(--fo-text-main);">${not empty sessionScope.usuario.nombres ? sessionScope.usuario.nombres : 'Repartidor'}</span>
+                    </div>
+
+                    <!-- Botón Notificaciones de Pagos -->
+                    <button type="button" id="btnNotificacionesPagos" class="btn btn-sm border shadow-sm rounded-pill px-3 py-2 position-relative" style="background: var(--color2); color: var(--fo-text-main); border-color: var(--fo-border) !important;" data-bs-toggle="modal" data-bs-target="#modalNotificacionesPagos" title="Notificaciones de pagos">
+                        <i class="fa-solid fa-bell"></i>
+                        <span id="badgeNotifPagos" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger d-none" style="font-size: 10px;">0</span>
+                    </button>
+
+                    <!-- Botón Tema Claro/Oscuro -->
+                    <button type="button" id="btnToggleTemaRepartidor" class="btn btn-sm border shadow-sm rounded-pill px-3 py-2" style="background: var(--color2); color: var(--fo-text-main); border-color: var(--fo-border) !important;" title="Cambiar tema">
+                        <i class="fa-solid fa-moon" id="iconTemaRepartidor"></i>
+                    </button>
+
+                    <!-- Botón Ajustes -->
+                    <button type="button" id="btnAjustesRepartidor" class="btn btn-sm border shadow-sm rounded-pill px-3 py-2 fw-bold" style="background: var(--color2); color: var(--fo-text-main); border-color: var(--fo-border) !important;" data-bs-toggle="modal" data-bs-target="#modalAjustesRepartidor" title="Ajustes">
+                        <i class="fa-solid fa-gear"></i>
+                    </button>
+
+                    <!-- Botón Conectado / Desconectado -->
+                    <button type="button" id="btnToggleConexionRepartidor" class="btn btn-sm fw-bold shadow-sm"
+                        style="background: ${repartidorConectado ? '#ecfdf5' : '#fef2f2'}; color: ${repartidorConectado ? '#059669' : '#dc2626'}; border: 1.5px solid ${repartidorConectado ? '#a7f3d0' : '#fecaca'}; border-radius: 999px; padding: 6px 14px; display: inline-flex; align-items: center; gap: 6px; cursor: pointer;">
+                        <i class="fa-solid fa-circle ${repartidorConectado ? 'text-success' : 'text-danger'}" id="iconConexionRepartidor" style="font-size: 8px;"></i>
+                        <span id="lblConexionEstado">${repartidorConectado ? 'Conectado' : 'Desconectado'}</span>
                     </button>
                     <span id="badgeRepartidorGpsStatus" class="badge" style="background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; font-size: 0.8rem; padding: 7px 12px; border-radius: 999px; font-weight: 750; display: inline-flex; align-items: center; gap: 6px;">
                         <i class="fa-solid fa-satellite-dish" id="iconGpsRepartidorStatus"></i> <span id="txtRepartidorGpsStatus">Modo Simulación</span>
                     </span>
-                    <span class="op-pill"><i class="fa-solid fa-motorcycle" aria-hidden="true"></i> Repartidor activo</span>
                 </div>
             </header>
 
@@ -847,15 +920,25 @@
                         </button>
                     </li>
                 </ul>
-                <div class="d-flex align-items-center gap-2">
+                <div class="d-flex align-items-center gap-2 flex-wrap">
                     <span class="badge bg-light text-dark border px-3 py-2 fw-bold" style="font-size: 0.82rem;">
                         <i class="fa-solid fa-award text-primary me-1"></i> Tarifa: <strong>S/ 5.00 / pedido</strong>
                     </span>
+                    <button type="button" class="btn btn-sm btn-success rounded-pill px-3 py-2 fw-bold shadow-sm" data-bs-toggle="modal" data-bs-target="#modalSolicitarRetiro" onclick="prepararModalRetiro();">
+                        <i class="fa-solid fa-wallet me-1"></i> Solicitar Retiro (Yape)
+                    </button>
                 </div>
             </div>
 
+            <!-- Banner cuando está desconectado -->
+            <div id="bannerRepartidorDesconectado" class="op-card op-empty ${repartidorConectado ? 'd-none' : ''}" style="padding: 40px; text-align: center; border-radius: 20px; background: var(--color2); border: 1px solid var(--fo-border); margin-bottom: 20px;">
+                <i class="fa-solid fa-power-off" style="font-size: 44px; color: #dc2626; margin-bottom: 14px;"></i>
+                <h4 style="font-weight: 800; color: var(--fo-text-main); margin-bottom: 6px;">Estás desconectado</h4>
+                <p class="text-muted mb-0">Activa el botón <strong>Conectado</strong> arriba para empezar a recibir pedidos disponibles.</p>
+            </div>
+
             <!-- Lista de Pedidos en Vivo con Tarjetas Premium -->
-            <section class="op-order-list" id="listaRepartidor" aria-label="Pedidos asignados">
+            <section class="op-order-list ${repartidorConectado ? '' : 'd-none'}" id="listaRepartidor" aria-label="Pedidos asignados">
                 <c:choose>
                     <c:when test="${empty pedidos}">
                         <div class="op-card op-empty" style="padding: 40px; text-align: center; border-radius: 20px; background: #ffffff;">
@@ -1366,8 +1449,14 @@
 
                             if (badgeCountActivos) badgeCountActivos.textContent = activosCount;
                             if (badgeCountHistorial) badgeCountHistorial.textContent = totalEntregados;
-                            if (gananciaTotalEl) gananciaTotalEl.textContent = "S/ " + montoGanancias.toFixed(2);
-                            if (lblResumenGanancia) lblResumenGanancia.textContent = "S/ " + montoGanancias.toFixed(2) + " ganados (" + totalEntregados + " entregas)";
+                            if (typeof window.montoComprometidoRepartidor === "undefined") {
+                                window.montoComprometidoRepartidor = ${montoPagadoRepartidor != null ? montoPagadoRepartidor : 0.0};
+                            }
+                            var saldoReal = Math.max(0, montoGanancias - (window.montoComprometidoRepartidor || 0));
+                            if (gananciaTotalEl) gananciaTotalEl.textContent = "S/ " + saldoReal.toFixed(2);
+                            var saldoDispEl = document.getElementById("txtSaldoDisponibleRetiro");
+                            if (saldoDispEl) saldoDispEl.textContent = "S/ " + saldoReal.toFixed(2);
+                            if (lblResumenGanancia) lblResumenGanancia.textContent = "S/ " + saldoReal.toFixed(2) + " disponibles (" + totalEntregados + " entregas)";
 
                             // Si no hay pedidos activos visibles, mostrar aviso vacío
                             var vacioActivos = lista.querySelector(".op-empty");
@@ -1933,7 +2022,7 @@
                             // =====================================================================
                             // EMISIÓN GPS EN TIEMPO REAL HACIA EL CLIENTE & BACKEND (LEAFLET + OSRM)
                             // =====================================================================
-                            var repartidorConectado = true;
+                            var repartidorConectado = ${repartidorConectado == true};
                             var repartidorSocket = null;
                             var watchGpsRepartidorId = null;
                             var simIntervalId = null;
@@ -1987,9 +2076,30 @@
                                 }
                             }
 
+                            // Tema Claro / Oscuro
+                            (function() {
+                                var savedTheme = localStorage.getItem('fo_repartidor_theme') || 'light';
+                                var btnTema = document.getElementById('btnToggleTemaRepartidor');
+                                var iconTema = document.getElementById('iconTemaRepartidor');
+                                function aplicarTema(t) {
+                                    document.documentElement.setAttribute('data-theme', t);
+                                    localStorage.setItem('fo_repartidor_theme', t);
+                                    if (iconTema) iconTema.className = t === 'dark' ? 'fa-solid fa-sun text-warning' : 'fa-solid fa-moon';
+                                }
+                                aplicarTema(savedTheme);
+                                if (btnTema) {
+                                    btnTema.addEventListener('click', function() {
+                                        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+                                        aplicarTema(next);
+                                    });
+                                }
+                            })();
+
                             // Manejo de conexión activa del repartidor
                             var btnToggleConexion = document.getElementById("btnToggleConexionRepartidor");
                             var lblConexion = document.getElementById("lblConexionEstado");
+                            var listaRepartidorEl = document.getElementById("listaRepartidor");
+                            var bannerDesconectadoEl = document.getElementById("bannerRepartidorDesconectado");
                             if (btnToggleConexion) {
                                 btnToggleConexion.addEventListener("click", function () {
                                     repartidorConectado = !repartidorConectado;
@@ -2000,7 +2110,9 @@
                                         btnToggleConexion.style.borderColor = "#a7f3d0";
                                         if (lblConexion) lblConexion.textContent = "Conectado";
                                         if (icon) icon.className = "fa-solid fa-circle text-success";
-                                        mostrarAlerta("🟢 Estado: Conectado. Telemetría GPS activa.");
+                                        if (listaRepartidorEl) listaRepartidorEl.classList.remove("d-none");
+                                        if (bannerDesconectadoEl) bannerDesconectadoEl.classList.add("d-none");
+                                        mostrarAlerta("Estado: Conectado. Ya puedes recibir pedidos.");
                                         verificarYActivarGps();
                                     } else {
                                         btnToggleConexion.style.background = "#fef2f2";
@@ -2008,10 +2120,21 @@
                                         btnToggleConexion.style.borderColor = "#fecaca";
                                         if (lblConexion) lblConexion.textContent = "Desconectado";
                                         if (icon) icon.className = "fa-solid fa-circle text-danger";
-                                        mostrarAlerta("🔴 Estado: Desconectado. Transmisión GPS pausada.");
+                                        if (listaRepartidorEl) listaRepartidorEl.classList.add("d-none");
+                                        if (bannerDesconectadoEl) bannerDesconectadoEl.classList.remove("d-none");
+                                        mostrarAlerta("Estado: Desconectado. No recibirás nuevos pedidos.");
                                         detenerEmisionGpsRepartidor();
                                         actualizarIndicadorGpsRepartidor(false);
                                     }
+                                    var tokenCsrf = "${sessionScope.csrf}";
+                                    fetch("${pageContext.request.contextPath}/repartidor", {
+                                        method: "POST",
+                                        headers: {
+                                            "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
+                                            "X-CSRF-TOKEN": tokenCsrf
+                                        },
+                                        body: "accion=toggleConexion&conectado=" + repartidorConectado + "&_csrf=" + encodeURIComponent(tokenCsrf)
+                                    }).catch(function() {});
                                 });
                             }
 
@@ -2240,6 +2363,222 @@
                             verificarYActivarGps();
 
                         }) ();
+                </script>
+
+                <!-- Modal Ajustes Repartidor -->
+                <div class="modal fade" id="modalAjustesRepartidor" tabindex="-1" aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-centered">
+                        <div class="modal-content" style="border-radius: 18px; border: 1px solid var(--fo-border); background: var(--color2); color: var(--fo-text-main);">
+                            <div class="modal-header border-bottom" style="border-color: var(--fo-border) !important;">
+                                <h5 class="modal-title fw-bold"><i class="fa-solid fa-gear me-2 text-primary"></i>Ajustes del Repartidor</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                            </div>
+                            <div class="modal-body d-flex flex-column gap-3">
+                                <div class="d-flex align-items-center justify-content-between p-2 rounded-3 border" style="border-color: var(--fo-border) !important;">
+                                    <div>
+                                        <div class="fw-bold small">Tema de la interfaz</div>
+                                        <div class="text-muted" style="font-size: 12px;">Alterna entre modo claro y oscuro</div>
+                                    </div>
+                                    <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-bold" onclick="document.getElementById('btnToggleTemaRepartidor').click();">
+                                        Cambiar tema
+                                    </button>
+                                </div>
+                                <div class="d-flex align-items-center justify-content-between p-2 rounded-3 border" style="border-color: var(--fo-border) !important;">
+                                    <div>
+                                        <div class="fw-bold small">Cuenta activa</div>
+                                        <div class="text-muted" style="font-size: 12px;">${not empty sessionScope.usuario.email ? sessionScope.usuario.email : 'Repartidor Fastorder'}</div>
+                                    </div>
+                                    <span class="badge bg-primary-subtle text-primary rounded-pill px-2 py-1">Verificado</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Modal Solicitar Retiro (Yape) -->
+                <div class="modal fade" id="modalSolicitarRetiro" tabindex="-1" aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-centered">
+                        <div class="modal-content" style="border-radius: 18px; border: 1px solid var(--fo-border); background: var(--color2); color: var(--fo-text-main);">
+                            <div class="modal-header border-bottom" style="border-color: var(--fo-border) !important;">
+                                <h5 class="modal-title fw-bold"><i class="fa-solid fa-wallet me-2 text-success"></i>Solicitar Retiro por Yape</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                            </div>
+                            <div class="modal-body">
+                                <div class="p-3 rounded-3 mb-3 text-center" style="background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.25);">
+                                    <div class="small text-muted fw-bold">SALDO DISPONIBLE PARA RETIRO</div>
+                                    <div class="fs-2 fw-bold text-success" id="txtSaldoDisponibleRetiro">S/ 0.00</div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold small">Tu número de Yape / Celular *</label>
+                                    <input type="tel" class="form-control" id="inputTelefonoYapeRetiro" placeholder="Ej. 987654321" maxlength="12">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold small">Monto a retirar (S/) *</label>
+                                    <input type="number" step="0.50" min="5" class="form-control" id="inputMontoRetiro" placeholder="Ej. 35.00">
+                                </div>
+                                <div id="msgResultadoRetiro" class="small fw-bold mb-2 d-none"></div>
+                                <button type="button" id="btnEnviarSolicitudRetiro" class="btn btn-success w-100 fw-bold rounded-pill py-2" onclick="window.enviarSolicitudRetiro && window.enviarSolicitudRetiro();">
+                                    <i class="fa-solid fa-paper-plane me-1"></i> Enviar Solicitud de Retiro
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ventana Flotante de Confirmación de Retiro Yape -->
+                <div class="modal fade" id="modalConfirmacionRetiroYape" tabindex="-1" aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-centered modal-sm">
+                        <div class="modal-content text-center p-4" style="border-radius: 22px; border: none; box-shadow: 0 20px 50px rgba(0,0,0,0.2); background: var(--color2); color: var(--fo-text-main);">
+                            <div class="mx-auto mb-3 d-flex align-items-center justify-content-center" style="width: 64px; height: 64px; border-radius: 50%; background: #ecfdf5; color: #059669; font-size: 28px;">
+                                <i class="fa-solid fa-circle-check"></i>
+                            </div>
+                            <h5 class="fw-bold mb-2">¡Solicitud Enviada!</h5>
+                            <p class="text-muted small mb-3" id="txtConfirmacionRetiroDetalle">
+                                Ya se envió tu solicitud. Luego se te enviará el dinero a tu número de Yape.
+                            </p>
+                            <button type="button" class="btn btn-success rounded-pill w-100 fw-bold" data-bs-dismiss="modal">Entendido</button>
+                        </div>
+                    </div>
+                </div>
+
+                <script>
+                function prepararModalRetiro() {
+                    var elGanancias = document.getElementById('gananciaTotal');
+                    var totalTxt = elGanancias ? elGanancias.textContent.replace(/[^\d.]/g, '') : '0';
+                    var disponible = Math.max(0, parseFloat(totalTxt) || 0);
+                    document.getElementById('txtSaldoDisponibleRetiro').textContent = 'S/ ' + disponible.toFixed(2);
+                    document.getElementById('inputMontoRetiro').value = disponible.toFixed(2);
+                    document.getElementById('inputMontoRetiro').max = disponible.toFixed(2);
+                    document.getElementById('msgResultadoRetiro').classList.add('d-none');
+                }
+                var modalRetiroEl = document.getElementById('modalSolicitarRetiro');
+                if (modalRetiroEl) {
+                    modalRetiroEl.addEventListener('show.bs.modal', prepararModalRetiro);
+                }
+                function enviarSolicitudRetiro() {
+                    var tel = document.getElementById('inputTelefonoYapeRetiro').value.trim();
+                    var montoVal = parseFloat(document.getElementById('inputMontoRetiro').value.trim()) || 0;
+                    var elGanancias = document.getElementById('gananciaTotal');
+                    var msgEl = document.getElementById('msgResultadoRetiro');
+
+                    if (tel.length < 9) {
+                        msgEl.classList.remove('d-none', 'text-success');
+                        msgEl.classList.add('text-danger');
+                        msgEl.textContent = 'Ingresa un número de Yape válido de 9 dígitos.';
+                        return;
+                    }
+                    if (montoVal <= 0) {
+                        msgEl.classList.remove('d-none', 'text-success');
+                        msgEl.classList.add('text-danger');
+                        msgEl.textContent = 'El monto debe ser mayor a S/ 0.00.';
+                        return;
+                    }
+
+                    var token = '${sessionScope.csrf}';
+                    fetch('${pageContext.request.contextPath}/repartidor', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8',
+                            'X-CSRF-TOKEN': token
+                        },
+                        body: 'accion=solicitarRetiro&telefonoYape=' + encodeURIComponent(tel) + '&monto=' + encodeURIComponent(montoVal.toFixed(2)) + '&_csrf=' + encodeURIComponent(token)
+                    })
+                    .then(function(r) { return r.json(); })
+                    .then(function(data) {
+                        if (data.ok) {
+                            window.montoComprometidoRepartidor = data.montoComprometido;
+                            if (elGanancias) elGanancias.textContent = 'S/ ' + Number(data.nuevoDisponible).toFixed(2);
+                            var modalRetiro = bootstrap.Modal.getInstance(document.getElementById('modalSolicitarRetiro'));
+                            if (modalRetiro) modalRetiro.hide();
+                            document.getElementById('txtConfirmacionRetiroDetalle').textContent = data.mensaje;
+                            var modalConf = new bootstrap.Modal(document.getElementById('modalConfirmacionRetiroYape'));
+                            modalConf.show();
+                        } else {
+                            msgEl.classList.remove('d-none', 'text-success');
+                            msgEl.classList.add('text-danger');
+                            msgEl.textContent = data.mensaje;
+                        }
+                    })
+                    .catch(function() {
+                        msgEl.classList.remove('d-none', 'text-success');
+                        msgEl.classList.add('text-danger');
+                        msgEl.textContent = 'Error de conexión al enviar solicitud.';
+                    });
+                }
+
+                <!-- Modal Notificaciones de Pagos Yape (Persistentes hasta que el repartidor las borre) -->
+                <div class="modal fade" id="modalNotificacionesPagos" tabindex="-1" aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+                        <div class="modal-content" style="border-radius: 18px; border: 1px solid var(--fo-border); background: var(--color2); color: var(--fo-text-main);">
+                            <div class="modal-header border-bottom d-flex justify-content-between align-items-center" style="border-color: var(--fo-border) !important;">
+                                <h5 class="modal-title fw-bold"><i class="fa-solid fa-bell text-primary me-2"></i>Pagos Recibidos</h5>
+                                <div class="d-flex align-items-center gap-2">
+                                    <button type="button" id="btnBorrarTodasNotif" class="btn btn-sm btn-outline-danger rounded-pill px-3 fw-bold d-none" onclick="borrarTodasNotificacionesPago();">
+                                        <i class="fa-solid fa-trash me-1"></i> Borrar todo
+                                    </button>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                                </div>
+                            </div>
+                            <div class="modal-body" id="listaNotificacionesPagoBody">
+                                <div class="text-center text-muted py-4 small">No tienes notificaciones de pago nuevas.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Polling en tiempo real para notificaciones de pago persistentes -->
+                <script>
+                function cargarNotificacionesPago() {
+                    fetch('${pageContext.request.contextPath}/repartidor?formato=notificacionesPago')
+                    .then(function(r) { return r.json(); })
+                    .then(function(list) {
+                        var badge = document.getElementById('badgeNotifPagos');
+                        var body = document.getElementById('listaNotificacionesPagoBody');
+                        var btnAll = document.getElementById('btnBorrarTodasNotif');
+                        if (!list || list.length === 0) {
+                            if (badge) badge.classList.add('d-none');
+                            if (btnAll) btnAll.classList.add('d-none');
+                            if (body) body.innerHTML = '<div class="text-center text-muted py-4 small">No tienes notificaciones de pago nuevas.</div>';
+                            return;
+                        }
+                        if (badge) {
+                            badge.textContent = list.length;
+                            badge.classList.remove('d-none');
+                        }
+                        if (btnAll) btnAll.classList.remove('d-none');
+                        if (body) {
+                            body.innerHTML = list.map(function(p) {
+                                var opTxt = p.codigoOperacion ? ' · Op: ' + p.codigoOperacion : '';
+                                return '<div class="d-flex align-items-center justify-content-between p-3 mb-2 rounded-3 border" style="border-color: var(--fo-border) !important; background: rgba(16,185,129,0.06);">'
+                                    + '<div class="pe-2">'
+                                    + '<div class="fw-bold text-success small"><i class="fa-solid fa-circle-check me-1"></i>Pago Yape de S/ ' + Number(p.monto).toFixed(2) + '</div>'
+                                    + '<div class="text-muted" style="font-size: 12px;">Cel: ' + p.telefonoYape + opTxt + '</div>'
+                                    + '<div class="text-muted" style="font-size: 11px;"><i class="fa-regular fa-clock me-1"></i>' + p.fechaPago + '</div>'
+                                    + '</div>'
+                                    + '<button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-3 fw-bold flex-shrink-0" onclick="marcarNotifVista(' + p.id + ');">Borrar</button>'
+                                    + '</div>';
+                            }).join('');
+                        }
+                    })
+                    .catch(function() {});
+                }
+                function marcarNotifVista(id) {
+                    var token = '${sessionScope.csrf}';
+                    fetch('${pageContext.request.contextPath}/repartidor', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8', 'X-CSRF-TOKEN': token },
+                        body: 'accion=marcarNotificacionVista&id=' + id + '&_csrf=' + encodeURIComponent(token)
+                    }).then(function() { cargarNotificacionesPago(); });
+                }
+                function borrarTodasNotificacionesPago() {
+                    var token = '${sessionScope.csrf}';
+                    fetch('${pageContext.request.contextPath}/repartidor', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8', 'X-CSRF-TOKEN': token },
+                        body: 'accion=borrarTodasNotificaciones&_csrf=' + encodeURIComponent(token)
+                    }).then(function() { cargarNotificacionesPago(); });
+                }
+                cargarNotificacionesPago();
+                setInterval(cargarNotificacionesPago, 8000);
                 </script>
                 </body>
 

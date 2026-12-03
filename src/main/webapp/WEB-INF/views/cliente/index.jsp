@@ -1138,7 +1138,7 @@ window.agregarProductoKiosk = function(nombre, precioSol, imgUrl) {
                 <span class="fo-llama-logo-text">FASTORDER</span>
             </a>
 
-            <!-- Navegación estilo Llamafood (Inicio, Courier Corporativo, Sobre Nosotros, Afilia tu Negocio, Hazte driver, Mas...) -->
+            <!-- Navegación principal de Fastorder -->
             <div style="display: flex; align-items: center;">
                 <nav class="fo-llama-nav" aria-label="Navegación principal">
                     <ul class="fo-llama-nav-list">
@@ -1147,9 +1147,9 @@ window.agregarProductoKiosk = function(nombre, precioSol, imgUrl) {
                             <a href="javascript:void(0);" onclick="mostrarVista('home');" class="fo-llama-nav-link active" id="linkNavHome">Inicio</a>
                         </li>
                         
-                        <!-- Courier Corporativo -->
+                        <!-- Restaurantes Aliados -->
                         <li class="fo-llama-nav-item">
-                            <a href="javascript:void(0);" onclick="mostrarVista('courier');" class="fo-llama-nav-link" id="linkNavCourier">Courier Corporativo</a>
+                            <a href="javascript:void(0);" onclick="mostrarVista('restaurants');" class="fo-llama-nav-link" id="linkNavRestaurants">Restaurantes Aliados</a>
                         </li>
 
                         <!-- Sobre Nosotros -->
@@ -1174,22 +1174,6 @@ window.agregarProductoKiosk = function(nombre, precioSol, imgUrl) {
                                 <i class="fa-solid fa-chevron-down" style="font-size: 10px; margin-left: 3px; transition: transform 0.2s ease;"></i>
                             </button>
                             <div class="fo-llama-dropdown-menu" id="dropdownMenuMas">
-                                <a href="javascript:void(0);" onclick="mostrarVista('home'); setTimeout(function(){ var el = document.getElementById('carta'); if(el) el.scrollIntoView({behavior:'smooth'}); }, 100);" class="fo-llama-drop-item" id="linkNavMenu">
-                                    <i class="fa-solid fa-utensils"></i>
-                                    <span>Nuestra Carta</span>
-                                </a>
-                                <a href="javascript:void(0);" onclick="mostrarVista('restaurants');" class="fo-llama-drop-item" id="linkNavRestaurants">
-                                    <i class="fa-solid fa-store"></i>
-                                    <span>Restaurantes Aliados</span>
-                                </a>
-                                <a href="javascript:void(0);" onclick="var el = document.getElementById('testimonios-fastlovers'); if(el) el.scrollIntoView({behavior:'smooth'});" class="fo-llama-drop-item">
-                                    <i class="fa-solid fa-star"></i>
-                                    <span>Testimonios Fastlovers</span>
-                                </a>
-                                <a href="javascript:void(0);" onclick="var el = document.getElementById('faq-accordion'); if(el) el.scrollIntoView({behavior:'smooth'});" class="fo-llama-drop-item">
-                                    <i class="fa-solid fa-circle-question"></i>
-                                    <span>Preguntas Frecuentes</span>
-                                </a>
                                 <a href="javascript:void(0);" onclick="var el = document.getElementById('btnNavLocationPicker'); if(el) el.click();" class="fo-llama-drop-item">
                                     <i class="fa-solid fa-location-dot"></i>
                                     <span>Rastrear Pedido</span>
@@ -1700,12 +1684,15 @@ window.agregarProductoKiosk = function(nombre, precioSol, imgUrl) {
         <div class="dishes-catalog-row-grid" id="dishesCatalogGrid">
             <!-- Productos y Platos Dinámicos Administrables desde el Dashboard -->
             <c:forEach var="prod" items="${productosCarta}">
-                <c:set var="fotoPlato" value="${not empty prod.imagen ? prod.imagen : (prod.categoria == 'Bebidas' ? '/Plantillaweb/assets/images/platos/chicha-morada.jpg' : '/Plantillaweb/assets/images/platos/pollo-broaster-clasico.jpg')}" />
+                <c:set var="fotoPlato" value="${not empty prod.imagen ? prod.imagen : (prod.categoria == 'Bebidas' ? '/Plantillaweb/assets/images/platos/mcdonalds/drink.jpg' : '/Plantillaweb/assets/images/platos/hero/runonweb-remover.png')}" />
+                <c:if test="${not empty prod.imagen and fn:startsWith(prod.imagen, '/assets/')}">
+                    <c:set var="fotoPlato" value="${ctx}${prod.imagen}" />
+                </c:if>
                 <article class="catalog-dish-card" data-category="${fn:escapeXml(prod.categoria)}" data-nombre="${fn:escapeXml(prod.nombre)}" data-precio="${prod.precioVenta}"
                          data-img="${fotoPlato}"
                          data-desc="${fn:escapeXml(prod.descripcion)}">
                     <div class="dish-card-top-media">
-                        <img src="${fotoPlato}" alt="${fn:escapeXml(prod.nombre)}" onerror="this.onerror=null; this.src='${ctx}/assets/images/platos/pollo-broaster-clasico.jpg';">
+                        <img src="${fotoPlato}" alt="${fn:escapeXml(prod.nombre)}" onerror="this.onerror=null; this.src='${ctx}/assets/images/platos/hero/runonweb-remover.png';">
                         <c:choose>
                             <c:when test="${prod.categoria == 'Bebidas'}">
                                 <span class="dish-badge-pill badge-drink"><i class="fa-solid fa-glass-water"></i> Bebida</span>
@@ -1740,13 +1727,6 @@ window.agregarProductoKiosk = function(nombre, precioSol, imgUrl) {
 </main> <!-- FIN #home-view -->
 
 <!-- =======================================================================
-     VISTA: COURIER CORPORATIVO (ESTILO FASTORDER AZUL)
-     ======================================================================= -->
-<main id="courier-view" style="display: none; width: 100%; background: #ffffff; overflow-x: hidden;">
-    <jsp:include page="/WEB-INF/views/cliente/components/courier-corporativo.jsp" />
-</main>
-
-<!-- =======================================================================
      VISTA: SOBRE NOSOTROS (ESTILO FASTORDER AZUL)
      ======================================================================= -->
 <main id="nosotros-view" style="display: none; width: 100%; background: #ffffff; overflow-x: hidden;">
@@ -1772,8 +1752,8 @@ window.agregarProductoKiosk = function(nombre, precioSol, imgUrl) {
      ======================================================================= -->
 <main id="restaurant-view" style="display: none; width: 100%; background: #ffffff; overflow-x: hidden; padding-top: 74px;">
 
-    <!-- 0. BARRA SUPERIOR DE AVISO & DIRECCIÓN (FIGMA TOP BAR) -->
-    <section style="width: 100%; background: #ffffff; border-bottom: 1px solid #e2e8f0; padding: 10px 0; font-family: 'Plus Jakarta Sans', sans-serif;">
+    <!-- 0. BARRA SUPERIOR DE AVISO & DIRECCIÓN (OCULTA) -->
+    <section style="display: none; width: 100%; background: #ffffff; border-bottom: 1px solid #e2e8f0; padding: 10px 0; font-family: 'Plus Jakarta Sans', sans-serif;">
         <div style="width: 1645px; max-width: 96vw; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; font-size: 13px;">
             <div style="display: flex; align-items: center; gap: 8px; color: #03081F; font-weight: 700;">
                 <span style="font-size: 14px;">🎁</span>
@@ -1793,8 +1773,8 @@ window.agregarProductoKiosk = function(nombre, precioSol, imgUrl) {
         </div>
     </section>
 
-    <!-- 1. HERO CARD DEL RESTAURANTE (MCDONALD'S EAST LONDON) -->
-    <section style="width: 100%; display: flex; justify-content: center; background: #ffffff; padding: 26px 0 16px;">
+    <!-- 1. HERO CARD DEL RESTAURANTE (OCULTO PARA DISEÑO LIMPIO) -->
+    <section style="display: none; width: 100%; justify-content: center; background: #ffffff; padding: 26px 0 16px;">
         <div style="width: 1645px; max-width: 96vw; background: #03081F; border-radius: 24px; position: relative; overflow: hidden; padding: clamp(28px, 4vw, 52px); box-shadow: 0 12px 36px rgba(3, 8, 31, 0.2); box-sizing: border-box; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 32px;">
             
             <!-- Degradado de fondo interno -->
@@ -1830,7 +1810,7 @@ window.agregarProductoKiosk = function(nombre, precioSol, imgUrl) {
 
             <!-- Contenido Derecho: Imagen del Combo + Badge de Calificación -->
             <div style="position: relative; max-width: 520px; width: 100%; display: flex; justify-content: center; align-items: center; z-index: 5;">
-                <img src="${ctx}/assets/images/platos/Gemini_Generated_Image_6k05ib6k05ib6k05.jpeg" 
+                <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&q=80" 
                      alt="McDonald's Special Combo" 
                      style="width: 100%; max-height: 310px; object-fit: cover; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.4);">
                 
@@ -1857,56 +1837,46 @@ window.agregarProductoKiosk = function(nombre, precioSol, imgUrl) {
         </div>
     </section>
 
-    <!-- 2. HEADER DE BÚSQUEDA Y OFERTAS -->
-    <section style="width: 100%; display: flex; justify-content: center; background: #ffffff; padding: 26px 0 14px;">
+    <!-- 2. HEADER DE BÚSQUEDA Y OFERTAS (DISEÑO FASTORDER ESPAÑOL) -->
+    <section style="width: 100%; display: flex; justify-content: center; background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%); padding: 32px 0 18px; border-bottom: 1px solid #f1f5f9;">
         <div style="width: 1645px; max-width: 96vw; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
-            <h2 style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(22px, 2.5vw, 30px); font-weight: 900; color: #03081F; margin: 0; letter-spacing: -0.02em;">
-                All Offers from McDonald's East London
-            </h2>
+            <div>
+                <span style="display: inline-block; background: #dbeafe; color: #1d4ed8; font-size: 11.5px; font-weight: 800; padding: 4px 12px; border-radius: 999px; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 8px;">Restaurantes Aliados</span>
+                <h2 style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(24px, 2.6vw, 32px); font-weight: 900; color: #03081F; margin: 0; letter-spacing: -0.02em;">
+                    Carta de Combos & Platos Destacados
+                </h2>
+            </div>
 
-            <!-- Buscador en tiempo real del menú -->
-            <div style="display: flex; align-items: center; background: #ffffff; border: 1.5px solid #d4d4d4; border-radius: 999px; padding: 10px 22px; width: 330px; box-shadow: 0 2px 8px rgba(0,0,0,0.03);">
-                <i class="fa-solid fa-magnifying-glass" style="color: #94a3b8; font-size: 15px; margin-right: 12px;"></i>
-                <input type="text" id="inputBuscarRestMenu" placeholder="Search from menu..." onkeyup="filtrarMenuRestaurante(this.value);" style="background: transparent; border: none; outline: none; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14.5px; color: #03081F; width: 100%;">
+            <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+                <button type="button" onclick="abrirKioskRestaurante('mcdonalds');" style="background: #0050FF; color: #ffffff; border: none; border-radius: 999px; padding: 11px 22px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13.5px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 4px 14px rgba(0,80,255,0.25);">
+                    <i class="fa-solid fa-store"></i>
+                    <span>Abrir Modo Kiosko</span>
+                </button>
+                <div style="display: flex; align-items: center; background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 999px; padding: 10px 20px; width: 290px; box-shadow: 0 2px 8px rgba(0,0,0,0.03);">
+                    <i class="fa-solid fa-magnifying-glass" style="color: #94a3b8; font-size: 14px; margin-right: 10px;"></i>
+                    <input type="text" id="inputBuscarRestMenu" placeholder="Buscar plato o combo..." onkeyup="filtrarMenuRestaurante(this.value);" style="background: transparent; border: none; outline: none; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; color: #03081F; width: 100%;">
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- 3. BARRA HORIZONTAL DE CATEGORÍAS (TABS RESPIRABLES) -->
-    <section style="width: 100%; display: flex; justify-content: center; background: #ffffff; padding: 8px 0 24px; position: sticky; top: 72px; z-index: 30; backdrop-filter: blur(10px);">
+    <!-- 3. BARRA HORIZONTAL DE CATEGORÍAS -->
+    <section style="width: 100%; display: flex; justify-content: center; background: #ffffff; padding: 14px 0 22px; position: sticky; top: 72px; z-index: 30; backdrop-filter: blur(10px);">
         <div style="width: 1645px; max-width: 96vw; overflow-x: auto; white-space: nowrap; scrollbar-width: none; display: flex; gap: 10px; align-items: center; padding: 4px 0;" id="restaurantTabsBar">
-            <button type="button" class="rest-cat-tab active" onclick="filtrarCategoriaRest(this, 'all');" style="background: #03081F; color: #ffffff; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 800; padding: 10px 24px; border-radius: 999px; border: none; cursor: pointer; transition: all 0.2s ease;">
-                Offers
+            <button type="button" class="rest-cat-tab active" onclick="filtrarCategoriaRest(this, 'all');" style="background: #03081F; color: #ffffff; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13.5px; font-weight: 800; padding: 10px 22px; border-radius: 999px; border: none; cursor: pointer;">
+                Todos
             </button>
-            <button type="button" class="rest-cat-tab" onclick="filtrarCategoriaRest(this, 'Burgers');" style="background: #ececeb; color: #475569; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 700; padding: 10px 22px; border-radius: 999px; border: 1px solid #d4d4d4; cursor: pointer; transition: all 0.2s ease;">
-                Burgers
+            <button type="button" class="rest-cat-tab" onclick="filtrarCategoriaRest(this, 'Burgers');" style="background: #f1f5f9; color: #475569; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13.5px; font-weight: 700; padding: 10px 20px; border-radius: 999px; border: 1px solid #e2e8f0; cursor: pointer;">
+                Hamburguesas
             </button>
-            <button type="button" class="rest-cat-tab" onclick="filtrarCategoriaRest(this, 'Fries');" style="background: #ececeb; color: #475569; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 700; padding: 10px 22px; border-radius: 999px; border: 1px solid #d4d4d4; cursor: pointer; transition: all 0.2s ease;">
-                Fries
+            <button type="button" class="rest-cat-tab" onclick="filtrarCategoriaRest(this, 'Fries');" style="background: #f1f5f9; color: #475569; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13.5px; font-weight: 700; padding: 10px 20px; border-radius: 999px; border: 1px solid #e2e8f0; cursor: pointer;">
+                Papas y Snacks
             </button>
-            <button type="button" class="rest-cat-tab" onclick="filtrarCategoriaRest(this, 'Snacks');" style="background: #ececeb; color: #475569; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 700; padding: 10px 22px; border-radius: 999px; border: 1px solid #d4d4d4; cursor: pointer; transition: all 0.2s ease;">
-                Snacks
+            <button type="button" class="rest-cat-tab" onclick="filtrarCategoriaRest(this, 'Cold Drinks');" style="background: #f1f5f9; color: #475569; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13.5px; font-weight: 700; padding: 10px 20px; border-radius: 999px; border: 1px solid #e2e8f0; cursor: pointer;">
+                Bebidas Frías
             </button>
-            <button type="button" class="rest-cat-tab" onclick="filtrarCategoriaRest(this, 'Salads');" style="background: #ececeb; color: #475569; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 700; padding: 10px 22px; border-radius: 999px; border: 1px solid #d4d4d4; cursor: pointer; transition: all 0.2s ease;">
-                Salads
-            </button>
-            <button type="button" class="rest-cat-tab" onclick="filtrarCategoriaRest(this, 'Cold Drinks');" style="background: #ececeb; color: #475569; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 700; padding: 10px 22px; border-radius: 999px; border: 1px solid #d4d4d4; cursor: pointer; transition: all 0.2s ease;">
-                Cold Drinks
-            </button>
-            <button type="button" class="rest-cat-tab" onclick="filtrarCategoriaRest(this, 'Happy Meal');" style="background: #ececeb; color: #475569; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 700; padding: 10px 22px; border-radius: 999px; border: 1px solid #d4d4d4; cursor: pointer; transition: all 0.2s ease;">
-                Happy Meal®
-            </button>
-            <button type="button" class="rest-cat-tab" onclick="filtrarCategoriaRest(this, 'Postres y Helados');" style="background: #ececeb; color: #475569; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 700; padding: 10px 22px; border-radius: 999px; border: 1px solid #d4d4d4; cursor: pointer; transition: all 0.2s ease;">
-                Desserts
-            </button>
-            <button type="button" class="rest-cat-tab" onclick="filtrarCategoriaRest(this, 'Hot Drinks');" style="background: #ececeb; color: #475569; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 700; padding: 10px 22px; border-radius: 999px; border: 1px solid #d4d4d4; cursor: pointer; transition: all 0.2s ease;">
-                Hot Drinks
-            </button>
-            <button type="button" class="rest-cat-tab" onclick="filtrarCategoriaRest(this, 'Sauces');" style="background: #ececeb; color: #475569; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 700; padding: 10px 22px; border-radius: 999px; border: 1px solid #d4d4d4; cursor: pointer; transition: all 0.2s ease;">
-                Sauces
-            </button>
-            <button type="button" class="rest-cat-tab" onclick="filtrarCategoriaRest(this, 'Orbit');" style="background: #ececeb; color: #475569; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 700; padding: 10px 22px; border-radius: 999px; border: 1px solid #d4d4d4; cursor: pointer; transition: all 0.2s ease;">
-                Orbit®
+            <button type="button" class="rest-cat-tab" onclick="filtrarCategoriaRest(this, 'Postres y Helados');" style="background: #f1f5f9; color: #475569; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13.5px; font-weight: 700; padding: 10px 20px; border-radius: 999px; border: 1px solid #e2e8f0; cursor: pointer;">
+                Postres
             </button>
         </div>
     </section>
@@ -1916,10 +1886,10 @@ window.agregarProductoKiosk = function(nombre, precioSol, imgUrl) {
         <div style="width: 1645px; max-width: 96vw; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px;">
             
             <!-- Oferta 1: -20% First Order Discount -->
-            <div style="height: 235px; border-radius: 22px; position: relative; overflow: hidden; background-image: url('${ctx}/assets/images/platos/Gemini_Generated_Image_6k05ib6k05ib6k05.jpeg'); background-size: cover; background-position: center; cursor: pointer; box-shadow: 0 6px 20px rgba(0,0,0,0.06); transition: all 0.25s ease;"
+            <div style="height: 235px; border-radius: 22px; position: relative; overflow: hidden; background-image: url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&q=80'); background-size: cover; background-position: center; cursor: pointer; box-shadow: 0 6px 20px rgba(0,0,0,0.06); transition: all 0.25s ease;"
                  onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='0 12px 26px rgba(0,0,0,0.12)';"
                  onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 6px 20px rgba(0,0,0,0.06)';"
-                 onclick="agregarPlatoRestDirecto('First Order Discount Deal', 18.50, '${ctx}/assets/images/platos/Gemini_Generated_Image_6k05ib6k05ib6k05.jpeg', 'Burgers');">
+                 onclick="agregarPlatoRestDirecto('First Order Discount Deal', 18.50, 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&q=80', 'Burgers');">
                 <div style="position: absolute; top: 16px; right: 20px; background: #03081F; color: #ffffff; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; font-weight: 800; padding: 6px 15px; border-radius: 999px; z-index: 10;">
                     -20%
                 </div>
@@ -1936,10 +1906,10 @@ window.agregarProductoKiosk = function(nombre, precioSol, imgUrl) {
             </div>
 
             <!-- Oferta 2: -20% Vegan Discount -->
-            <div style="height: 235px; border-radius: 22px; position: relative; overflow: hidden; background-image: url('${ctx}/assets/images/platos/Gemini_Generated_Image_kzq75wkzq75wkzq7.jpeg'); background-size: cover; background-position: center; cursor: pointer; box-shadow: 0 6px 20px rgba(0,0,0,0.06); transition: all 0.25s ease;"
+            <div style="height: 235px; border-radius: 22px; position: relative; overflow: hidden; background-image: url('https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?w=400&q=80'); background-size: cover; background-position: center; cursor: pointer; box-shadow: 0 6px 20px rgba(0,0,0,0.06); transition: all 0.25s ease;"
                  onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='0 12px 26px rgba(0,0,0,0.12)';"
                  onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 6px 20px rgba(0,0,0,0.06)';"
-                 onclick="agregarPlatoRestDirecto('Vegan Menu Combo Special', 16.80, '${ctx}/assets/images/platos/Gemini_Generated_Image_kzq75wkzq75wkzq7.jpeg', 'Burgers');">
+                 onclick="agregarPlatoRestDirecto('Vegan Menu Combo Special', 16.80, 'https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?w=400&q=80', 'Burgers');">
                 <div style="position: absolute; top: 16px; right: 20px; background: #03081F; color: #ffffff; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; font-weight: 800; padding: 6px 15px; border-radius: 999px; z-index: 10;">
                     -20%
                 </div>
@@ -1956,10 +1926,10 @@ window.agregarProductoKiosk = function(nombre, precioSol, imgUrl) {
             </div>
 
             <!-- Oferta 3: -100% Free Ice Cream Offer -->
-            <div style="height: 235px; border-radius: 22px; position: relative; overflow: hidden; background-image: url('${ctx}/assets/images/platos/pollo-broaster-clasico.jpg'); background-size: cover; background-position: center; cursor: pointer; box-shadow: 0 6px 20px rgba(0,0,0,0.06); transition: all 0.25s ease;"
+            <div style="height: 235px; border-radius: 22px; position: relative; overflow: hidden; background-image: url('https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=400&q=80'); background-size: cover; background-position: center; cursor: pointer; box-shadow: 0 6px 20px rgba(0,0,0,0.06); transition: all 0.25s ease;"
                  onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='0 12px 26px rgba(0,0,0,0.12)';"
                  onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 6px 20px rgba(0,0,0,0.06)';"
-                 onclick="agregarPlatoRestDirecto('Free Sundae Offer with Combo', 0.00, '${ctx}/assets/images/platos/pollo-broaster-clasico.jpg', 'Postres y Helados');">
+                 onclick="agregarPlatoRestDirecto('Free Sundae Offer with Combo', 0.00, 'https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=400&q=80', 'Postres y Helados');">
                 <div style="position: absolute; top: 16px; right: 20px; background: #03081F; color: #ffffff; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; font-weight: 800; padding: 6px 15px; border-radius: 999px; z-index: 10;">
                     -100%
                 </div>
@@ -1995,8 +1965,8 @@ window.agregarProductoKiosk = function(nombre, precioSol, imgUrl) {
                         <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16px; font-weight: 900; color: #03081F;">GBP 23.10</span>
                     </div>
                     <div style="position: relative; width: 104px; height: 104px; flex-shrink: 0;">
-                        <img src="${ctx}/assets/images/platos/Gemini_Generated_Image_6k05ib6k05ib6k05.jpeg" alt="Royal Cheese Burger" style="width: 100%; height: 100%; object-fit: cover; border-radius: 16px;">
-                        <button type="button" onclick="agregarPlatoRestDirecto('Royal Cheese Burger with extra Fries', 23.10, '${ctx}/assets/images/platos/Gemini_Generated_Image_6k05ib6k05ib6k05.jpeg', 'Burgers');" style="position: absolute; bottom: -6px; right: -6px; width: 34px; height: 34px; border-radius: 50%; background: #03081F; color: #ffffff; border: 2px solid #ffffff; display: flex; align-items: center; justify-content: center; font-size: 14px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.2); transition: transform 0.15s ease;" onmouseover="this.style.transform='scale(1.15)';" onmouseout="this.style.transform='scale(1)';">
+                        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&q=80" alt="Royal Cheese Burger" style="width: 100%; height: 100%; object-fit: cover; border-radius: 16px;">
+                        <button type="button" onclick="agregarPlatoRestDirecto('Royal Cheese Burger with extra Fries', 23.10, 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&q=80', 'Burgers');" style="position: absolute; bottom: -6px; right: -6px; width: 34px; height: 34px; border-radius: 50%; background: #03081F; color: #ffffff; border: 2px solid #ffffff; display: flex; align-items: center; justify-content: center; font-size: 14px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.2); transition: transform 0.15s ease;" onmouseover="this.style.transform='scale(1.15)';" onmouseout="this.style.transform='scale(1)';">
                             <i class="fa-solid fa-plus"></i>
                         </button>
                     </div>
@@ -2010,8 +1980,8 @@ window.agregarProductoKiosk = function(nombre, precioSol, imgUrl) {
                         <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16px; font-weight: 900; color: #03081F;">GBP 23.10</span>
                     </div>
                     <div style="position: relative; width: 104px; height: 104px; flex-shrink: 0;">
-                        <img src="${ctx}/assets/images/platos/Gemini_Generated_Image_9ybsxc9ybsxc9ybs.jpeg" alt="The classic for 3" style="width: 100%; height: 100%; object-fit: cover; border-radius: 16px;">
-                        <button type="button" onclick="agregarPlatoRestDirecto('The classic for 3', 23.10, '${ctx}/assets/images/platos/Gemini_Generated_Image_9ybsxc9ybsxc9ybs.jpeg', 'Burgers');" style="position: absolute; bottom: -6px; right: -6px; width: 34px; height: 34px; border-radius: 50%; background: #03081F; color: #ffffff; border: 2px solid #ffffff; display: flex; align-items: center; justify-content: center; font-size: 14px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.2); transition: transform 0.15s ease;" onmouseover="this.style.transform='scale(1.15)';" onmouseout="this.style.transform='scale(1)';">
+                        <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?w=400&q=80" alt="The classic for 3" style="width: 100%; height: 100%; object-fit: cover; border-radius: 16px;">
+                        <button type="button" onclick="agregarPlatoRestDirecto('The classic for 3', 23.10, 'https://images.unsplash.com/photo-1550547660-d9450f859349?w=400&q=80', 'Burgers');" style="position: absolute; bottom: -6px; right: -6px; width: 34px; height: 34px; border-radius: 50%; background: #03081F; color: #ffffff; border: 2px solid #ffffff; display: flex; align-items: center; justify-content: center; font-size: 14px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.2); transition: transform 0.15s ease;" onmouseover="this.style.transform='scale(1.15)';" onmouseout="this.style.transform='scale(1)';">
                             <i class="fa-solid fa-plus"></i>
                         </button>
                     </div>
@@ -2025,8 +1995,8 @@ window.agregarProductoKiosk = function(nombre, precioSol, imgUrl) {
                         <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16px; font-weight: 900; color: #03081F;">GBP 23.10</span>
                     </div>
                     <div style="position: relative; width: 104px; height: 104px; flex-shrink: 0;">
-                        <img src="${ctx}/assets/images/platos/Gemini_Generated_Image_r0f0i8r0f0i8r0f0.jpeg" alt="Classic Burger" style="width: 100%; height: 100%; object-fit: cover; border-radius: 16px;">
-                        <button type="button" onclick="agregarPlatoRestDirecto('The classic for 3 Feast', 23.10, '${ctx}/assets/images/platos/Gemini_Generated_Image_r0f0i8r0f0i8r0f0.jpeg', 'Burgers');" style="position: absolute; bottom: -6px; right: -6px; width: 34px; height: 34px; border-radius: 50%; background: #03081F; color: #ffffff; border: 2px solid #ffffff; display: flex; align-items: center; justify-content: center; font-size: 14px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.2); transition: transform 0.15s ease;" onmouseover="this.style.transform='scale(1.15)';" onmouseout="this.style.transform='scale(1)';">
+                        <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?w=400&q=80" alt="Classic Burger" style="width: 100%; height: 100%; object-fit: cover; border-radius: 16px;">
+                        <button type="button" onclick="agregarPlatoRestDirecto('The classic for 3 Feast', 23.10, 'https://images.unsplash.com/photo-1550547660-d9450f859349?w=400&q=80', 'Burgers');" style="position: absolute; bottom: -6px; right: -6px; width: 34px; height: 34px; border-radius: 50%; background: #03081F; color: #ffffff; border: 2px solid #ffffff; display: flex; align-items: center; justify-content: center; font-size: 14px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.2); transition: transform 0.15s ease;" onmouseover="this.style.transform='scale(1.15)';" onmouseout="this.style.transform='scale(1)';">
                             <i class="fa-solid fa-plus"></i>
                         </button>
                     </div>
@@ -2040,8 +2010,8 @@ window.agregarProductoKiosk = function(nombre, precioSol, imgUrl) {
                         <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16px; font-weight: 900; color: #03081F;">GBP 23.10</span>
                     </div>
                     <div style="position: relative; width: 104px; height: 104px; flex-shrink: 0;">
-                        <img src="${ctx}/assets/images/platos/hero/Gemini_Generated_Image_b26eucb26eucb26e.jpeg" alt="Big Mac Combo" style="width: 100%; height: 100%; object-fit: cover; border-radius: 16px;">
-                        <button type="button" onclick="agregarPlatoRestDirecto('Big Mac Special Combo', 23.10, '${ctx}/assets/images/platos/hero/Gemini_Generated_Image_b26eucb26eucb26e.jpeg', 'Burgers');" style="position: absolute; bottom: -6px; right: -6px; width: 34px; height: 34px; border-radius: 50%; background: #03081F; color: #ffffff; border: 2px solid #ffffff; display: flex; align-items: center; justify-content: center; font-size: 14px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.2); transition: transform 0.15s ease;" onmouseover="this.style.transform='scale(1.15)';" onmouseout="this.style.transform='scale(1)';">
+                        <img src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?w=400&q=80" alt="Big Mac Combo" style="width: 100%; height: 100%; object-fit: cover; border-radius: 16px;">
+                        <button type="button" onclick="agregarPlatoRestDirecto('Big Mac Special Combo', 23.10, 'https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?w=400&q=80', 'Burgers');" style="position: absolute; bottom: -6px; right: -6px; width: 34px; height: 34px; border-radius: 50%; background: #03081F; color: #ffffff; border: 2px solid #ffffff; display: flex; align-items: center; justify-content: center; font-size: 14px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.2); transition: transform 0.15s ease;" onmouseover="this.style.transform='scale(1.15)';" onmouseout="this.style.transform='scale(1)';">
                             <i class="fa-solid fa-plus"></i>
                         </button>
                     </div>
@@ -2055,8 +2025,8 @@ window.agregarProductoKiosk = function(nombre, precioSol, imgUrl) {
                         <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16px; font-weight: 900; color: #03081F;">GBP 23.10</span>
                     </div>
                     <div style="position: relative; width: 104px; height: 104px; flex-shrink: 0;">
-                        <img src="${ctx}/assets/images/platos/pollo-broaster-clasico.jpg" alt="Crispy Chicken" style="width: 100%; height: 100%; object-fit: cover; border-radius: 16px;">
-                        <button type="button" onclick="agregarPlatoRestDirecto('Crispy Chicken Burger', 23.10, '${ctx}/assets/images/platos/pollo-broaster-clasico.jpg', 'Burgers');" style="position: absolute; bottom: -6px; right: -6px; width: 34px; height: 34px; border-radius: 50%; background: #03081F; color: #ffffff; border: 2px solid #ffffff; display: flex; align-items: center; justify-content: center; font-size: 14px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.2); transition: transform 0.15s ease;" onmouseover="this.style.transform='scale(1.15)';" onmouseout="this.style.transform='scale(1)';">
+                        <img src="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=400&q=80" alt="Crispy Chicken" style="width: 100%; height: 100%; object-fit: cover; border-radius: 16px;">
+                        <button type="button" onclick="agregarPlatoRestDirecto('Crispy Chicken Burger', 23.10, 'https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=400&q=80', 'Burgers');" style="position: absolute; bottom: -6px; right: -6px; width: 34px; height: 34px; border-radius: 50%; background: #03081F; color: #ffffff; border: 2px solid #ffffff; display: flex; align-items: center; justify-content: center; font-size: 14px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.2); transition: transform 0.15s ease;" onmouseover="this.style.transform='scale(1.15)';" onmouseout="this.style.transform='scale(1)';">
                             <i class="fa-solid fa-plus"></i>
                         </button>
                     </div>
@@ -2070,8 +2040,8 @@ window.agregarProductoKiosk = function(nombre, precioSol, imgUrl) {
                         <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16px; font-weight: 900; color: #03081F;">GBP 23.10</span>
                     </div>
                     <div style="position: relative; width: 104px; height: 104px; flex-shrink: 0;">
-                        <img src="${ctx}/assets/images/platos/mega-balde-broaster.jpg" alt="Grand Feast Box" style="width: 100%; height: 100%; object-fit: cover; border-radius: 16px;">
-                        <button type="button" onclick="agregarPlatoRestDirecto('Grand Feast Burger Box', 23.10, '${ctx}/assets/images/platos/mega-balde-broaster.jpg', 'Burgers');" style="position: absolute; bottom: -6px; right: -6px; width: 34px; height: 34px; border-radius: 50%; background: #03081F; color: #ffffff; border: 2px solid #ffffff; display: flex; align-items: center; justify-content: center; font-size: 14px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.2); transition: transform 0.15s ease;" onmouseover="this.style.transform='scale(1.15)';" onmouseout="this.style.transform='scale(1)';">
+                        <img src="https://images.unsplash.com/photo-1562967914-608f82629710?w=400&q=80" alt="Grand Feast Box" style="width: 100%; height: 100%; object-fit: cover; border-radius: 16px;">
+                        <button type="button" onclick="agregarPlatoRestDirecto('Grand Feast Burger Box', 23.10, 'https://images.unsplash.com/photo-1562967914-608f82629710?w=400&q=80', 'Burgers');" style="position: absolute; bottom: -6px; right: -6px; width: 34px; height: 34px; border-radius: 50%; background: #03081F; color: #ffffff; border: 2px solid #ffffff; display: flex; align-items: center; justify-content: center; font-size: 14px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.2); transition: transform 0.15s ease;" onmouseover="this.style.transform='scale(1.15)';" onmouseout="this.style.transform='scale(1)';">
                             <i class="fa-solid fa-plus"></i>
                         </button>
                     </div>
@@ -2098,8 +2068,8 @@ window.agregarProductoKiosk = function(nombre, precioSol, imgUrl) {
                         <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16px; font-weight: 900; color: #03081F;">GBP 4.50</span>
                     </div>
                     <div style="position: relative; width: 104px; height: 104px; flex-shrink: 0;">
-                        <img src="${ctx}/assets/images/platos/pure-papa.jpg" alt="Golden Fries" style="width: 100%; height: 100%; object-fit: cover; border-radius: 16px;">
-                        <button type="button" onclick="agregarPlatoRestDirecto('Golden French Fries Large', 4.50, '${ctx}/assets/images/platos/pure-papa.jpg', 'Fries');" style="position: absolute; bottom: -6px; right: -6px; width: 34px; height: 34px; border-radius: 50%; background: #03081F; color: #ffffff; border: 2px solid #ffffff; display: flex; align-items: center; justify-content: center; font-size: 14px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.2); transition: transform 0.15s ease;" onmouseover="this.style.transform='scale(1.15)';" onmouseout="this.style.transform='scale(1)';">
+                        <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=400&q=80" alt="Golden Fries" style="width: 100%; height: 100%; object-fit: cover; border-radius: 16px;">
+                        <button type="button" onclick="agregarPlatoRestDirecto('Golden French Fries Large', 4.50, 'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=400&q=80', 'Fries');" style="position: absolute; bottom: -6px; right: -6px; width: 34px; height: 34px; border-radius: 50%; background: #03081F; color: #ffffff; border: 2px solid #ffffff; display: flex; align-items: center; justify-content: center; font-size: 14px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.2); transition: transform 0.15s ease;" onmouseover="this.style.transform='scale(1.15)';" onmouseout="this.style.transform='scale(1)';">
                             <i class="fa-solid fa-plus"></i>
                         </button>
                     </div>
@@ -2113,8 +2083,8 @@ window.agregarProductoKiosk = function(nombre, precioSol, imgUrl) {
                         <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16px; font-weight: 900; color: #03081F;">GBP 3.20</span>
                     </div>
                     <div style="position: relative; width: 104px; height: 104px; flex-shrink: 0;">
-                        <img src="${ctx}/assets/images/platos/Gemini_Generated_Image_6k05ib6k05ib6k05.jpeg" alt="Fries Medium" style="width: 100%; height: 100%; object-fit: cover; border-radius: 16px;">
-                        <button type="button" onclick="agregarPlatoRestDirecto('Medium Classic Fries', 3.20, '${ctx}/assets/images/platos/Gemini_Generated_Image_6k05ib6k05ib6k05.jpeg', 'Fries');" style="position: absolute; bottom: -6px; right: -6px; width: 34px; height: 34px; border-radius: 50%; background: #03081F; color: #ffffff; border: 2px solid #ffffff; display: flex; align-items: center; justify-content: center; font-size: 14px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.2); transition: transform 0.15s ease;" onmouseover="this.style.transform='scale(1.15)';" onmouseout="this.style.transform='scale(1)';">
+                        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&q=80" alt="Fries Medium" style="width: 100%; height: 100%; object-fit: cover; border-radius: 16px;">
+                        <button type="button" onclick="agregarPlatoRestDirecto('Medium Classic Fries', 3.20, 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&q=80', 'Fries');" style="position: absolute; bottom: -6px; right: -6px; width: 34px; height: 34px; border-radius: 50%; background: #03081F; color: #ffffff; border: 2px solid #ffffff; display: flex; align-items: center; justify-content: center; font-size: 14px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.2); transition: transform 0.15s ease;" onmouseover="this.style.transform='scale(1.15)';" onmouseout="this.style.transform='scale(1)';">
                             <i class="fa-solid fa-plus"></i>
                         </button>
                     </div>
@@ -2128,8 +2098,8 @@ window.agregarProductoKiosk = function(nombre, precioSol, imgUrl) {
                         <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16px; font-weight: 900; color: #03081F;">GBP 5.10</span>
                     </div>
                     <div style="position: relative; width: 104px; height: 104px; flex-shrink: 0;">
-                        <img src="${ctx}/assets/images/platos/pure-papa.jpg" alt="Loaded Fries" style="width: 100%; height: 100%; object-fit: cover; border-radius: 16px;">
-                        <button type="button" onclick="agregarPlatoRestDirecto('Loaded Cheesy Fries', 5.10, '${ctx}/assets/images/platos/pure-papa.jpg', 'Fries');" style="position: absolute; bottom: -6px; right: -6px; width: 34px; height: 34px; border-radius: 50%; background: #03081F; color: #ffffff; border: 2px solid #ffffff; display: flex; align-items: center; justify-content: center; font-size: 14px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.2); transition: transform 0.15s ease;" onmouseover="this.style.transform='scale(1.15)';" onmouseout="this.style.transform='scale(1)';">
+                        <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=400&q=80" alt="Loaded Fries" style="width: 100%; height: 100%; object-fit: cover; border-radius: 16px;">
+                        <button type="button" onclick="agregarPlatoRestDirecto('Loaded Cheesy Fries', 5.10, 'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=400&q=80', 'Fries');" style="position: absolute; bottom: -6px; right: -6px; width: 34px; height: 34px; border-radius: 50%; background: #03081F; color: #ffffff; border: 2px solid #ffffff; display: flex; align-items: center; justify-content: center; font-size: 14px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.2); transition: transform 0.15s ease;" onmouseover="this.style.transform='scale(1.15)';" onmouseout="this.style.transform='scale(1)';">
                             <i class="fa-solid fa-plus"></i>
                         </button>
                     </div>
@@ -2143,8 +2113,8 @@ window.agregarProductoKiosk = function(nombre, precioSol, imgUrl) {
                         <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16px; font-weight: 900; color: #03081F;">GBP 3.80</span>
                     </div>
                     <div style="position: relative; width: 104px; height: 104px; flex-shrink: 0;">
-                        <img src="${ctx}/assets/images/platos/mega-balde-broaster.jpg" alt="Curly Fries" style="width: 100%; height: 100%; object-fit: cover; border-radius: 16px;">
-                        <button type="button" onclick="agregarPlatoRestDirecto('Curly Spice Fries', 3.80, '${ctx}/assets/images/platos/mega-balde-broaster.jpg', 'Fries');" style="position: absolute; bottom: -6px; right: -6px; width: 34px; height: 34px; border-radius: 50%; background: #03081F; color: #ffffff; border: 2px solid #ffffff; display: flex; align-items: center; justify-content: center; font-size: 14px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.2); transition: transform 0.15s ease;" onmouseover="this.style.transform='scale(1.15)';" onmouseout="this.style.transform='scale(1)';">
+                        <img src="https://images.unsplash.com/photo-1562967914-608f82629710?w=400&q=80" alt="Curly Fries" style="width: 100%; height: 100%; object-fit: cover; border-radius: 16px;">
+                        <button type="button" onclick="agregarPlatoRestDirecto('Curly Spice Fries', 3.80, 'https://images.unsplash.com/photo-1562967914-608f82629710?w=400&q=80', 'Fries');" style="position: absolute; bottom: -6px; right: -6px; width: 34px; height: 34px; border-radius: 50%; background: #03081F; color: #ffffff; border: 2px solid #ffffff; display: flex; align-items: center; justify-content: center; font-size: 14px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.2); transition: transform 0.15s ease;" onmouseover="this.style.transform='scale(1.15)';" onmouseout="this.style.transform='scale(1)';">
                             <i class="fa-solid fa-plus"></i>
                         </button>
                     </div>
@@ -2158,8 +2128,8 @@ window.agregarProductoKiosk = function(nombre, precioSol, imgUrl) {
                         <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16px; font-weight: 900; color: #03081F;">GBP 7.90</span>
                     </div>
                     <div style="position: relative; width: 104px; height: 104px; flex-shrink: 0;">
-                        <img src="${ctx}/assets/images/platos/Gemini_Generated_Image_kzq75wkzq75wkzq7.jpeg" alt="Fries Bucket" style="width: 100%; height: 100%; object-fit: cover; border-radius: 16px;">
-                        <button type="button" onclick="agregarPlatoRestDirecto('Fries Bucket Family', 7.90, '${ctx}/assets/images/platos/Gemini_Generated_Image_kzq75wkzq75wkzq7.jpeg', 'Fries');" style="position: absolute; bottom: -6px; right: -6px; width: 34px; height: 34px; border-radius: 50%; background: #03081F; color: #ffffff; border: 2px solid #ffffff; display: flex; align-items: center; justify-content: center; font-size: 14px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.2); transition: transform 0.15s ease;" onmouseover="this.style.transform='scale(1.15)';" onmouseout="this.style.transform='scale(1)';">
+                        <img src="https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?w=400&q=80" alt="Fries Bucket" style="width: 100%; height: 100%; object-fit: cover; border-radius: 16px;">
+                        <button type="button" onclick="agregarPlatoRestDirecto('Fries Bucket Family', 7.90, 'https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?w=400&q=80', 'Fries');" style="position: absolute; bottom: -6px; right: -6px; width: 34px; height: 34px; border-radius: 50%; background: #03081F; color: #ffffff; border: 2px solid #ffffff; display: flex; align-items: center; justify-content: center; font-size: 14px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.2); transition: transform 0.15s ease;" onmouseover="this.style.transform='scale(1.15)';" onmouseout="this.style.transform='scale(1)';">
                             <i class="fa-solid fa-plus"></i>
                         </button>
                     </div>
@@ -2173,8 +2143,8 @@ window.agregarProductoKiosk = function(nombre, precioSol, imgUrl) {
                         <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16px; font-weight: 900; color: #03081F;">GBP 4.80</span>
                     </div>
                     <div style="position: relative; width: 104px; height: 104px; flex-shrink: 0;">
-                        <img src="${ctx}/assets/images/platos/pure-papa.jpg" alt="Sweet Potato Fries" style="width: 100%; height: 100%; object-fit: cover; border-radius: 16px;">
-                        <button type="button" onclick="agregarPlatoRestDirecto('Sweet Potato Fries', 4.80, '${ctx}/assets/images/platos/pure-papa.jpg', 'Fries');" style="position: absolute; bottom: -6px; right: -6px; width: 34px; height: 34px; border-radius: 50%; background: #03081F; color: #ffffff; border: 2px solid #ffffff; display: flex; align-items: center; justify-content: center; font-size: 14px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.2); transition: transform 0.15s ease;" onmouseover="this.style.transform='scale(1.15)';" onmouseout="this.style.transform='scale(1)';">
+                        <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=400&q=80" alt="Sweet Potato Fries" style="width: 100%; height: 100%; object-fit: cover; border-radius: 16px;">
+                        <button type="button" onclick="agregarPlatoRestDirecto('Sweet Potato Fries', 4.80, 'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=400&q=80', 'Fries');" style="position: absolute; bottom: -6px; right: -6px; width: 34px; height: 34px; border-radius: 50%; background: #03081F; color: #ffffff; border: 2px solid #ffffff; display: flex; align-items: center; justify-content: center; font-size: 14px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.2); transition: transform 0.15s ease;" onmouseover="this.style.transform='scale(1.15)';" onmouseout="this.style.transform='scale(1)';">
                             <i class="fa-solid fa-plus"></i>
                         </button>
                     </div>
@@ -2201,8 +2171,8 @@ window.agregarProductoKiosk = function(nombre, precioSol, imgUrl) {
                         <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16px; font-weight: 900; color: #03081F;">GBP 3.40</span>
                     </div>
                     <div style="position: relative; width: 104px; height: 104px; flex-shrink: 0;">
-                        <img src="${ctx}/assets/images/platos/chicha-morada.jpg" alt="Milkshake" style="width: 100%; height: 100%; object-fit: cover; border-radius: 16px;">
-                        <button type="button" onclick="agregarPlatoRestDirecto('Classic Milkshake Strawberry', 3.40, '${ctx}/assets/images/platos/chicha-morada.jpg', 'Cold Drinks');" style="position: absolute; bottom: -6px; right: -6px; width: 34px; height: 34px; border-radius: 50%; background: #03081F; color: #ffffff; border: 2px solid #ffffff; display: flex; align-items: center; justify-content: center; font-size: 14px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.2); transition: transform 0.15s ease;" onmouseover="this.style.transform='scale(1.15)';" onmouseout="this.style.transform='scale(1)';">
+                        <img src="${ctx}/assets/images/platos/mcdonalds/drink.jpg" alt="Milkshake" style="width: 100%; height: 100%; object-fit: cover; border-radius: 16px;">
+                        <button type="button" onclick="agregarPlatoRestDirecto('Classic Milkshake Strawberry', 3.40, '${ctx}/assets/images/platos/mcdonalds/drink.jpg', 'Cold Drinks');" style="position: absolute; bottom: -6px; right: -6px; width: 34px; height: 34px; border-radius: 50%; background: #03081F; color: #ffffff; border: 2px solid #ffffff; display: flex; align-items: center; justify-content: center; font-size: 14px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.2); transition: transform 0.15s ease;" onmouseover="this.style.transform='scale(1.15)';" onmouseout="this.style.transform='scale(1)';">
                             <i class="fa-solid fa-plus"></i>
                         </button>
                     </div>
@@ -2216,8 +2186,8 @@ window.agregarProductoKiosk = function(nombre, precioSol, imgUrl) {
                         <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16px; font-weight: 900; color: #03081F;">GBP 2.80</span>
                     </div>
                     <div style="position: relative; width: 104px; height: 104px; flex-shrink: 0;">
-                        <img src="${ctx}/assets/images/platos/chicha-morada.jpg" alt="Coca Cola" style="width: 100%; height: 100%; object-fit: cover; border-radius: 16px;">
-                        <button type="button" onclick="agregarPlatoRestDirecto('Coca-Cola Zero Sugar Large', 2.80, '${ctx}/assets/images/platos/chicha-morada.jpg', 'Cold Drinks');" style="position: absolute; bottom: -6px; right: -6px; width: 34px; height: 34px; border-radius: 50%; background: #03081F; color: #ffffff; border: 2px solid #ffffff; display: flex; align-items: center; justify-content: center; font-size: 14px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.2); transition: transform 0.15s ease;" onmouseover="this.style.transform='scale(1.15)';" onmouseout="this.style.transform='scale(1)';">
+                        <img src="${ctx}/assets/images/platos/mcdonalds/drink.jpg" alt="Coca Cola" style="width: 100%; height: 100%; object-fit: cover; border-radius: 16px;">
+                        <button type="button" onclick="agregarPlatoRestDirecto('Coca-Cola Zero Sugar Large', 2.80, '${ctx}/assets/images/platos/mcdonalds/drink.jpg', 'Cold Drinks');" style="position: absolute; bottom: -6px; right: -6px; width: 34px; height: 34px; border-radius: 50%; background: #03081F; color: #ffffff; border: 2px solid #ffffff; display: flex; align-items: center; justify-content: center; font-size: 14px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.2); transition: transform 0.15s ease;" onmouseover="this.style.transform='scale(1.15)';" onmouseout="this.style.transform='scale(1)';">
                             <i class="fa-solid fa-plus"></i>
                         </button>
                     </div>
@@ -2231,8 +2201,8 @@ window.agregarProductoKiosk = function(nombre, precioSol, imgUrl) {
                         <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16px; font-weight: 900; color: #03081F;">GBP 3.50</span>
                     </div>
                     <div style="position: relative; width: 104px; height: 104px; flex-shrink: 0;">
-                        <img src="${ctx}/assets/images/platos/chicha-morada.jpg" alt="Vanilla Shake" style="width: 100%; height: 100%; object-fit: cover; border-radius: 16px;">
-                        <button type="button" onclick="agregarPlatoRestDirecto('Vanilla Thick Shake', 3.50, '${ctx}/assets/images/platos/chicha-morada.jpg', 'Cold Drinks');" style="position: absolute; bottom: -6px; right: -6px; width: 34px; height: 34px; border-radius: 50%; background: #03081F; color: #ffffff; border: 2px solid #ffffff; display: flex; align-items: center; justify-content: center; font-size: 14px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.2); transition: transform 0.15s ease;" onmouseover="this.style.transform='scale(1.15)';" onmouseout="this.style.transform='scale(1)';">
+                        <img src="${ctx}/assets/images/platos/mcdonalds/drink.jpg" alt="Vanilla Shake" style="width: 100%; height: 100%; object-fit: cover; border-radius: 16px;">
+                        <button type="button" onclick="agregarPlatoRestDirecto('Vanilla Thick Shake', 3.50, '${ctx}/assets/images/platos/mcdonalds/drink.jpg', 'Cold Drinks');" style="position: absolute; bottom: -6px; right: -6px; width: 34px; height: 34px; border-radius: 50%; background: #03081F; color: #ffffff; border: 2px solid #ffffff; display: flex; align-items: center; justify-content: center; font-size: 14px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.2); transition: transform 0.15s ease;" onmouseover="this.style.transform='scale(1.15)';" onmouseout="this.style.transform='scale(1)';">
                             <i class="fa-solid fa-plus"></i>
                         </button>
                     </div>
@@ -2246,8 +2216,8 @@ window.agregarProductoKiosk = function(nombre, precioSol, imgUrl) {
                         <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16px; font-weight: 900; color: #03081F;">GBP 2.80</span>
                     </div>
                     <div style="position: relative; width: 104px; height: 104px; flex-shrink: 0;">
-                        <img src="${ctx}/assets/images/platos/chicha-morada.jpg" alt="Sprite" style="width: 100%; height: 100%; object-fit: cover; border-radius: 16px;">
-                        <button type="button" onclick="agregarPlatoRestDirecto('Sprite Iced Lemon', 2.80, '${ctx}/assets/images/platos/chicha-morada.jpg', 'Cold Drinks');" style="position: absolute; bottom: -6px; right: -6px; width: 34px; height: 34px; border-radius: 50%; background: #03081F; color: #ffffff; border: 2px solid #ffffff; display: flex; align-items: center; justify-content: center; font-size: 14px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.2); transition: transform 0.15s ease;" onmouseover="this.style.transform='scale(1.15)';" onmouseout="this.style.transform='scale(1)';">
+                        <img src="${ctx}/assets/images/platos/mcdonalds/drink.jpg" alt="Sprite" style="width: 100%; height: 100%; object-fit: cover; border-radius: 16px;">
+                        <button type="button" onclick="agregarPlatoRestDirecto('Sprite Iced Lemon', 2.80, '${ctx}/assets/images/platos/mcdonalds/drink.jpg', 'Cold Drinks');" style="position: absolute; bottom: -6px; right: -6px; width: 34px; height: 34px; border-radius: 50%; background: #03081F; color: #ffffff; border: 2px solid #ffffff; display: flex; align-items: center; justify-content: center; font-size: 14px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.2); transition: transform 0.15s ease;" onmouseover="this.style.transform='scale(1.15)';" onmouseout="this.style.transform='scale(1)';">
                             <i class="fa-solid fa-plus"></i>
                         </button>
                     </div>
@@ -2261,8 +2231,8 @@ window.agregarProductoKiosk = function(nombre, precioSol, imgUrl) {
                         <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16px; font-weight: 900; color: #03081F;">GBP 3.20</span>
                     </div>
                     <div style="position: relative; width: 104px; height: 104px; flex-shrink: 0;">
-                        <img src="${ctx}/assets/images/platos/chicha-morada.jpg" alt="Orange Juice" style="width: 100%; height: 100%; object-fit: cover; border-radius: 16px;">
-                        <button type="button" onclick="agregarPlatoRestDirecto('Fresh Orange Juice', 3.20, '${ctx}/assets/images/platos/chicha-morada.jpg', 'Cold Drinks');" style="position: absolute; bottom: -6px; right: -6px; width: 34px; height: 34px; border-radius: 50%; background: #03081F; color: #ffffff; border: 2px solid #ffffff; display: flex; align-items: center; justify-content: center; font-size: 14px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.2); transition: transform 0.15s ease;" onmouseover="this.style.transform='scale(1.15)';" onmouseout="this.style.transform='scale(1)';">
+                        <img src="${ctx}/assets/images/platos/mcdonalds/drink.jpg" alt="Orange Juice" style="width: 100%; height: 100%; object-fit: cover; border-radius: 16px;">
+                        <button type="button" onclick="agregarPlatoRestDirecto('Fresh Orange Juice', 3.20, '${ctx}/assets/images/platos/mcdonalds/drink.jpg', 'Cold Drinks');" style="position: absolute; bottom: -6px; right: -6px; width: 34px; height: 34px; border-radius: 50%; background: #03081F; color: #ffffff; border: 2px solid #ffffff; display: flex; align-items: center; justify-content: center; font-size: 14px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.2); transition: transform 0.15s ease;" onmouseover="this.style.transform='scale(1.15)';" onmouseout="this.style.transform='scale(1)';">
                             <i class="fa-solid fa-plus"></i>
                         </button>
                     </div>
@@ -2276,8 +2246,8 @@ window.agregarProductoKiosk = function(nombre, precioSol, imgUrl) {
                         <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16px; font-weight: 900; color: #03081F;">GBP 3.60</span>
                     </div>
                     <div style="position: relative; width: 104px; height: 104px; flex-shrink: 0;">
-                        <img src="${ctx}/assets/images/platos/chicha-morada.jpg" alt="Iced Latte" style="width: 100%; height: 100%; object-fit: cover; border-radius: 16px;">
-                        <button type="button" onclick="agregarPlatoRestDirecto('Iced Latte Macchiato', 3.60, '${ctx}/assets/images/platos/chicha-morada.jpg', 'Cold Drinks');" style="position: absolute; bottom: -6px; right: -6px; width: 34px; height: 34px; border-radius: 50%; background: #03081F; color: #ffffff; border: 2px solid #ffffff; display: flex; align-items: center; justify-content: center; font-size: 14px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.2); transition: transform 0.15s ease;" onmouseover="this.style.transform='scale(1.15)';" onmouseout="this.style.transform='scale(1)';">
+                        <img src="${ctx}/assets/images/platos/mcdonalds/drink.jpg" alt="Iced Latte" style="width: 100%; height: 100%; object-fit: cover; border-radius: 16px;">
+                        <button type="button" onclick="agregarPlatoRestDirecto('Iced Latte Macchiato', 3.60, '${ctx}/assets/images/platos/mcdonalds/drink.jpg', 'Cold Drinks');" style="position: absolute; bottom: -6px; right: -6px; width: 34px; height: 34px; border-radius: 50%; background: #03081F; color: #ffffff; border: 2px solid #ffffff; display: flex; align-items: center; justify-content: center; font-size: 14px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.2); transition: transform 0.15s ease;" onmouseover="this.style.transform='scale(1.15)';" onmouseout="this.style.transform='scale(1)';">
                             <i class="fa-solid fa-plus"></i>
                         </button>
                     </div>
@@ -2504,7 +2474,7 @@ window.agregarProductoKiosk = function(nombre, precioSol, imgUrl) {
                 <!-- 1. McDonald's -->
                 <div style="background: #ffffff; border-radius: 20px; border: 1px solid #e2e8f0; overflow: hidden; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,0.03); transition: all 0.25s ease;" onmouseover="this.style.transform='translateY(-4px)';" onmouseout="this.style.transform='translateY(0)';" onclick="window.scrollTo({top: 0, behavior: 'smooth'});">
                     <div style="height: 130px; display: flex; align-items: center; justify-content: center; padding: 14px;">
-                        <img src="${ctx}/assets/images/platos/iconos/Pegado 12:11:2026 a la(s) 5.16.02 p. m..png" alt="McDonald's" style="max-width: 100%; max-height: 100%; object-fit: contain;">
+                        <img src="${ctx}/assets/images/fastorder/marca-mcdonalds.png" alt="McDonald's" style="max-width: 100%; max-height: 100%; object-fit: contain;">
                     </div>
                     <div style="background: #ececeb; border-top: 1px solid #d4d4d4; padding: 10px 8px; text-align: center;">
                         <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13.5px; font-weight: 800; color: #03081F; display: block;">McDonald's London</span>
@@ -2514,7 +2484,7 @@ window.agregarProductoKiosk = function(nombre, precioSol, imgUrl) {
                 <!-- 2. Papa Johns -->
                 <div style="background: #ffffff; border-radius: 20px; border: 1px solid #e2e8f0; overflow: hidden; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,0.03); transition: all 0.25s ease;" onmouseover="this.style.transform='translateY(-4px)';" onmouseout="this.style.transform='translateY(0)';" onclick="window.scrollTo({top: 0, behavior: 'smooth'});">
                     <div style="height: 130px; display: flex; align-items: center; justify-content: center; padding: 14px;">
-                        <img src="${ctx}/assets/images/platos/iconos/Pegado 12:11:2026 a la(s) 5.20.56 p. m..png" alt="Papa Johns" style="max-width: 100%; max-height: 100%; object-fit: contain;">
+                        <img src="${ctx}/assets/images/fastorder/marca-papajohns.png" alt="Papa Johns" style="max-width: 100%; max-height: 100%; object-fit: contain;">
                     </div>
                     <div style="background: #ececeb; border-top: 1px solid #d4d4d4; padding: 10px 8px; text-align: center;">
                         <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13.5px; font-weight: 800; color: #03081F; display: block;">Papa Johns</span>
@@ -2524,7 +2494,7 @@ window.agregarProductoKiosk = function(nombre, precioSol, imgUrl) {
                 <!-- 3. KFC -->
                 <div style="background: #ffffff; border-radius: 20px; border: 1px solid #e2e8f0; overflow: hidden; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,0.03); transition: all 0.25s ease;" onmouseover="this.style.transform='translateY(-4px)';" onmouseout="this.style.transform='translateY(0)';" onclick="window.scrollTo({top: 0, behavior: 'smooth'});">
                     <div style="height: 130px; display: flex; align-items: center; justify-content: center; padding: 14px;">
-                        <img src="${ctx}/assets/images/platos/iconos/Pegado 12:11:2026 a la(s) 5.22.00 p. m..png" alt="KFC" style="max-width: 100%; max-height: 100%; object-fit: contain;">
+                        <img src="${ctx}/assets/images/fastorder/marca-kfc.png" alt="KFC" style="max-width: 100%; max-height: 100%; object-fit: contain;">
                     </div>
                     <div style="background: #ececeb; border-top: 1px solid #d4d4d4; padding: 10px 8px; text-align: center;">
                         <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13.5px; font-weight: 800; color: #03081F; display: block;">KFC West London</span>
@@ -2547,7 +2517,7 @@ window.agregarProductoKiosk = function(nombre, precioSol, imgUrl) {
                 <!-- 5. Burger King -->
                 <div style="background: #ffffff; border-radius: 20px; border: 1px solid #e2e8f0; overflow: hidden; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,0.03); transition: all 0.25s ease;" onmouseover="this.style.transform='translateY(-4px)';" onmouseout="this.style.transform='translateY(0)';" onclick="window.scrollTo({top: 0, behavior: 'smooth'});">
                     <div style="height: 130px; display: flex; align-items: center; justify-content: center; padding: 14px;">
-                        <img src="${ctx}/assets/images/platos/iconos/Pegado 12:11:2026 a la(s) 5.22.44 p. m..png" alt="Burger King" style="max-width: 100%; max-height: 100%; object-fit: contain;">
+                        <img src="${ctx}/assets/images/fastorder/marca-burgerking.png" alt="Burger King" style="max-width: 100%; max-height: 100%; object-fit: contain;">
                     </div>
                     <div style="background: #ececeb; border-top: 1px solid #d4d4d4; padding: 10px 8px; text-align: center;">
                         <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13.5px; font-weight: 800; color: #03081F; display: block;">Burger King</span>
@@ -2557,7 +2527,7 @@ window.agregarProductoKiosk = function(nombre, precioSol, imgUrl) {
                 <!-- 6. Shaurma 1 -->
                 <div style="background: #ffffff; border-radius: 20px; border: 1px solid #e2e8f0; overflow: hidden; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,0.03); transition: all 0.25s ease;" onmouseover="this.style.transform='translateY(-4px)';" onmouseout="this.style.transform='translateY(0)';" onclick="window.scrollTo({top: 0, behavior: 'smooth'});">
                     <div style="height: 130px; display: flex; align-items: center; justify-content: center; padding: 14px;">
-                        <img src="${ctx}/assets/images/platos/iconos/Pegado 12:11:2026 a la(s) 5.26.34 p. m..png" alt="Shaurma 1" style="max-width: 100%; max-height: 100%; object-fit: contain;">
+                        <img src="${ctx}/assets/images/fastorder/marca-shawarma.png" alt="Shaurma 1" style="max-width: 100%; max-height: 100%; object-fit: contain;">
                     </div>
                     <div style="background: #ececeb; border-top: 1px solid #d4d4d4; padding: 10px 8px; text-align: center;">
                         <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13.5px; font-weight: 800; color: #03081F; display: block;">Shaurma 1</span>
@@ -2705,7 +2675,7 @@ window.agregarProductoKiosk = function(nombre, precioSol, imgUrl) {
             <!-- Columna Izquierda: Imagen del Plato y Resumen de Precios -->
             <div class="bembos-pdp-left-col">
                 <div class="bembos-pdp-img-wrap">
-                    <img id="modalPlatoImgRef" src="${ctx}/assets/images/platos/pollo-broaster-clasico.jpg" alt="Plato Seleccionado">
+                    <img id="modalPlatoImgRef" src="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=400&q=80" alt="Plato Seleccionado">
                 </div>
 
                 <div class="bembos-pdp-dish-info">
@@ -2787,7 +2757,7 @@ window.agregarProductoKiosk = function(nombre, precioSol, imgUrl) {
         <!-- Barra Inferior Fija de Pedido (Sticky Footer Bembos) -->
         <div class="bembos-pdp-sticky-bar">
             <div class="sticky-left-summary">
-                <img id="modalPlatoThumbSticky" src="${ctx}/assets/images/platos/pollo-broaster-clasico.jpg" alt="Miniatura">
+                <img id="modalPlatoThumbSticky" src="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=400&q=80" alt="Miniatura">
                 <div class="sticky-text">
                     <strong id="stickyPlatoNombre">Pollo Broaster Clásico</strong>
                     <div class="sticky-pricing">
@@ -3520,6 +3490,23 @@ window.agregarProductoKiosk = function(nombre, precioSol, imgUrl) {
                         Tramitar Pedido
                     </button>
                 </div>
+                <script>
+                (function() {
+                    var btnVaciar = document.getElementById('btnVaciarCarritoRef');
+                    if (btnVaciar) {
+                        btnVaciar.addEventListener('click', function() {
+                            window.carrito = [];
+                            try { localStorage.removeItem('fastorder_carrito_items'); } catch(e) {}
+                            if (typeof window.guardarCarritoEnStorage === 'function') window.guardarCarritoEnStorage();
+                            if (typeof window.renderizarCarrito === 'function') window.renderizarCarrito();
+                            if (typeof window.actualizarContadorGlobal === 'function') window.actualizarContadorGlobal();
+                            var navCnt = document.getElementById('navCartCount');
+                            if (navCnt) navCnt.textContent = '0';
+                            if (typeof window.mostrarToast === 'function') window.mostrarToast('Carrito vaciado correctamente', 'fa-regular fa-trash-can');
+                        });
+                    }
+                })();
+                </script>
             </div>
 
         </div>
@@ -3714,7 +3701,7 @@ window.agregarProductoKiosk = function(nombre, precioSol, imgUrl) {
             <!-- Stepper Progress Bar (Inspirado en la referencia) -->
             <div style="display: flex; align-items: center; gap: 28px;">
                 <div style="display: flex; align-items: center; gap: 10px;">
-                    <div style="width: 32px; height: 32px; border-radius: 50%; background: #03081F; color: #ffffff; font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center; box-shadow: 0 3px 10px rgba(3,8,31,0.25);">
+                    <div id="stepCircle1" style="width: 32px; height: 32px; border-radius: 50%; background: #03081F; color: #ffffff; font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center; box-shadow: 0 3px 10px rgba(3,8,31,0.25); transition: all 0.3s ease;">
                         1
                     </div>
                     <div>
@@ -3722,9 +3709,9 @@ window.agregarProductoKiosk = function(nombre, precioSol, imgUrl) {
                         <small style="font-size: 11px; color: #64748b;">Edad & Identidad</small>
                     </div>
                 </div>
-                <div style="width: 32px; height: 2px; background: #cbd5e1;"></div>
+                <div id="stepLine12" style="width: 32px; height: 2px; background: #cbd5e1; transition: background 0.3s ease;"></div>
                 <div style="display: flex; align-items: center; gap: 10px;">
-                    <div style="width: 32px; height: 32px; border-radius: 50%; background: #03081F; color: #ffffff; font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center; box-shadow: 0 3px 10px rgba(3,8,31,0.25);">
+                    <div id="stepCircle2" style="width: 32px; height: 32px; border-radius: 50%; background: #03081F; color: #ffffff; font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center; box-shadow: 0 3px 10px rgba(3,8,31,0.25); transition: all 0.3s ease;">
                         2
                     </div>
                     <div>
@@ -3732,9 +3719,9 @@ window.agregarProductoKiosk = function(nombre, precioSol, imgUrl) {
                         <small style="font-size: 11px; color: #64748b;">Moto / Bici & SOAT</small>
                     </div>
                 </div>
-                <div style="width: 32px; height: 2px; background: #cbd5e1;"></div>
+                <div id="stepLine23" style="width: 32px; height: 2px; background: #cbd5e1; transition: background 0.3s ease;"></div>
                 <div style="display: flex; align-items: center; gap: 10px;">
-                    <div style="width: 32px; height: 32px; border-radius: 50%; background: #03081F; color: #ffffff; font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center; box-shadow: 0 3px 10px rgba(3,8,31,0.25);">
+                    <div id="stepCircle3" style="width: 32px; height: 32px; border-radius: 50%; background: #03081F; color: #ffffff; font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center; box-shadow: 0 3px 10px rgba(3,8,31,0.25); transition: all 0.3s ease;">
                         3
                     </div>
                     <div>
@@ -5847,7 +5834,7 @@ window.agregarProductoKiosk = function(nombre, precioSol, imgUrl) {
                 var primerPlatoCard = document.querySelector(".catalog-dish-card");
                 var nombreP = primerPlatoCard ? primerPlatoCard.dataset.nombre : "Pollo Broaster Clásico";
                 var precioP = primerPlatoCard ? parseFloat(primerPlatoCard.dataset.precio) : 18.00;
-                var imgP = primerPlatoCard ? primerPlatoCard.dataset.img : "${ctx}/assets/images/platos/pollo-broaster-clasico.jpg";
+                var imgP = primerPlatoCard ? primerPlatoCard.dataset.img : "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=400&q=80";
                 c.push({
                     id: Date.now(),
                     nombre: nombreP,
@@ -6049,6 +6036,15 @@ window.agregarProductoKiosk = function(nombre, precioSol, imgUrl) {
         });
     }
 
+    window.vaciarCarritoCompleto = function() {
+        window.carrito = [];
+        try { localStorage.removeItem("fastorder_carrito_items"); } catch(e) {}
+        if (typeof guardarCarritoEnStorage === 'function') guardarCarritoEnStorage();
+        if (typeof renderizarCarrito === 'function') renderizarCarrito();
+        if (typeof actualizarContadorGlobal === 'function') actualizarContadorGlobal();
+        if (typeof mostrarToast === 'function') mostrarToast("Carrito vaciado correctamente", "fa-regular fa-trash-can");
+    };
+
     // =========================================================================
     // CONTROL DE FLUJO: TRAMITAR PEDIDO CON CONTROL DE SESIÓN
     // =========================================================================
@@ -6105,15 +6101,44 @@ window.agregarProductoKiosk = function(nombre, precioSol, imgUrl) {
 
             if (typeof Swal !== 'undefined') {
                 Swal.fire({
-                    icon: 'info',
-                    title: 'Inicia sesión para continuar',
-                    text: 'Para tramitar tu pedido y coordinar la entrega, primero debes iniciar sesión con tu cuenta.',
+                    html: '<div style="padding: 8px 4px 4px; font-family: \'Plus Jakarta Sans\', sans-serif;">'
+                        + '<div style="width: 68px; height: 68px; margin: 0 auto 18px; border-radius: 20px; background: linear-gradient(135deg, #0050FF, #03081F); color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 28px; box-shadow: 0 12px 24px rgba(0, 80, 255, 0.25);">'
+                        + '<i class="fa-solid fa-bag-shopping"></i>'
+                        + '</div>'
+                        + '<h3 style="font-size: 22px; font-weight: 900; color: #03081F; margin: 0 0 8px 0; letter-spacing: -0.02em;">Inicia sesión para continuar</h3>'
+                        + '<p style="font-size: 14.5px; color: #64748b; line-height: 1.55; margin: 0 0 6px 0;">Para tramitar tu pedido y coordinar la entrega en minutos, ingresa con tu cuenta de Fastorder.</p>'
+                        + '</div>',
+                    width: 440,
+                    padding: '28px 26px 26px',
+                    background: '#ffffff',
+                    backdrop: 'rgba(3, 8, 31, 0.55)',
                     showCancelButton: true,
-                    confirmButtonText: '<i class="fa-solid fa-arrow-right-to-bracket me-2"></i> Iniciar sesión',
+                    confirmButtonText: '<i class="fa-solid fa-arrow-right-to-bracket" style="margin-right: 8px;"></i> Iniciar sesión',
                     cancelButtonText: 'Seguir mirando la carta',
-                    confirmButtonColor: '#03081F',
-                    cancelButtonColor: '#94a3b8',
-                    reverseButtons: true
+                    confirmButtonColor: '#0050FF',
+                    cancelButtonColor: '#f1f5f9',
+                    reverseButtons: true,
+                    didOpen: function(popup) {
+                        popup.style.borderRadius = '24px';
+                        popup.style.boxShadow = '0 24px 60px rgba(3, 8, 31, 0.25)';
+                        var confirmBtn = popup.querySelector('.swal2-confirm');
+                        var cancelBtn = popup.querySelector('.swal2-cancel');
+                        if (confirmBtn) {
+                            confirmBtn.style.borderRadius = '999px';
+                            confirmBtn.style.padding = '12px 24px';
+                            confirmBtn.style.fontWeight = '800';
+                            confirmBtn.style.fontSize = '14px';
+                            confirmBtn.style.boxShadow = '0 6px 18px rgba(0, 80, 255, 0.28)';
+                        }
+                        if (cancelBtn) {
+                            cancelBtn.style.borderRadius = '999px';
+                            cancelBtn.style.padding = '12px 20px';
+                            cancelBtn.style.fontWeight = '700';
+                            cancelBtn.style.fontSize = '14px';
+                            cancelBtn.style.color = '#475569';
+                            cancelBtn.style.border = '1px solid #e2e8f0';
+                        }
+                    }
                 }).then(function(result) {
                     if (result.isConfirmed) {
                         window.location.href = "${ctx}/login";
@@ -6813,7 +6838,7 @@ if ('serviceWorker' in navigator) {
 }
 
 // =========================================================================
-// CONTROLADOR DE VISTAS (HOME <-> RESTAURANTE FIGMA)
+// CONTROLADOR DE VISTAS (HOME <-> RESTAURANTES ALIADOS)
 // =========================================================================
 var restLeafletMapInstance = null;
 
@@ -6824,21 +6849,18 @@ function mostrarVista(vista, keepHash) {
     }
     var homeView = document.getElementById('home-view');
     var restView = document.getElementById('restaurant-view');
-    var courierView = document.getElementById('courier-view');
     var nosotrosView = document.getElementById('nosotros-view');
     var afiliaView = document.getElementById('afilia-view');
     var driverView = document.getElementById('driver-view');
     var linkHome = document.getElementById('linkNavHome');
     var linkMenu = document.getElementById('linkNavMenu');
     var linkRest = document.getElementById('linkNavRestaurants');
-    var linkCourier = document.getElementById('linkNavCourier');
     var linkNosotros = document.getElementById('linkNavNosotros');
     var linkAfilia = document.getElementById('linkNavAfilia');
     var linkDriver = document.getElementById('linkNavDriver');
 
     if (vista === 'restaurants') {
         if (homeView) homeView.style.display = 'none';
-        if (courierView) courierView.style.display = 'none';
         if (nosotrosView) nosotrosView.style.display = 'none';
         if (afiliaView) afiliaView.style.display = 'none';
         if (driverView) driverView.style.display = 'none';
@@ -6846,7 +6868,6 @@ function mostrarVista(vista, keepHash) {
         if (linkHome) linkHome.classList.remove('active');
         if (linkMenu) linkMenu.classList.remove('active');
         if (linkRest) linkRest.classList.add('active');
-        if (linkCourier) linkCourier.classList.remove('active');
         if (linkNosotros) linkNosotros.classList.remove('active');
         if (linkAfilia) linkAfilia.classList.remove('active');
         if (linkDriver) linkDriver.classList.remove('active');
@@ -6857,33 +6878,15 @@ function mostrarVista(vista, keepHash) {
         setTimeout(function() {
             initRestauranteMap();
         }, 150);
-    } else if (vista === 'courier') {
-        if (homeView) homeView.style.display = 'none';
-        if (restView) restView.style.display = 'none';
-        if (nosotrosView) nosotrosView.style.display = 'none';
-        if (afiliaView) afiliaView.style.display = 'none';
-        if (driverView) driverView.style.display = 'none';
-        if (courierView) courierView.style.display = 'block';
-        if (linkHome) linkHome.classList.remove('active');
-        if (linkMenu) linkMenu.classList.remove('active');
-        if (linkRest) linkRest.classList.remove('active');
-        if (linkCourier) linkCourier.classList.add('active');
-        if (linkNosotros) linkNosotros.classList.remove('active');
-        if (linkAfilia) linkAfilia.classList.remove('active');
-        if (linkDriver) linkDriver.classList.remove('active');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        if (!keepHash) history.replaceState(null, '', '#courier');
     } else if (vista === 'nosotros') {
         if (homeView) homeView.style.display = 'none';
         if (restView) restView.style.display = 'none';
-        if (courierView) courierView.style.display = 'none';
         if (afiliaView) afiliaView.style.display = 'none';
         if (driverView) driverView.style.display = 'none';
         if (nosotrosView) nosotrosView.style.display = 'block';
         if (linkHome) linkHome.classList.remove('active');
         if (linkMenu) linkMenu.classList.remove('active');
         if (linkRest) linkRest.classList.remove('active');
-        if (linkCourier) linkCourier.classList.remove('active');
         if (linkNosotros) linkNosotros.classList.add('active');
         if (linkAfilia) linkAfilia.classList.remove('active');
         if (linkDriver) linkDriver.classList.remove('active');
@@ -6892,14 +6895,12 @@ function mostrarVista(vista, keepHash) {
     } else if (vista === 'afilia') {
         if (homeView) homeView.style.display = 'none';
         if (restView) restView.style.display = 'none';
-        if (courierView) courierView.style.display = 'none';
         if (nosotrosView) nosotrosView.style.display = 'none';
         if (driverView) driverView.style.display = 'none';
         if (afiliaView) afiliaView.style.display = 'block';
         if (linkHome) linkHome.classList.remove('active');
         if (linkMenu) linkMenu.classList.remove('active');
         if (linkRest) linkRest.classList.remove('active');
-        if (linkCourier) linkCourier.classList.remove('active');
         if (linkNosotros) linkNosotros.classList.remove('active');
         if (linkAfilia) linkAfilia.classList.add('active');
         if (linkDriver) linkDriver.classList.remove('active');
@@ -6908,14 +6909,12 @@ function mostrarVista(vista, keepHash) {
     } else if (vista === 'driver') {
         if (homeView) homeView.style.display = 'none';
         if (restView) restView.style.display = 'none';
-        if (courierView) courierView.style.display = 'none';
         if (nosotrosView) nosotrosView.style.display = 'none';
         if (afiliaView) afiliaView.style.display = 'none';
         if (driverView) driverView.style.display = 'block';
         if (linkHome) linkHome.classList.remove('active');
         if (linkMenu) linkMenu.classList.remove('active');
         if (linkRest) linkRest.classList.remove('active');
-        if (linkCourier) linkCourier.classList.remove('active');
         if (linkNosotros) linkNosotros.classList.remove('active');
         if (linkAfilia) linkAfilia.classList.remove('active');
         if (linkDriver) linkDriver.classList.add('active');
@@ -6926,14 +6925,12 @@ function mostrarVista(vista, keepHash) {
     } else {
         if (homeView) homeView.style.display = 'block';
         if (restView) restView.style.display = 'none';
-        if (courierView) courierView.style.display = 'none';
         if (nosotrosView) nosotrosView.style.display = 'none';
         if (afiliaView) afiliaView.style.display = 'none';
         if (driverView) driverView.style.display = 'none';
         if (linkHome) linkHome.classList.add('active');
         if (linkMenu) linkMenu.classList.remove('active');
         if (linkRest) linkRest.classList.remove('active');
-        if (linkCourier) linkCourier.classList.remove('active');
         if (linkNosotros) linkNosotros.classList.remove('active');
         if (linkAfilia) linkAfilia.classList.remove('active');
         if (linkDriver) linkDriver.classList.remove('active');
@@ -7084,10 +7081,8 @@ function sincronizarVistaPorHash() {
         return;
     }
 
-    if (h === '#restaurants') {
+    if (h === '#restaurants' || h === '#courier') {
         mostrarVista('restaurants');
-    } else if (h === '#courier') {
-        mostrarVista('courier');
     } else if (h === '#nosotros') {
         mostrarVista('nosotros');
     } else if (h === '#afilia') {
@@ -7296,15 +7291,23 @@ function consultarOperadorCelular(cel) {
                     if (inputTel) inputTel.style.borderColor = "#22c55e";
                     var badgeBg = data.operador === 'Claro' ? '#da291c' : (data.operador === 'Movistar' ? '#019df4' : (data.operador === 'Entel' ? '#002f6c' : '#f59e0b'));
                     var badgeColor = '#ffffff';
+                    var logoHtml = '';
+                    if (data.operador === 'Bitel') {
+                        logoHtml = '<img src="${ctx}/assets/images/bitel-edited.svg" alt="Bitel" style="height: 22px; width: auto; object-fit: contain;">';
+                    } else if (data.operador === 'Entel') {
+                        logoHtml = '<img src="${ctx}/assets/images/logo-entel-header.png" alt="Entel" style="height: 22px; width: auto; object-fit: contain;">';
+                    } else if (data.operador === 'Claro') {
+                        logoHtml = '<img src="${ctx}/assets/images/claro-logo.svg" alt="Claro" style="height: 22px; width: auto; object-fit: contain;">';
+                    } else if (data.operador === 'Movistar') {
+                        logoHtml = '<img src="${ctx}/assets/images/movistar-logo.svg" alt="Movistar" style="height: 22px; width: auto; object-fit: contain;">';
+                    }
                     
                     if (feedback) {
                         feedback.style.display = "block";
                         feedback.innerHTML = `
                             <div style="display: flex; align-items: center; justify-content: space-between; background: #f8fafc; border: 1.5px solid ` + badgeBg + `40; padding: 8px 14px; border-radius: 10px; font-size: 13px;">
                                 <div style="display: flex; align-items: center; gap: 10px;">
-                                    <span style="background: ` + badgeBg + `; color: ` + badgeColor + `; font-weight: 800; font-size: 11px; padding: 3px 10px; border-radius: 6px; letter-spacing: 0.05em; text-transform: uppercase;">
-                                        ` + data.operador + `
-                                    </span>
+                                    ` + logoHtml + `
                                     <span style="font-weight: 700; color: #15803d; font-size: 12.5px;">
                                         <i class="fa-solid fa-circle-check me-1"></i>` + data.estado + `
                                     </span>
@@ -7389,6 +7392,68 @@ function consultarVehiculoMoto(placa) {
             });
     }, 400);
 }
+
+function actualizarProgresoPasosRepartidor() {
+    var val = function(id) {
+        var el = document.getElementById(id);
+        return el ? (el.value || '').trim() : '';
+    };
+    var tel = val('repTelefono').replace(/\D/g, '');
+    var edad = parseInt(val('repEdad'), 10) || 0;
+    var paso1Ok = val('repNombres').length > 0
+        && val('repApellidos').length > 0
+        && val('repEmail').length > 0
+        && tel.length === 9 && tel.startsWith('9')
+        && edad >= 18
+        && val('repNumDoc').length > 0;
+
+    var vehiculoEl = document.querySelector('input[name="vehiculo"]:checked');
+    var tipoVehiculo = vehiculoEl ? vehiculoEl.value : '';
+    var paso2Ok = false;
+    if (tipoVehiculo === 'bicicleta') {
+        paso2Ok = true;
+    } else if (tipoVehiculo === 'moto') {
+        paso2Ok = val('repLicencia').length > 0 && val('repSoat').length > 0 && val('repPlaca').length > 0;
+    }
+
+    var yapeInput = document.getElementById('repNumeroYapePlin');
+    var yapeOk = !yapeInput || !yapeInput.required || val('repNumeroYapePlin').length > 0;
+    var paso3Ok = val('repCuenta').length > 0 && yapeOk;
+
+    var setStepState = function(circleId, num, done) {
+        var circle = document.getElementById(circleId);
+        if (!circle) return;
+        if (done) {
+            circle.style.background = '#22c55e';
+            circle.style.boxShadow = '0 4px 12px rgba(34, 197, 94, 0.35)';
+            circle.style.transform = 'scale(1.08)';
+            circle.innerHTML = '<i class="fa-solid fa-check"></i>';
+        } else {
+            circle.style.background = '#03081F';
+            circle.style.boxShadow = '0 3px 10px rgba(3,8,31,0.25)';
+            circle.style.transform = 'scale(1)';
+            circle.textContent = String(num);
+        }
+    };
+
+    setStepState('stepCircle1', 1, paso1Ok);
+    setStepState('stepCircle2', 2, paso2Ok);
+    setStepState('stepCircle3', 3, paso3Ok);
+
+    var line12 = document.getElementById('stepLine12');
+    var line23 = document.getElementById('stepLine23');
+    if (line12) line12.style.background = paso1Ok ? '#22c55e' : '#cbd5e1';
+    if (line23) line23.style.background = paso2Ok ? '#22c55e' : '#cbd5e1';
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    var formRep = document.getElementById('formRegistroRepartidor');
+    if (formRep) {
+        formRep.addEventListener('input', actualizarProgresoPasosRepartidor);
+        formRep.addEventListener('change', actualizarProgresoPasosRepartidor);
+        actualizarProgresoPasosRepartidor();
+    }
+});
 
 function enviarFormularioRepartidor(e) {
     e.preventDefault();
@@ -7931,6 +7996,27 @@ window.abrirModalCarrito = function() {
         if (typeof window.actualizarBarraInferiorKiosk === "function") window.actualizarBarraInferiorKiosk();
     }, 50);
 };
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    var syncRestaurantsView = function() {
+        var isRest = window.location.hash === "#restaurants";
+        var hv = document.getElementById("home-view");
+        if (hv && isRest) hv.style.display = "none";
+    };
+    syncRestaurantsView();
+    window.addEventListener("hashchange", syncRestaurantsView);
+
+    var rv = document.getElementById("restaurant-view");
+    if (!rv) return;
+    rv.addEventListener("click", function(e) {
+        var btn = e.target.closest("button");
+        var card = e.target.closest("[style*='border-radius: 12px']");
+        if ((btn || card) && typeof abrirKioskRestaurante === "function") {
+            abrirKioskRestaurante("mcdonalds");
+        }
+    });
+});
 </script>
 </body>
 </html>

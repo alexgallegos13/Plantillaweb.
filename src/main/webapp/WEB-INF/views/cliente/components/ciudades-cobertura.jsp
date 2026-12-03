@@ -21,7 +21,7 @@
             
             <!-- Columna Izquierda: Mapa de Cobertura en Perú (Sin fondo blanco, transparente y ampliado) -->
             <div class="fo-ciudades-map-col">
-                <img src="${ctx}/assets/images/!Encuentra%20m%C3%A1s%20de%20lo%20que%20necesitas!/mapa_peru_transparente.png?v=20261121_cleanTransparent" 
+                <img src="${ctx}/assets/images/fastorder/mapa-peru-transparente.png?v=20261121_cleanTransparent" 
                      alt="Mapa de Cobertura en Perú Fastorder" 
                      class="fo-ciudades-map-img" />
             </div>

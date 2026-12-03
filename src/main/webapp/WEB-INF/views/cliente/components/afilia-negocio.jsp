@@ -171,7 +171,7 @@
 
                 <div class="fo-afilia-val-card">
                     <div class="fo-afilia-val-img-box">
-                        <img src="${ctx}/assets/images/Afilia%20tu%20Negocio/Área%20de%20soporte%20real%20y%20personalizado.png?v=20261129_1"
+                        <img src="${ctx}/assets/images/fastorder/afilia-soporte.png?v=20261129_1"
                             alt="Área de soporte real y personalizado" class="fo-afilia-val-img">
                     </div>
                     <span class="fo-afilia-val-text">Área de soporte real y personalizado</span>
@@ -179,7 +179,7 @@
 
                 <div class="fo-afilia-val-card">
                     <div class="fo-afilia-val-img-box">
-                        <img src="${ctx}/assets/images/Afilia%20tu%20Negocio/Comisiones%20más%20bajas.png?v=20261129_1"
+                        <img src="${ctx}/assets/images/fastorder/afilia-comisiones.png?v=20261129_1"
                             alt="Comisiones más bajas" class="fo-afilia-val-img">
                     </div>
                     <span class="fo-afilia-val-text">Comisiones más bajas</span>
@@ -269,13 +269,13 @@
             <!-- Grid de Logos de Marcas Aliadas -->
             <div class="fo-afilia-partners-grid">
                 <div class="fo-afilia-brand-tile">
-                    <img src="${ctx}/assets/images/platos/iconos/marcas/bembos.png?v=20261121" alt="Bembos" onerror="this.src='${ctx}/assets/images/platos/iconos/marcas/burgerking.png';">
+                    <span style="font-size: 20px; font-weight: 900; color: #d71920;">Bembos</span>
                 </div>
                 <div class="fo-afilia-brand-tile">
                     <img src="${ctx}/assets/images/platos/iconos/marcas/kfc.png?v=20261121" alt="KFC">
                 </div>
                 <div class="fo-afilia-brand-tile">
-                    <img src="${ctx}/assets/images/platos/iconos/marcas/popeyes.png?v=20261121" alt="Popeyes" onerror="this.src='${ctx}/assets/images/platos/iconos/marcas/papajohns.png';">
+                    <span style="font-size: 20px; font-weight: 900; color: #b5121b;">Popeyes</span>
                 </div>
                 <div class="fo-afilia-brand-tile">
                     <img src="${ctx}/assets/images/platos/iconos/marcas/mcdonalds.png?v=20261121" alt="McDonald's">

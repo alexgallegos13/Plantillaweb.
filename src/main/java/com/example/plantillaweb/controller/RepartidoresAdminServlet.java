@@ -34,10 +34,51 @@ public class RepartidoresAdminServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+        if ("estadosConexionJson".equalsIgnoreCase(request.getParameter("formato"))) {
+            response.setContentType("application/json;charset=UTF-8");
+            try (PrintWriter out = response.getWriter()) {
+                java.util.Map<String, Boolean> map = RepartidorServlet.getEstadosConexion();
+                out.print("{");
+                boolean first = true;
+                for (java.util.Map.Entry<String, Boolean> e : map.entrySet()) {
+                    if (!first) out.print(",");
+                    out.print("\"" + e.getKey().replace("\"", "'") + "\":" + e.getValue());
+                    first = false;
+                }
+                out.print("}");
+            }
+            return;
+        }
+        if ("solicitudesJson".equalsIgnoreCase(request.getParameter("formato"))) {
+            response.setContentType("application/json;charset=UTF-8");
+            try (PrintWriter out = response.getWriter()) {
+                java.util.List<RepartidorServlet.SolicitudRetiro> sols = RepartidorServlet.getSolicitudesRetiro();
+                out.print("[");
+                for (int i = 0; i < sols.size(); i++) {
+                    if (i > 0) out.print(",");
+                    out.print(sols.get(i).toJson());
+                }
+                out.print("]");
+            }
+            return;
+        }
         try {
             List<RepartidorPostulacion> repartidores = postulacionDAO.listarTodas();
             request.setAttribute("repartidores", repartidores);
             request.setAttribute("totalRepartidores", repartidores != null ? repartidores.size() : 0);
+
+            java.util.Map<String, Boolean> estadosConexion = RepartidorServlet.getEstadosConexion();
+            long totalConectados = 0;
+            if (repartidores != null) {
+                for (RepartidorPostulacion rep : repartidores) {
+                    if (RepartidorServlet.isRepartidorConectado(rep.getEmail())) {
+                        totalConectados++;
+                    }
+                }
+            }
+            request.setAttribute("estadosConexion", estadosConexion);
+            request.setAttribute("totalConectados", totalConectados);
+            request.setAttribute("solicitudesRetiro", RepartidorServlet.getSolicitudesRetiro());
 
             // Cargar pedidos activos de delivery para la consola logística
             List<Pedido> pedidosDelivery = pedidoDAO.listarRepartidor();
@@ -78,6 +119,11 @@ public class RepartidoresAdminServlet extends HttpServlet {
                     com.example.plantillaweb.websocket.PedidoTrackingWebSocket.notificarEstadoPedido(idPedido, "camino");
                 }
                 out.print("{\"ok\":" + ok + ",\"mensaje\":\"Pedido asignado al repartidor más cercano vía algoritmo de optimización\"}");
+            } else if ("marcarPagado".equalsIgnoreCase(accion)) {
+                int idSol = Integer.parseInt(request.getParameter("id"));
+                String codigoOp = request.getParameter("codigoOperacion");
+                boolean ok = RepartidorServlet.marcarRetiroPagado(idSol, codigoOp);
+                out.print("{\"ok\":" + ok + ",\"mensaje\":\"" + (ok ? "Pago registrado correctamente" : "No se encontró la solicitud pendiente") + "\"}");
             } else {
                 out.print("{\"ok\":false,\"mensaje\":\"Acción no reconocida\"}");
             }

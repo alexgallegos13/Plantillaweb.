@@ -27,16 +27,13 @@ public class AuthFilter extends HttpFilter {
         String ruta = request.getRequestURI().substring(contexto.length());
 
         if (ruta.startsWith("/assets/")) {
-            // Recursos estáticos (css/js/libs/imágenes): "no-cache" NO significa "no cachear",
-            // significa "cachear pero revalidar en cada petición" (If-Modified-Since/ETag, que
-            // el DefaultServlet de Tomcat ya soporta solo). Así, si el archivo no cambió, el
-            // servidor responde 304 sin reenviar el contenido (rápido); si cambió, se nota al
-            // instante. "public, max-age=86400" (lo que había antes) cacheaba a ciegas por 24h:
-            // cualquier cambio en un .css/.js quedaba invisible para el navegador hasta que
-            // expirara el caché o el usuario forzara un refresh, con las vistas ya actualizadas
-            // (JSP, que nunca se cachea) mezclándose con CSS viejo. Si en el futuro se sirven
-            // los assets con nombre versionado (hash en la URL), ahí sí conviene max-age largo.
-            response.setHeader("Cache-Control", "no-cache");
+            if (ruta.startsWith("/assets/images/") || ruta.startsWith("/assets/fonts/")
+                    || ruta.endsWith(".png") || ruta.endsWith(".jpg") || ruta.endsWith(".jpeg")
+                    || ruta.endsWith(".webp") || ruta.endsWith(".svg") || ruta.endsWith(".woff2")) {
+                response.setHeader("Cache-Control", "public, max-age=604800");
+            } else {
+                response.setHeader("Cache-Control", "no-cache");
+            }
         } else {
             // Cabeceras anti-caché: ni /login ni las páginas privadas deben quedar guardadas en el
             // navegador. Sin esto, tras reiniciar el servidor el navegador puede mostrar una copia

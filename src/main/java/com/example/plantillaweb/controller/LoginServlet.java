@@ -89,6 +89,27 @@ public class LoginServlet extends HttpServlet {
                 else if (u.getDni() != null && !u.getDni().isBlank() && u.getDni().trim().equals(claveTexto)) {
                     claveCorrecta = true;
                 }
+            } else if (usuario != null && !usuario.isBlank()) {
+                // Validar también cuentas registradas desde #business-register (dbo.afiliacion_negocio)
+                try (java.sql.Connection con = com.example.plantillaweb.config.Conexion.getConnection();
+                     java.sql.PreparedStatement ps = con.prepareStatement(
+                             "SELECT TOP 1 id_afiliacion, nombre, apellido, email, password FROM dbo.afiliacion_negocio WHERE LOWER(email) = LOWER(?) ORDER BY id_afiliacion DESC")) {
+                    ps.setString(1, usuario.trim());
+                    try (java.sql.ResultSet rs = ps.executeQuery()) {
+                        if (rs.next()) {
+                            String hash = rs.getString("password");
+                            if (hash != null && !hash.isBlank() && Password.verificar(claveTexto, hash)) {
+                                u = new Usuario();
+                                u.setIdUsuario(rs.getInt("id_afiliacion"));
+                                u.setNombres(rs.getString("nombre"));
+                                u.setApellidos(rs.getString("apellido"));
+                                u.setEmail(rs.getString("email"));
+                                u.setNombreRol("COCINA");
+                                claveCorrecta = true;
+                            }
+                        }
+                    }
+                }
             }
 
             if (u != null && claveCorrecta) {
