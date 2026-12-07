@@ -2,6 +2,10 @@ target/
 .env
 .env.*
 !.env.example
+!.env.vps.example
+*.bak
+*.bacpac
+backups/
 !.mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/
 !**/src/test/**/target/

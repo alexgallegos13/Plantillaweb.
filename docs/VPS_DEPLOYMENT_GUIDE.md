@@ -1,103 +1,63 @@
-# ==============================================================================
-# GUÍA DE DESPLIEGUE SEGURO EN SERVIDOR VPS (UBUNTU / DEBIAN / CENTOS)
-# ==============================================================================
+# FASTORDER on the Hostinger VPS
 
-Este documento detalla los pasos para desplegar Fastorder de forma blindada en un servidor hosting VPS.
+This production-oriented Compose file keeps SQL Server off the public network, keeps the WhatsApp gateway private, and uses Caddy to obtain and renew HTTPS for `app.belcorp.tech`.
 
----
+## Important before deployment
 
-### 1. Requisitos Previos en el VPS
-Asegurarse de tener instalados Docker y Docker Compose:
+- This app's SQL Server login is created by `database/plantillaweb.sql` with a development password. Change that SQL login to match the private VPS `.env` before putting real traffic on the site. Do not use the development defaults in production.
+- SQL Server Express is the free production edition and has capacity limits. Review Microsoft's current edition limits before real business use.
+- The current BAK/BACPAC files contain private application data. Do not add them to GitHub. `.gitignore` excludes these files and `backups/`.
+- Rotate any VPS account/root password that was pasted into a chat or shared anywhere.
+- Back up the SQL volume separately before every upgrade. A weekly VPS snapshot alone is not an application-aware database backup.
+- Configure Google's OAuth client to allow `https://app.belcorp.tech` as an authorized JavaScript origin before testing Google login.
+
+## DNS
+
+Create an `A` record in Hostinger DNS:
+
+| Type | Name | Points to | TTL |
+| --- | --- | --- | --- |
+| A | `app` | `179.66.149.228` | Default |
+
+Do not change the existing `www` record. Wait for DNS to resolve before starting Caddy; Caddy obtains HTTPS automatically when ports 80/443 are reachable.
+
+## Prepare the VPS
+
+Use the Hostinger web terminal as root:
+
 ```bash
-sudo apt update && sudo apt upgrade -y
-sudo apt install -y docker.io docker-compose-v2
-sudo systemctl enable --now docker
+apt update
+apt install -y git
+mkdir -p /opt/fastorder
+cd /opt/fastorder
+git clone https://github.com/alexgallegos13/Plantillaweb..git .
 ```
 
----
+The Git remote currently resolves to this repository. Confirm that the commit contains the exact code you intend to deploy. The local working tree may contain changes not yet pushed.
 
-### 2. Configurar Firewall del VPS (UFW)
-Cerrar todos los puertos internos y exponer únicamente SSH, HTTP (80) y HTTPS (443):
+Create a private `.env` file with fresh unique secrets (never paste them into chat):
+
 ```bash
-sudo ufw default deny incoming
-sudo ufw default allow outgoing
-sudo ufw allow ssh
-sudo ufw allow 80/tcp
-sudo ufw allow 443/tcp
-sudo ufw enable
+cp .env.vps.example .env
+nano .env
+chmod 600 .env
 ```
-*Importante:* Nunca abras el puerto 1433 hacia Internet. El servicio de base de datos se comunica internamente con la app mediante la red privada de Docker.
 
----
+Do not start the application until the SQL backup has been uploaded/restored, its application login is secured, and the Google OAuth origin is updated.
 
-### 3. Configurar Variables de Producción
-1. Clonar el repositorio en el VPS:
-   ```bash
-   git clone -b security-hardening-full <URL_REPOSITORIO>
-   cd Plantillaweb
-   ```
-2. Crear el archivo `.env` basado en la plantilla:
-   ```bash
-   cp .env.production.example .env
-   nano .env
-   ```
-   *Definir contraseñas de alta entropía para `MSSQL_SA_PASSWORD` y `DB_PASSWORD`.*
+## Firewall
 
----
+Allow inbound SSH (22), HTTP (80), and HTTPS (443) in Hostinger's VPS firewall and Ubuntu firewall. Do not allow inbound 1433, 8080, or 2785.
 
-### 4. Iniciar los Contenedores
+## Start
+
+After the database is safely restored and credentials verified:
+
 ```bash
-docker compose up -d --build
-```
-Verificar que los servicios estén activos:
-```bash
-docker compose ps
-```
-
----
-
-### 5. Aplicar Blindaje en la Base de Datos
-Ejecutar el script de endurecimiento dentro del contenedor para deshabilitar `xp_cmdshell` y activar el usuario de privilegios mínimos:
-```bash
-docker compose exec db /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "$MSSQL_SA_PASSWORD" -C -i /scripts/security-hardening.sql
+cd /opt/fastorder
+docker compose -f docker-compose.vps.yml up -d --build
+docker compose -f docker-compose.vps.yml ps
+docker compose -f docker-compose.vps.yml logs --tail=100 caddy app db
 ```
 
----
-
-### 6. Configurar Proxy Inverso Nginx con Certificado SSL/TLS (Let's Encrypt)
-Instalar Nginx y Certbot en el servidor VPS:
-```bash
-sudo apt install -y nginx certbot python3-certbot-nginx
-```
-
-Crear archivo de configuración en `/etc/nginx/sites-available/fastorder`:
-```nginx
-server {
-    server_name tudominio.com www.tudominio.com;
-
-    client_max_body_size 15M;
-
-    location / {
-        proxy_pass http://127.0.0.1:8080;
-        proxy_set_header Host $host;
-        proxy_set_header X-Real-IP $remote_addr;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Proto $scheme;
-
-        # Soporte para WebSockets en tiempo real
-        proxy_http_version 1.1;
-        proxy_set_header Upgrade $http_upgrade;
-        proxy_set_header Connection "upgrade";
-    }
-}
-```
-
-Habilitar el sitio y solicitar el certificado SSL gratis:
-```bash
-sudo ln -s /etc/nginx/sites-available/fastorder /etc/nginx/sites-enabled/
-sudo nginx -t
-sudo systemctl reload nginx
-sudo certbot --nginx -d tudominio.com -d www.tudominio.com
-```
-
-Con esto, el proyecto queda 100% blindado con HTTPS forzado, cabeceras de seguridad activas y sin exponer puertos internos.
+Keep Render running until the VPS app has been confirmed. Do not delete the Render service or the original database backup during migration.

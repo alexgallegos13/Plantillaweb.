@@ -1,0 +1,99 @@
+services:
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    platform: linux/amd64
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Express
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:?Define MSSQL_SA_PASSWORD en el archivo .env}
+    volumes:
+      - mssql_data:/var/opt/mssql
+      - ./backups:/var/opt/mssql/backup:ro
+    networks:
+      - backend
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -C -Q \"SELECT 1\" >/dev/null 2>&1"]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+      start_period: 60s
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      DB_HOST: db
+      DB_PORT: 1433
+      DB_NAME: ${DB_NAME:-PlantillaWeb}
+      DB_USER: ${DB_USER:-plantilla_app}
+      DB_PASSWORD: ${DB_PASSWORD:?Define DB_PASSWORD en el archivo .env}
+      OPENWA_API_KEY: ${OPENWA_API_KEY:?Define OPENWA_API_KEY en el archivo .env}
+    depends_on:
+      db:
+        condition: service_healthy
+    expose:
+      - "8080"
+    networks:
+      - backend
+      - frontend
+    restart: unless-stopped
+
+  openwa:
+    build:
+      context: .
+      dockerfile: Dockerfile.openwa
+    image: fastorder-openwa:5.15.1
+    working_dir: /sessions
+    environment:
+      PORT: 2785
+      OPENWA_API_KEY: ${OPENWA_API_KEY:?Define OPENWA_API_KEY en el archivo .env}
+      WA_EXECUTABLE_PATH: /usr/bin/google-chrome
+      WA_CHROMIUM_ARGS: '["--no-sandbox"]'
+      WA_SESSION_DATA_PATH: /sessions
+      WA_USE_CHROME: "true"
+    command:
+      - --host
+      - 0.0.0.0
+      - --port
+      - "2785"
+      - --session-id
+      - default
+      - --api-key
+      - ${OPENWA_API_KEY:?Define OPENWA_API_KEY en el archivo .env}
+      - --qr-timeout
+      - "0"
+      - --use-chrome
+    volumes:
+      - openwa_data:/sessions
+    networks:
+      - frontend
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2-alpine
+    depends_on:
+      - app
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      - frontend
+    restart: unless-stopped
+
+volumes:
+  mssql_data:
+  openwa_data:
+  caddy_data:
+  caddy_config:
+
+networks:
+  backend:
+    internal: true
+  frontend:
